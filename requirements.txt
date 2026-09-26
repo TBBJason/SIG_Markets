@@ -1,0 +1,6 @@
+# Phase 0 dependencies — deliberately minimal so nothing is "magic".
+# We add libraries only when a phase actually needs them.
+
+psycopg[binary]==3.2.3   # PostgreSQL driver (talks to Neon). "binary" = no local C build needed.
+python-dotenv==1.0.1     # loads DATABASE_URL from a .env file into the environment
+requests==2.32.3         # HTTP client — used starting Phase 1 to call the Polymarket API
