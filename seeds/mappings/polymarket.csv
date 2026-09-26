@@ -1,0 +1,12 @@
+external_id,question_key,yes_means_yes,notes
+630911,2026-RI-SEN-DEM,true,event rhode-island-senate-election-winner; resolves on AP+Fox+NBC call else certification; independents excluded from party
+630912,2026-RI-SEN-REP,true,event rhode-island-senate-election-winner; NOT the look-alike market 3344096 in the margin-of-victory event
+630679,2026-DE-SEN-DEM,true,event delaware-senate-election-winner; same rules template as RI-SEN
+630680,2026-DE-SEN-REP,true,event delaware-senate-election-winner; same rules template as RI-SEN
+629627,2026-RI-GOV-DEM,true,event rhode-island-governor-winner-2026; governor rules template
+629628,2026-RI-GOV-REP,true,event rhode-island-governor-winner-2026; governor rules template
+629629,2026-RI-GOV-IND,true,event rhode-island-governor-winner-2026; third outcome so DEM+REP alone will not sum to 1
+631030,2026-OK-SEN-DEM,true,event oklahoma-senate-election-winner; same rules template as RI-SEN
+631031,2026-OK-SEN-REP,true,event oklahoma-senate-election-winner; same rules template as RI-SEN
+630844,2026-NH-SEN-DEM,true,event new-hampshire-senate-election-winner; same rules template as RI-SEN
+630845,2026-NH-SEN-REP,true,event new-hampshire-senate-election-winner; same rules template as RI-SEN

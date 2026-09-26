@@ -1,0 +1,59 @@
+#separator:tab
+#html:false
+#notetype:Basic
+#deck:SIG Prediction Markets::Phase 1
+#columns:Front	Back	Tags
+#tags column:3
+What is the best bid?	The highest price anyone is currently willing to pay for a YES share.	phase1::microstructure
+What is the best ask?	The lowest price anyone is currently willing to sell a YES share for.	phase1::microstructure
+Formula for the midpoint of an order book?	(best_bid + best_ask) / 2	phase1::microstructure
+Formula for the spread?	best_ask − best_bid	phase1::microstructure
+RI-SEN-REP: bid 0.004, ask 0.013. Midpoint?	0.0085	phase1::microstructure phase1::worked-example
+RI-SEN-REP: bid 0.004, ask 0.013. Spread?	0.009 (0.9 cents)	phase1::microstructure phase1::worked-example
+What does a wide spread tell you about a quote?	The market is thin or uncertain, so the midpoint is a low-confidence probability estimate.	phase1::microstructure
+Is the midpoint a price you can trade at?	No. It's an estimate. You buy at the ask and sell at the bid.	phase1::microstructure
+RI-SEN-REP: bid 0.004, ask 0.013. What does it cost to BUY one YES share right now?	0.013 (the ask), about 50% more than the 0.0085 midpoint.	phase1::microstructure phase1::worked-example
+Why are spreads especially costly on longshot contracts?	The spread is large RELATIVE to a small probability, so an apparent edge on a longshot is easily eaten by the cost of crossing the spread.	phase1::microstructure
+What is Polymarket's display-price rule?	The midpoint of bid/ask, unless the spread is wider than $0.10. Then it shows the last traded price.	phase1::polymarket
+Why do Polymarket YES and NO prices always sum to exactly 1?	They are complementary tokens in one book: buying NO at p is the same bet as selling YES at 1 − p.	phase1::polymarket phase1::microstructure
+On Polymarket, where does the cost of trading show up, if not in YES + NO > 1?	In the bid-ask spread (plus fees).	phase1::polymarket phase1::microstructure
+Why can the last traded price be a misleading probability?	It can be stale: it records the last fill, not the current book.	phase1::microstructure
+RI-SEN-REP: last trade 0.031, midpoint 0.0085. What does that illustrate?	A stale last trade, almost 4× the current midpoint.	phase1::microstructure phase1::worked-example
+Why do we store bid, ask, last trade AND the source's own price?	So the probability rule can be changed later and recomputed over all history without re-fetching.	phase1::data-engineering
+Flipping a YES book to a NO book: NO bid = ?	1 − YES ask	phase1::microstructure
+Flipping a YES book to a NO book: NO ask = ?	1 − YES bid	phase1::microstructure
+YES bid 0.004, ask 0.013. What are the NO bid and NO ask?	NO bid 0.987, NO ask 0.996	phase1::microstructure phase1::worked-example
+Why do bid and ask SWAP when you flip sides?	Selling YES to the best YES bidder is the same as buying NO, so the cheapest NO ask comes from the best YES bid.	phase1::microstructure
+On Polymarket, where does de-vigging actually belong?	At the race level: normalize across all mutually exclusive outcomes of a race (Phase 3), not inside one YES/NO contract.	phase1::race-level
+What is the race-level overround?	The sum of YES probabilities over all mutually exclusive outcomes of a race, minus 1.	phase1::race-level
+DE-SEN midpoints sum to 0.9865. What is that called and why can it happen?	An underround (−0.0135). Midpoints aren't tradable prices, so noise, here a 3.4¢ spread on the DEM contract, can push the sum below 1.	phase1::race-level phase1::worked-example
+Can the ASK prices of all outcomes in a race sum below 1?	No, not without creating a free-money arbitrage (buy every outcome for less than the $1 payout).	phase1::race-level
+Why does 2026-RI-GOV need 3 outcomes to sum to ≈ 1?	Polymarket lists an independent outcome (~1.2%). DEM + REP alone ≈ 0.99.	phase1::race-level phase1::worked-example
+Polymarket hierarchy: what is an event?	A group of related markets, e.g. "Rhode Island Senate Election Winner".	phase1::polymarket
+Polymarket hierarchy: what is a market?	One tradable YES/NO question inside an event.	phase1::polymarket
+Polymarket hierarchy: what is a token?	One outcome (YES or NO) of a market. Each token has its own order book and token ID.	phase1::polymarket
+What is a placeholder market on Polymarket?	A pre-created dummy outcome ("Person A", "Party B") with no prices and a bid 0 / ask 1 book. Never map or ingest it.	phase1::entity-resolution
+Searching "Rhode Island Senate" returns a CLOSED event with nearly identical wording. What is it?	The previous cycle (2020). Same words, different election: a classic fuzzy-matching trap.	phase1::entity-resolution
+What is the look-alike trap for RI-SEN-REP?	Market 3344096 in the margin-of-victory event asks nearly the same question but is priced 0.0055 vs 0.0085 for the winner-event market.	phase1::entity-resolution phase1::worked-example
+What must you read before trusting that two contracts are the same question?	The resolution rules: resolution source, timing/runoffs, and how edge cases (e.g. independents) are treated.	phase1::entity-resolution
+Polymarket party markets: does a party-affiliated independent count as a Democrat/Republican?	No. Independents are only covered by an independent outcome. Check whether SIG's rules match.	phase1::entity-resolution phase1::polymarket
+What is the workflow for adding a new mapping?	discover (machine proposes) → read the rules (human decides) → add a CSV row → run seed.	phase1::entity-resolution
+Why find the YES outcome by name instead of assuming index 0?	Assuming order is an unverified coupling to the API. If it ever changes, every probability silently flips.	phase1::entity-resolution phase1::python
+How is reference data written vs observation data?	Reference data (sources, questions, mappings) is upserted. Observations (snapshots) are append-only inserts.	phase1::data-engineering
+What is an upsert in Postgres?	INSERT … ON CONFLICT (key) DO UPDATE SET …, which inserts if new and updates if the key exists.	phase1::data-engineering phase1::sql
+What does "idempotent" mean for a script?	Running it N times has the same effect as running it once.	phase1::data-engineering
+Why does every ingest run share ONE captured_at?	All quotes then describe the same instant, so race sums and cross-question comparisons are fair.	phase1::data-engineering
+captured_at vs source_updated_at?	captured_at = when WE observed it. source_updated_at = when the source last changed it. The gap reveals staleness.	phase1::data-engineering
+Why is each ingest run a single transaction?	Atomicity: all snapshots from a run land together or none do. There are no half-runs.	phase1::data-engineering phase1::sql
+Why doesn't one bad market abort the whole ingest?	Errors are collected and reported per market. Good quotes still land, and a nonzero exit code signals the problem.	phase1::data-engineering
+Why call raise_for_status() on every HTTP response?	So an error page or 5xx is never parsed and stored as if it were data. Fail loudly.	phase1::python phase1::data-engineering
+Why put a CHECK constraint on implied_prob?	A probability outside [0, 1] is always a bug. Rejecting it at the database fails loudly instead of poisoning the time series.	phase1::sql
+Why is it safe to delete a mapping without losing history?	quote_snapshots reference question_key, not the mapping row.	phase1::data-engineering
+Why never edit a migration that has already been applied?	The runner skips applied files, so the edit never runs and databases diverge. Add a new numbered migration.	phase1::data-engineering phase1::sql
+Why use Decimal instead of float for prices?	Binary floats can't represent values like 0.1 exactly. Decimal keeps "0.0085" exact and matches Postgres NUMERIC.	phase1::python
+Why Decimal(str(x)) instead of Decimal(x) for a float x?	Decimal(0.1) preserves the float's error (0.1000000000000000055…). Going through str gives exactly 0.1.	phase1::python
+Why separate fetch() from normalize()?	fetch is I/O only and normalize is a pure function. Pure code can be checked and tested offline, and an API change is contained to one place.	phase1::python phase1::data-engineering
+What is a pure function?	One whose output depends only on its inputs, with no I/O or side effects.	phase1::python
+Why request markets in batches (?id=1&id=2…)?	Fewer round trips and kinder to rate limits than one request per market.	phase1::data-engineering
+Polymarket Gamma API vs CLOB API?	Gamma = indexed metadata (search, descriptions, a copy of best bid/ask). CLOB = the real order-book matching engine.	phase1::polymarket
+Why does ingest have a --dry-run mode?	It fetches and prints without writing (and without needing a DB), so you can inspect output before touching real data.	phase1::data-engineering

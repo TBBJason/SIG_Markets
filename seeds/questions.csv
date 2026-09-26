@@ -1,0 +1,12 @@
+question_key,race_key,cycle,state,office,party,title,resolves_on
+2026-RI-SEN-DEM,2026-RI-SEN,2026,RI,SENATE,DEM,Will the Democratic Party win the Rhode Island Senate?,2026-11-03
+2026-RI-SEN-REP,2026-RI-SEN,2026,RI,SENATE,REP,Will the Republican Party win the Rhode Island Senate?,2026-11-03
+2026-DE-SEN-DEM,2026-DE-SEN,2026,DE,SENATE,DEM,Will the Democratic Party win the Delaware Senate?,2026-11-03
+2026-DE-SEN-REP,2026-DE-SEN,2026,DE,SENATE,REP,Will the Republican Party win the Delaware Senate?,2026-11-03
+2026-RI-GOV-DEM,2026-RI-GOV,2026,RI,GOVERNOR,DEM,Will the Democratic Party win the Rhode Island Governor?,2026-11-03
+2026-RI-GOV-REP,2026-RI-GOV,2026,RI,GOVERNOR,REP,Will the Republican Party win the Rhode Island Governor?,2026-11-03
+2026-RI-GOV-IND,2026-RI-GOV,2026,RI,GOVERNOR,IND,Will an independent win the Rhode Island Governor?,2026-11-03
+2026-OK-SEN-DEM,2026-OK-SEN,2026,OK,SENATE,DEM,Will the Democratic Party win the Oklahoma Senate?,2026-11-03
+2026-OK-SEN-REP,2026-OK-SEN,2026,OK,SENATE,REP,Will the Republican Party win the Oklahoma Senate?,2026-11-03
+2026-NH-SEN-DEM,2026-NH-SEN,2026,NH,SENATE,DEM,Will the Democratic Party win the New Hampshire Senate?,2026-11-03
+2026-NH-SEN-REP,2026-NH-SEN,2026,NH,SENATE,REP,Will the Republican Party win the New Hampshire Senate?,2026-11-03

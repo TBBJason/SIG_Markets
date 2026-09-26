@@ -32,6 +32,11 @@ We store both the raw prices *and* this derived `implied_prob`. Keeping the raw
 numbers means that if we improve the de-vig method later, we can recompute from
 originals instead of having thrown information away. **Never destroy raw data.**
 
+> **Refined in Phase 1:** this formula is bookmaker math. On an order-book
+> market like Polymarket, YES and NO midpoints already sum to exactly 1, and
+> the cost of trading lives in the bid-ask spread instead. The overround that
+> *does* matter shows up across a race's outcomes. See `phase1.md` §2 and §5.
+
 > Forecaster *models* (poll aggregators) have no vig — their output is already a
 > probability. That's exactly why `sources.type` distinguishes `market` vs `model`:
 > they need different handling.
