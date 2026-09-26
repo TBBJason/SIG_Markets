@@ -4,9 +4,13 @@
     python -m pipeline.discover "Georgia Governor" --show-rules
 
 It prints every market in matching events, and flags the traps we have hit:
-closed (a past cycle), placeholder (no prices), and whether it is already
-mapped. It never writes anything. To adopt a market, add a row to
-seeds/mappings/polymarket.csv by hand and run `python -m pipeline.seed`.
+closed (a past cycle), placeholder (inactive/unpriced), and whether it is
+already mapped. It never writes anything.
+
+Most races are mapped automatically by `python -m pipeline.catalog`. Use this
+tool for the leftovers in seeds/catalog/polymarket_review.csv: to adopt one,
+add rows to seeds/questions/manual.csv and seeds/mappings/polymarket.manual.csv
+by hand, then run `python -m pipeline.seed`.
 """
 
 from __future__ import annotations
@@ -14,7 +18,7 @@ from __future__ import annotations
 import argparse
 import json
 
-from pipeline.seed import SEEDS_DIR, read_csv
+from pipeline.seed import load_mappings
 from pipeline.sources import polymarket
 
 
@@ -25,7 +29,7 @@ def main(argv=None) -> None:
     parser.add_argument("--show-rules", action="store_true", help="print each market's resolution rules")
     args = parser.parse_args(argv)
 
-    mapped = {m["external_id"] for m in read_csv(SEEDS_DIR / "mappings" / "polymarket.csv")}
+    mapped = {m["external_id"] for m in load_mappings().get("polymarket", [])}
 
     for event in polymarket.search_events(args.query):
         if event.get("closed") and not args.include_closed:

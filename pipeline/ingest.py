@@ -13,7 +13,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
-from collections import defaultdict
+from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from decimal import Decimal
 from typing import Dict, List, Tuple
@@ -79,31 +79,52 @@ def _fmt(x) -> str:
     return "   -  " if x is None else f"{x:.4f}"
 
 
-def report(rows: List[Tuple[Dict, Quote]]) -> None:
-    print(f"\n{'question':18} {'prob':>7} {'bid':>7} {'ask':>7} {'spread':>7}  rule")
-    for m, q in rows:
-        spr = (q.best_ask - q.best_bid) if q.best_bid is not None and q.best_ask is not None else None
-        print(
-            f"{m['question_key']:18} {_fmt(q.implied_prob):>7} {_fmt(q.best_bid):>7} "
-            f"{_fmt(q.best_ask):>7} {_fmt(spr):>7}  {q.extra['price_rule']}"
-        )
+def _spread(q: Quote):
+    return (q.best_ask - q.best_bid) if q.best_bid is not None and q.best_ask is not None else None
 
-    # Preview of Phase 3: mutually exclusive outcomes of one race should sum
-    # to ~1. The gap is the race-level overround (or a missing outcome).
+
+def _quantile(sorted_vals: List[Decimal], p: float) -> Decimal:
+    return sorted_vals[min(len(sorted_vals) - 1, int(p * len(sorted_vals)))]
+
+
+def report(rows: List[Tuple[Dict, Quote]], verbose: bool = False, top: int = 10) -> None:
+    if verbose:
+        print(f"\n{'question':28} {'prob':>7} {'bid':>7} {'ask':>7} {'spread':>7}  rule")
+        for m, q in rows:
+            print(f"{m['question_key']:28} {_fmt(q.implied_prob):>7} {_fmt(q.best_bid):>7} "
+                  f"{_fmt(q.best_ask):>7} {_fmt(_spread(q)):>7}  {q.extra['price_rule']}")
+
+    # 1. Which rule produced each probability? Lots of last_trade = thin markets.
+    rules = Counter(q.extra["price_rule"] for _, q in rows)
+    print("\nprice rule used:", ", ".join(f"{r}={n}" for r, n in rules.most_common()))
+
+    # 2. Spread distribution: the per-quote trust signal, summarized.
+    spreads = sorted(s for s in (_spread(q) for _, q in rows) if s is not None)
+    if spreads:
+        wide = sum(s > Decimal("0.10") for s in spreads)
+        print(f"spread: median {_quantile(spreads, 0.5):.3f} | p90 {_quantile(spreads, 0.9):.3f} "
+              f"| max {spreads[-1]:.3f} | {wide} of {len(spreads)} wider than $0.10")
+
+    # 3. Race sums (preview of Phase 3): mutually exclusive outcomes should
+    # sum to ~1. A big gap = noisy midpoints, a thin book, or a missing
+    # outcome (see seeds/catalog/polymarket_review.csv for partly mapped races).
     sums: Dict[str, Decimal] = defaultdict(Decimal)
     counts: Dict[str, int] = defaultdict(int)
     for m, q in rows:
         if q.implied_prob is not None:
             sums[m["race_key"]] += q.implied_prob
             counts[m["race_key"]] += 1
-    print(f"\n{'race':14} {'outcomes':>8} {'sum':>7} {'overround':>10}")
-    for race, total in sums.items():
-        print(f"{race:14} {counts[race]:>8} {total:>7.4f} {total - 1:>+10.4f}")
+    worst = sorted(sums, key=lambda r: abs(sums[r] - 1), reverse=True)
+    print(f"\n{len(sums)} races; the {min(top, len(worst))} whose outcomes sum furthest from 1:")
+    print(f"{'race':26} {'outcomes':>8} {'sum':>7} {'overround':>10}")
+    for race in worst[:top]:
+        print(f"{race:26} {counts[race]:>8} {sums[race]:>7.4f} {sums[race] - 1:>+10.4f}")
 
 
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--dry-run", action="store_true", help="print only; no DB needed")
+    parser.add_argument("--verbose", action="store_true", help="print every quote, not just the summary")
     args = parser.parse_args(argv)
 
     captured_at = datetime.now(timezone.utc)
@@ -112,7 +133,7 @@ def main(argv=None) -> int:
         from pipeline.seed import load_mappings_from_csv
 
         rows, errors = collect(load_mappings_from_csv(SOURCE_ID))
-        report(rows)
+        report(rows, verbose=args.verbose)
         print(f"\nDRY RUN at {captured_at.isoformat()}: {len(rows)} quotes, nothing written.")
     else:
         from db.connection import get_connection
@@ -125,7 +146,7 @@ def main(argv=None) -> int:
             rows, errors = collect(mappings)
             insert_snapshots(cur, rows, captured_at)
             conn.commit()  # all rows from this run land together, or none do
-        report(rows)
+        report(rows, verbose=args.verbose)
         print(f"\nWrote {len(rows)} snapshots at {captured_at.isoformat()}.")
 
     for e in errors:

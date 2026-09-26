@@ -91,7 +91,9 @@ not in the per-contract ingestor.
 A search for "Rhode Island Senate" returned all three:
 
 1. **Placeholders.** Polymarket pre-creates dummy outcomes ("Person A",
-   "Party B") with no prices and a 0/1 book. `is_placeholder()` rejects them.
+   "Party B") with a 0/1 book. *Corrected at scale:* some show no prices,
+   but others show a fake 0.5 / 0.5. The reliable test is `active == false`,
+   which `is_placeholder()` now uses (see `phase1-coverage.md` §2).
 2. **Previous cycle.** Event 10255 (2020, closed) asks almost the same
    question. Same words, different election. Filter on `closed` and read the
    dates.
@@ -103,7 +105,9 @@ A search for "Rhode Island Senate" returned all three:
 The workflow that defends against all three is **machine proposes, human
 decides**. `discover` flags candidates, you read the **resolution rules**
 (source: AP + Fox + NBC, runoffs included, independents excluded from party
-outcomes), and only then add a CSV row. That independents rule matters: when
+outcomes), and only then add a CSV row. (At full scale, `catalog` takes
+over the "machine proposes" half for ~1,000 markets. See
+`phase1-coverage.md`.) That independents rule matters: when
 SIG opens, check whether *its* "Democratic Party" question treats a
 party-affiliated independent the same way.
 

@@ -1,0 +1,5 @@
+external_id,question_key,yes_means_yes,notes
+562793,2026-US-SENATE_CONTROL-DEM,true,event which-party-will-win-the-senate-in-2026; majority of voting seats; 50-50 tie goes to the VP's party
+562794,2026-US-SENATE_CONTROL-REP,true,event which-party-will-win-the-senate-in-2026; majority of voting seats; 50-50 tie goes to the VP's party
+562802,2026-US-HOUSE_CONTROL-DEM,true,event which-party-will-win-the-house-in-2026; majority of voting seats; else party of first elected Speaker
+562803,2026-US-HOUSE_CONTROL-REP,true,event which-party-will-win-the-house-in-2026; majority of voting seats; else party of first elected Speaker

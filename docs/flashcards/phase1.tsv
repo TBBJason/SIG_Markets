@@ -32,12 +32,12 @@ Why does 2026-RI-GOV need 3 outcomes to sum to ≈ 1?	Polymarket lists an indepe
 Polymarket hierarchy: what is an event?	A group of related markets, e.g. "Rhode Island Senate Election Winner".	phase1::polymarket
 Polymarket hierarchy: what is a market?	One tradable YES/NO question inside an event.	phase1::polymarket
 Polymarket hierarchy: what is a token?	One outcome (YES or NO) of a market. Each token has its own order book and token ID.	phase1::polymarket
-What is a placeholder market on Polymarket?	A pre-created dummy outcome ("Person A", "Party B") with no prices and a bid 0 / ask 1 book. Never map or ingest it.	phase1::entity-resolution
+What is a placeholder market on Polymarket?	A pre-created dummy outcome ("Person A", "Party B") that is inactive (active = false). Some show NO prices, but some show a fake 0.5 / 0.5 price, so "has prices" is not a safe test. Never map or ingest it.	phase1::entity-resolution
 Searching "Rhode Island Senate" returns a CLOSED event with nearly identical wording. What is it?	The previous cycle (2020). Same words, different election: a classic fuzzy-matching trap.	phase1::entity-resolution
 What is the look-alike trap for RI-SEN-REP?	Market 3344096 in the margin-of-victory event asks nearly the same question but is priced 0.0055 vs 0.0085 for the winner-event market.	phase1::entity-resolution phase1::worked-example
 What must you read before trusting that two contracts are the same question?	The resolution rules: resolution source, timing/runoffs, and how edge cases (e.g. independents) are treated.	phase1::entity-resolution
 Polymarket party markets: does a party-affiliated independent count as a Democrat/Republican?	No. Independents are only covered by an independent outcome. Check whether SIG's rules match.	phase1::entity-resolution phase1::polymarket
-What is the workflow for adding a new mapping?	discover (machine proposes) → read the rules (human decides) → add a CSV row → run seed.	phase1::entity-resolution
+What is the workflow for adding a new mapping?	Standard-wording races: `catalog` generates them and you review the git diff. Leftovers in the review file: discover → read the rules → add rows to the manual CSVs → run seed. Either way the machine proposes and a human decides.	phase1::entity-resolution
 Why find the YES outcome by name instead of assuming index 0?	Assuming order is an unverified coupling to the API. If it ever changes, every probability silently flips.	phase1::entity-resolution phase1::python
 How is reference data written vs observation data?	Reference data (sources, questions, mappings) is upserted. Observations (snapshots) are append-only inserts.	phase1::data-engineering
 What is an upsert in Postgres?	INSERT … ON CONFLICT (key) DO UPDATE SET …, which inserts if new and updates if the key exists.	phase1::data-engineering phase1::sql
