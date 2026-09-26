@@ -1,0 +1,21 @@
+#separator:tab
+#html:false
+#columns:Front	Back
+In a binary prediction market, what does a contract price represent?	The market's implied probability of the event: a price in [0,1] is roughly the collective probability estimate.
+A YES contract costs $0.30. What is the market implying about the event?	The event is roughly 30% likely.
+What is the "overround" (vig) in a binary market?	The amount by which the YES price + NO price exceed 1.00 — the market's built-in margin.
+YES = 0.30 and NO = 0.73. What is the overround?	0.03 (because 0.30 + 0.73 = 1.03).
+Why do raw market prices slightly overstate the true probability?	Because of the overround/vig — the two sides sum to more than 1.
+What is the de-vigging formula for the YES probability?	p_yes = raw_yes / (raw_yes + raw_no)
+De-vig YES = 0.30, NO = 0.73.	0.30 / (0.30 + 0.73) = 0.291
+Why store BOTH raw prices and the derived implied_prob?	So we can recompute with a better method later without having lost the original data. Never destroy raw data.
+Do forecaster/model sources (poll aggregators) have a vig?	No — their output is already a probability, so they need no de-vigging.
+Why does the sources table distinguish type 'market' vs 'model'?	Because markets have prices/vig and models output probabilities directly; they require different handling.
+What is "entity resolution" in this pipeline?	Explicitly linking each source's contract to our own canonical question (via source_mappings).
+Why build the source-to-question mapping by hand instead of fuzzy string matching?	Auto-matching silently pairs contracts with different resolution rules, corrupting downstream numbers invisibly. A wrong mapping is worse than a missing one.
+Why is a canonical 'questions' table needed at all?	Each source words and IDs the same event differently; a canonical question gives one source-independent reference to compare against.
+What does it mean that quote_snapshots is "append-only"?	We only INSERT new rows with a fresh captured_at; we never UPDATE an existing price.
+Why keep the full snapshot history instead of just the latest price?	The time series is the asset: it lets us track moves, see which source reacts first, and backtest once races resolve.
+How is SIG's market modeled in this schema?	As just another row in sources (type 'market'); no special-case table. Edge = SIG's implied_prob vs our blended fair value.
+What is the purpose of the schema_migrations table?	It records which migration files have already been applied, so the runner is idempotent and the schema is reproducible.
+What does race_key group together, and why?	All outcomes of the same race (e.g. both parties); lets us later check P(REP)+P(DEM) ≈ 1 for consistency.

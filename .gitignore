@@ -1,0 +1,15 @@
+# Secrets — never commit the real connection string
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# Notebooks / analysis scratch
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
