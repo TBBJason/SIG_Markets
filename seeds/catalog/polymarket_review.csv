@@ -1,0 +1,79 @@
+reason,event_id,event_title,market_id,question,group_item_title
+event title is not in '<place> <office> Election Winner' format,674583,CA-04 House Election Winner (by individual),2822660,Will Eric Jones win the CA-04 House seat?,Eric Jones
+event title is not in '<place> <office> Election Winner' format,674583,CA-04 House Election Winner (by individual),2822661,Will Mike Thompson win the CA-04 House seat?,Mike Thompson
+event title is not in '<place> <office> Election Winner' format,674585,CA-07 House Election Winner (by individual),2822667,Will Doris Matsui win the CA-07 House seat?,Doris Matsui
+event title is not in '<place> <office> Election Winner' format,674585,CA-07 House Election Winner (by individual),2822668,Will Mai Vang win the CA-07 House seat?,Mai Vang
+event title is not in '<place> <office> Election Winner' format,686285,CA-11 House Election Winner (Individual),2866199,Will Connie Chan win the CA-11 House seat?,Connie Chan
+event title is not in '<place> <office> Election Winner' format,686285,CA-11 House Election Winner (Individual),2866200,Will Scott Wiener win the CA-11 House seat?,Scott Wiener
+event title is not in '<place> <office> Election Winner' format,686300,CA-12 House Election Winner (Individual),2866219,Will Jamie Joyce win the CA-12 House seat?,Jamie Joyce
+event title is not in '<place> <office> Election Winner' format,686300,CA-12 House Election Winner (Individual),2866220,Will Lateefah Simon win the CA-12 House seat?,Lateefah Simon
+event title is not in '<place> <office> Election Winner' format,686301,CA-14 House Election Winner (Individual),2866225,Will Melissa Hernandez win the CA-14 House seat?,Melissa Hernandez
+event title is not in '<place> <office> Election Winner' format,686301,CA-14 House Election Winner (Individual),2866226,Will Aisha Wahab win the CA-14 House seat?,Aisha Wahab
+event title is not in '<place> <office> Election Winner' format,686303,CA-29 House Election Winner (Individual),2866251,Will Angélica María Dueñas win the CA-29 House seat?,Angélica María Dueñas
+event title is not in '<place> <office> Election Winner' format,686303,CA-29 House Election Winner (Individual),2866252,Will Luz Rivas win the CA-29 House seat?,Luz Rivas
+event title is not in '<place> <office> Election Winner' format,686319,CA-34 House Election Winner (Individual),2866295,Will Jimmy Gomez win the CA-34 House seat?,Jimmy Gomez
+event title is not in '<place> <office> Election Winner' format,686319,CA-34 House Election Winner (Individual),2866296,Will Angela Gonzales-Torres win the CA-34 House seat?,Angela Gonzales-Torres
+event title is not in '<place> <office> Election Winner' format,686320,CA-37 House Election Winner (Individual),2866301,Will Sydney Kamlager-Dove win the CA-37 House seat?,Sydney Kamlager-Dove
+event title is not in '<place> <office> Election Winner' format,686320,CA-37 House Election Winner (Individual),2866302,Will Samantha Mota win the CA-37 House seat?,Samantha Mota
+event title is not in '<place> <office> Election Winner' format,686321,CA-40 House Election Winner (Individual),2866307,Will Ken Calvert win the CA-40 House seat?,Ken Calvert
+event title is not in '<place> <office> Election Winner' format,686321,CA-40 House Election Winner (Individual),2866308,Will Young Kim win the CA-40 House seat?,Young Kim
+event title is not in '<place> <office> Election Winner' format,961305,North Carolina Supreme Court Election Winner,4199205,Will the Democrat win the North Carolina Supreme Court general election?,Anita Earls (D)
+event title is not in '<place> <office> Election Winner' format,961305,North Carolina Supreme Court Election Winner,4199206,Will the Republican win the North Carolina Supreme Court general election?,Sarah Stevens (R)
+event title is not in '<place> <office> Election Winner' format,1023494,Texas Railroad Commissioner Election Winner,4558977,Will the Democratic Party candidate win the 2026 Texas Railroad Commissioner election?,Jon Rosenthal (D)
+event title is not in '<place> <office> Election Winner' format,1023494,Texas Railroad Commissioner Election Winner,4558983,Will the Republican Party candidate win the 2026 Texas Railroad Commissioner election?,Bo French (R)
+question wording matches no template (e.g. a named candidate),190688,AK-AL House Election Winner,1279607,Will Bill Hill win the AK-AL House seat?,Bill Hill
+question wording matches no template (e.g. a named candidate),190688,AK-AL House Election Winner,1279608,Will Jim McDermott win the AK-AL House seat?,Jim McDermott
+question wording matches no template (e.g. a named candidate),59234,Alaska Governor Election Winner,635003,Will Click Bishop win the 2026 Alaska governor election?,Click Bishop
+question wording matches no template (e.g. a named candidate),59234,Alaska Governor Election Winner,635004,Will David Bronson win the 2026 Alaska governor election?,David Bronson
+question wording matches no template (e.g. a named candidate),59234,Alaska Governor Election Winner,635005,Will Adam Crum win the 2026 Alaska governor election?,Adam Crum
+question wording matches no template (e.g. a named candidate),59234,Alaska Governor Election Winner,635006,Will Nancy Dahlstrom win the 2026 Alaska governor election?,Nancy Dahlstrom
+question wording matches no template (e.g. a named candidate),59234,Alaska Governor Election Winner,635007,Will Edna DeVries win the 2026 Alaska governor election?,Edna DeVries
+question wording matches no template (e.g. a named candidate),59234,Alaska Governor Election Winner,635008,Will Matt Heilala win the 2026 Alaska governor election?,Matt Heilala
+question wording matches no template (e.g. a named candidate),59234,Alaska Governor Election Winner,635009,Will Shelley Hughes win the 2026 Alaska governor election?,Shelley Hughes
+question wording matches no template (e.g. a named candidate),59234,Alaska Governor Election Winner,635010,Will James Parkin win the 2026 Alaska governor election?,James Parkin
+question wording matches no template (e.g. a named candidate),59234,Alaska Governor Election Winner,635011,Will Treg Taylor win the 2026 Alaska governor election?,Treg Taylor
+question wording matches no template (e.g. a named candidate),59234,Alaska Governor Election Winner,635012,Will Bernadette Wilson win the 2026 Alaska governor election?,Bernadette Wilson
+question wording matches no template (e.g. a named candidate),59234,Alaska Governor Election Winner,635013,Will Lisa Murkowski win the 2026 Alaska governor election?,Lisa Murkowski
+question wording matches no template (e.g. a named candidate),59234,Alaska Governor Election Winner,635014,Will Tom Begich win the 2026 Alaska governor election?,Tom Begich
+question wording matches no template (e.g. a named candidate),59234,Alaska Governor Election Winner,635015,Will Mary Peltola win the 2026 Alaska governor election?,Mary Peltola
+question wording matches no template (e.g. a named candidate),59234,Alaska Governor Election Winner,635016,Will Jonathan Kreiss-Tomkins win the 2026 Alaska governor election?,Jonathan Kreiss-Tomkins
+question wording matches no template (e.g. a named candidate),59234,Alaska Governor Election Winner,635017,Will Hank Kroll win the 2026 Alaska governor election?,Hank Kroll
+question wording matches no template (e.g. a named candidate),59234,Alaska Governor Election Winner,635018,Will Bruce Walden win the 2026 Alaska governor election?,Bruce Walden
+question wording matches no template (e.g. a named candidate),59234,Alaska Governor Election Winner,635019,Will Matt Claman win the 2026 Alaska governor election?,Matt Claman
+question wording matches no template (e.g. a named candidate),59234,Alaska Governor Election Winner,635020,Will Lesil McGuire win the 2026 Alaska governor election?,Lesil McGuire
+question wording matches no template (e.g. a named candidate),59234,Alaska Governor Election Winner,635021,Will Gregg Brelsford win the 2026 Alaska governor election?,Gregg Brelsford
+question wording matches no template (e.g. a named candidate),59234,Alaska Governor Election Winner,635022,Will Jessica Faircloth win the 2026 Alaska governor election?,Jessica Faircloth
+question wording matches no template (e.g. a named candidate),59234,Alaska Governor Election Winner,635023,Will Destry J. Payne Sr. win the 2026 Alaska governor election?,Destry J. Payne Sr.
+question wording matches no template (e.g. a named candidate),59234,Alaska Governor Election Winner,635024,Will Bill Walker win the 2026 Alaska governor election?,Bill Walker
+question wording matches no template (e.g. a named candidate),59233,Alaska Senate Election Winner,634974,Will Dan Sullivan win the Alaska Senate race in 2026?,Sen. Dan Sullivan
+question wording matches no template (e.g. a named candidate),59233,Alaska Senate Election Winner,634975,Will Ann Diener win the Alaska Senate race in 2026?,Ann Diener
+question wording matches no template (e.g. a named candidate),59233,Alaska Senate Election Winner,634976,Will Mary Peltola win the Alaska Senate race in 2026?,Mary Peltola
+question wording matches no template (e.g. a named candidate),59233,Alaska Senate Election Winner,634977,Will Dustin Darden win the Alaska Senate race in 2026?,Dustin Darden
+question wording matches no template (e.g. a named candidate),59233,Alaska Senate Election Winner,634978,Will Richard Grayson win the Alaska Senate race in 2026?,Richard Grayson
+question wording matches no template (e.g. a named candidate),59233,Alaska Senate Election Winner,634979,Will Daniel J. Sullivan Jr. win the Alaska Senate race in 2026?,Daniel J. Sullivan Jr.
+question wording matches no template (e.g. a named candidate),59233,Alaska Senate Election Winner,634980,Will David Leslie win the Alaska Senate race in 2026?,David Leslie
+question wording matches no template (e.g. a named candidate),57096,California Governor Election Winner,628936,Will Rick Caruso win the California Governor Election in 2026?,Rick Caruso
+question wording matches no template (e.g. a named candidate),57096,California Governor Election Winner,628937,Will Alex Padilla win the California Governor Election in 2026?,Alex Padilla
+question wording matches no template (e.g. a named candidate),57096,California Governor Election Winner,628938,Will Katie Porter win the California Governor Election in 2026?,Katie Porter
+question wording matches no template (e.g. a named candidate),57096,California Governor Election Winner,628939,Will Antonio Villaraigosa win the California Governor Election in 2026?,Antonio Villaraigosa
+question wording matches no template (e.g. a named candidate),57096,California Governor Election Winner,628940,Will Steve Hilton win the California Governor Election in 2026?,Steve Hilton
+question wording matches no template (e.g. a named candidate),57096,California Governor Election Winner,628941,Will Xavier Becerra win the California Governor Election in 2026?,Xavier Becerra
+question wording matches no template (e.g. a named candidate),57096,California Governor Election Winner,628942,Will Stephen Cloobeck win the California Governor Election in 2026?,Stephen Cloobeck
+question wording matches no template (e.g. a named candidate),57096,California Governor Election Winner,628943,Will Butch Ware win the California Governor Election in 2026?,Butch Ware
+question wording matches no template (e.g. a named candidate),57096,California Governor Election Winner,628944,Will Betty Yee win the California Governor Election in 2026?,Betty Yee
+question wording matches no template (e.g. a named candidate),57096,California Governor Election Winner,628945,Will Toni Atkins win the California Governor Election in 2026?,Toni Atkins
+question wording matches no template (e.g. a named candidate),57096,California Governor Election Winner,628946,Will Kyle Langford win the California Governor Election in 2026?,Kyle Langford
+question wording matches no template (e.g. a named candidate),57096,California Governor Election Winner,628947,Will Chad Bianco win the California Governor Election in 2026?,Chad Bianco
+question wording matches no template (e.g. a named candidate),57096,California Governor Election Winner,628948,Will Eleni Kounalakis win the California Governor Election in 2026?,Eleni Kounalakis
+question wording matches no template (e.g. a named candidate),57096,California Governor Election Winner,628949,Will Daniel Mercuri win the California Governor Election in 2026?,Daniel Mercuri
+question wording matches no template (e.g. a named candidate),57096,California Governor Election Winner,628950,Will Tony Thurmond win the California Governor Election in 2026?,Tony Thurmond
+question wording matches no template (e.g. a named candidate),57096,California Governor Election Winner,628951,Will Michael Younger win the California Governor Election in 2026?,Michael Younger
+question wording matches no template (e.g. a named candidate),57096,California Governor Election Winner,628952,Will Leo Zacky win the California Governor Election in 2026?,Leo Zacky
+question wording matches no template (e.g. a named candidate),57096,California Governor Election Winner,628953,Will Nicole Shanahan win the California Governor Election in 2026?,Nicole Shanahan
+question wording matches no template (e.g. a named candidate),57096,California Governor Election Winner,628954,Will Eric Swalwell win the California Governor Election in 2026?,Eric Swalwell
+question wording matches no template (e.g. a named candidate),57096,California Governor Election Winner,628955,Will Tom Steyer win the California Governor Election in 2026?,Tom Steyer
+question wording matches no template (e.g. a named candidate),57096,California Governor Election Winner,628956,Will Kamala Harris win the California Governor Election in 2026?,Kamala Harris
+question wording matches no template (e.g. a named candidate),57096,California Governor Election Winner,628957,Will Matt Mahan win the California Governor Election in 2026?,Matt Mahan
+question wording matches no template (e.g. a named candidate),57096,California Governor Election Winner,628958,Will Elaine Culotti win the California Governor Election in 2026?,Elaine Culotti
+question wording matches no template (e.g. a named candidate),57643,Idaho Senate Election Winner,630707,Will Todd Achilles win the Idaho Senate race in 2026?,Todd Achilles (I)
+question wording matches no template (e.g. a named candidate),57670,South Dakota Senate Election Winner,630939,Will Brian Bengs win the South Dakota Senate race in 2026?,Brian Bengs (I)

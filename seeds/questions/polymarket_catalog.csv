@@ -1,0 +1,1055 @@
+question_key,race_key,cycle,state,office,district,party,title,resolves_on
+2026-AK-HOUSE-AL-DEM,2026-AK-HOUSE-AL,2026,AK,HOUSE,AL,DEM,Will the Democratic Party win the AK-AL House seat?,2026-11-03
+2026-AK-HOUSE-AL-REP,2026-AK-HOUSE-AL,2026,AK,HOUSE,AL,REP,Will the Republican Party win the AK-AL House seat?,2026-11-03
+2026-AL-GOV-DEM,2026-AL-GOV,2026,AL,GOVERNOR,,DEM,Will the Democratic Party win the Alabama Governor?,2026-11-03
+2026-AL-GOV-REP,2026-AL-GOV,2026,AL,GOVERNOR,,REP,Will the Republican Party win the Alabama Governor?,2026-11-03
+2026-AL-HOUSE-01-DEM,2026-AL-HOUSE-01,2026,AL,HOUSE,01,DEM,Will the Democratic Party win the AL-01 House seat?,2026-11-03
+2026-AL-HOUSE-01-REP,2026-AL-HOUSE-01,2026,AL,HOUSE,01,REP,Will the Republican Party win the AL-01 House seat?,2026-11-03
+2026-AL-HOUSE-02-DEM,2026-AL-HOUSE-02,2026,AL,HOUSE,02,DEM,Will the Democratic Party win the AL-02 House seat?,2026-11-03
+2026-AL-HOUSE-02-REP,2026-AL-HOUSE-02,2026,AL,HOUSE,02,REP,Will the Republican Party win the AL-02 House seat?,2026-11-03
+2026-AL-HOUSE-03-DEM,2026-AL-HOUSE-03,2026,AL,HOUSE,03,DEM,Will the Democratic Party win the AL-03 House seat?,2026-11-03
+2026-AL-HOUSE-03-REP,2026-AL-HOUSE-03,2026,AL,HOUSE,03,REP,Will the Republican Party win the AL-03 House seat?,2026-11-03
+2026-AL-HOUSE-04-DEM,2026-AL-HOUSE-04,2026,AL,HOUSE,04,DEM,Will the Democratic Party win the AL-04 House seat?,2026-11-03
+2026-AL-HOUSE-04-REP,2026-AL-HOUSE-04,2026,AL,HOUSE,04,REP,Will the Republican Party win the AL-04 House seat?,2026-11-03
+2026-AL-HOUSE-05-DEM,2026-AL-HOUSE-05,2026,AL,HOUSE,05,DEM,Will the Democratic Party win the AL-05 House seat?,2026-11-03
+2026-AL-HOUSE-05-REP,2026-AL-HOUSE-05,2026,AL,HOUSE,05,REP,Will the Republican Party win the AL-05 House seat?,2026-11-03
+2026-AL-HOUSE-06-DEM,2026-AL-HOUSE-06,2026,AL,HOUSE,06,DEM,Will the Democratic Party win the AL-06 House seat?,2026-11-03
+2026-AL-HOUSE-06-REP,2026-AL-HOUSE-06,2026,AL,HOUSE,06,REP,Will the Republican Party win the AL-06 House seat?,2026-11-03
+2026-AL-HOUSE-07-DEM,2026-AL-HOUSE-07,2026,AL,HOUSE,07,DEM,Will the Democratic Party win the AL-07 House seat?,2026-11-03
+2026-AL-HOUSE-07-REP,2026-AL-HOUSE-07,2026,AL,HOUSE,07,REP,Will the Republican Party win the AL-07 House seat?,2026-11-03
+2026-AL-SEN-DEM,2026-AL-SEN,2026,AL,SENATE,,DEM,Will the Democratic Party win the Alabama Senate?,2026-11-03
+2026-AL-SEN-REP,2026-AL-SEN,2026,AL,SENATE,,REP,Will the Republican Party win the Alabama Senate?,2026-11-03
+2026-AR-GOV-DEM,2026-AR-GOV,2026,AR,GOVERNOR,,DEM,Will the Democratic Party win the Arkansas Governor?,2026-11-03
+2026-AR-GOV-REP,2026-AR-GOV,2026,AR,GOVERNOR,,REP,Will the Republican Party win the Arkansas Governor?,2026-11-03
+2026-AR-HOUSE-01-DEM,2026-AR-HOUSE-01,2026,AR,HOUSE,01,DEM,Will the Democratic Party win the AR-01 House seat?,2026-11-03
+2026-AR-HOUSE-01-REP,2026-AR-HOUSE-01,2026,AR,HOUSE,01,REP,Will the Republican Party win the AR-01 House seat?,2026-11-03
+2026-AR-HOUSE-02-DEM,2026-AR-HOUSE-02,2026,AR,HOUSE,02,DEM,Will the Democratic Party win the AR-02 House seat?,2026-11-03
+2026-AR-HOUSE-02-REP,2026-AR-HOUSE-02,2026,AR,HOUSE,02,REP,Will the Republican Party win the AR-02 House seat?,2026-11-03
+2026-AR-HOUSE-03-DEM,2026-AR-HOUSE-03,2026,AR,HOUSE,03,DEM,Will the Democratic Party win the AR-03 House seat?,2026-11-03
+2026-AR-HOUSE-03-REP,2026-AR-HOUSE-03,2026,AR,HOUSE,03,REP,Will the Republican Party win the AR-03 House seat?,2026-11-03
+2026-AR-HOUSE-04-DEM,2026-AR-HOUSE-04,2026,AR,HOUSE,04,DEM,Will the Democratic Party win the AR-04 House seat?,2026-11-03
+2026-AR-HOUSE-04-REP,2026-AR-HOUSE-04,2026,AR,HOUSE,04,REP,Will the Republican Party win the AR-04 House seat?,2026-11-03
+2026-AR-SEN-DEM,2026-AR-SEN,2026,AR,SENATE,,DEM,Will the Democratic Party win the Arkansas Senate?,2026-11-03
+2026-AR-SEN-REP,2026-AR-SEN,2026,AR,SENATE,,REP,Will the Republican Party win the Arkansas Senate?,2026-11-03
+2026-AZ-AG-DEM,2026-AZ-AG,2026,AZ,ATTORNEY_GENERAL,,DEM,Will the Democratic Party win the Arizona Attorney General?,2026-11-03
+2026-AZ-AG-REP,2026-AZ-AG,2026,AZ,ATTORNEY_GENERAL,,REP,Will the Republican Party win the Arizona Attorney General?,2026-11-03
+2026-AZ-GOV-DEM,2026-AZ-GOV,2026,AZ,GOVERNOR,,DEM,Will the Democratic Party win the Arizona Governor?,2026-11-03
+2026-AZ-GOV-REP,2026-AZ-GOV,2026,AZ,GOVERNOR,,REP,Will the Republican Party win the Arizona Governor?,2026-11-03
+2026-AZ-HOUSE-01-DEM,2026-AZ-HOUSE-01,2026,AZ,HOUSE,01,DEM,Will the Democratic Party win the AZ-01 House seat?,2026-11-03
+2026-AZ-HOUSE-01-REP,2026-AZ-HOUSE-01,2026,AZ,HOUSE,01,REP,Will the Republican Party win the AZ-01 House seat?,2026-11-03
+2026-AZ-HOUSE-02-DEM,2026-AZ-HOUSE-02,2026,AZ,HOUSE,02,DEM,Will the Democratic Party win the AZ-02 House seat?,2026-11-03
+2026-AZ-HOUSE-02-REP,2026-AZ-HOUSE-02,2026,AZ,HOUSE,02,REP,Will the Republican Party win the AZ-02 House seat?,2026-11-03
+2026-AZ-HOUSE-03-DEM,2026-AZ-HOUSE-03,2026,AZ,HOUSE,03,DEM,Will the Democratic Party win the AZ-03 House seat?,2026-11-03
+2026-AZ-HOUSE-03-REP,2026-AZ-HOUSE-03,2026,AZ,HOUSE,03,REP,Will the Republican Party win the AZ-03 House seat?,2026-11-03
+2026-AZ-HOUSE-04-DEM,2026-AZ-HOUSE-04,2026,AZ,HOUSE,04,DEM,Will the Democratic Party win the AZ-04 House seat?,2026-11-03
+2026-AZ-HOUSE-04-REP,2026-AZ-HOUSE-04,2026,AZ,HOUSE,04,REP,Will the Republican Party win the AZ-04 House seat?,2026-11-03
+2026-AZ-HOUSE-05-DEM,2026-AZ-HOUSE-05,2026,AZ,HOUSE,05,DEM,Will the Democratic Party win the AZ-05 House seat?,2026-11-03
+2026-AZ-HOUSE-05-REP,2026-AZ-HOUSE-05,2026,AZ,HOUSE,05,REP,Will the Republican Party win the AZ-05 House seat?,2026-11-03
+2026-AZ-HOUSE-06-DEM,2026-AZ-HOUSE-06,2026,AZ,HOUSE,06,DEM,Will the Democratic Party win the AZ-06 House seat?,2026-11-03
+2026-AZ-HOUSE-06-REP,2026-AZ-HOUSE-06,2026,AZ,HOUSE,06,REP,Will the Republican Party win the AZ-06 House seat?,2026-11-03
+2026-AZ-HOUSE-07-DEM,2026-AZ-HOUSE-07,2026,AZ,HOUSE,07,DEM,Will the Democratic Party win the AZ-07 House seat?,2026-11-03
+2026-AZ-HOUSE-07-REP,2026-AZ-HOUSE-07,2026,AZ,HOUSE,07,REP,Will the Republican Party win the AZ-07 House seat?,2026-11-03
+2026-AZ-HOUSE-08-DEM,2026-AZ-HOUSE-08,2026,AZ,HOUSE,08,DEM,Will the Democratic Party win the AZ-08 House seat?,2026-11-03
+2026-AZ-HOUSE-08-REP,2026-AZ-HOUSE-08,2026,AZ,HOUSE,08,REP,Will the Republican Party win the AZ-08 House seat?,2026-11-03
+2026-AZ-HOUSE-09-DEM,2026-AZ-HOUSE-09,2026,AZ,HOUSE,09,DEM,Will the Democratic Party win the AZ-09 House seat?,2026-11-03
+2026-AZ-HOUSE-09-REP,2026-AZ-HOUSE-09,2026,AZ,HOUSE,09,REP,Will the Republican Party win the AZ-09 House seat?,2026-11-03
+2026-AZ-SOS-DEM,2026-AZ-SOS,2026,AZ,SECRETARY_OF_STATE,,DEM,Will the Democratic Party win the Arizona Secretary of State?,2026-11-03
+2026-AZ-SOS-REP,2026-AZ-SOS,2026,AZ,SECRETARY_OF_STATE,,REP,Will the Republican Party win the Arizona Secretary of State?,2026-11-03
+2026-CA-HOUSE-01-DEM,2026-CA-HOUSE-01,2026,CA,HOUSE,01,DEM,Will the Democratic Party win the CA-01 House seat?,2026-11-03
+2026-CA-HOUSE-01-REP,2026-CA-HOUSE-01,2026,CA,HOUSE,01,REP,Will the Republican Party win the CA-01 House seat?,2026-11-03
+2026-CA-HOUSE-02-DEM,2026-CA-HOUSE-02,2026,CA,HOUSE,02,DEM,Will the Democratic Party win the CA-02 House seat?,2026-11-03
+2026-CA-HOUSE-02-REP,2026-CA-HOUSE-02,2026,CA,HOUSE,02,REP,Will the Republican Party win the CA-02 House seat?,2026-11-03
+2026-CA-HOUSE-03-DEM,2026-CA-HOUSE-03,2026,CA,HOUSE,03,DEM,Will the Democratic Party win the CA-03 House seat?,2026-11-03
+2026-CA-HOUSE-03-REP,2026-CA-HOUSE-03,2026,CA,HOUSE,03,REP,Will the Republican Party win the CA-03 House seat?,2026-11-03
+2026-CA-HOUSE-04-DEM,2026-CA-HOUSE-04,2026,CA,HOUSE,04,DEM,Will the Democratic Party win the CA-04 House seat?,2026-11-03
+2026-CA-HOUSE-04-REP,2026-CA-HOUSE-04,2026,CA,HOUSE,04,REP,Will the Republican Party win the CA-04 House seat?,2026-11-03
+2026-CA-HOUSE-05-DEM,2026-CA-HOUSE-05,2026,CA,HOUSE,05,DEM,Will the Democratic Party win the CA-05 House seat?,2026-11-03
+2026-CA-HOUSE-05-REP,2026-CA-HOUSE-05,2026,CA,HOUSE,05,REP,Will the Republican Party win the CA-05 House seat?,2026-11-03
+2026-CA-HOUSE-06-DEM,2026-CA-HOUSE-06,2026,CA,HOUSE,06,DEM,Will the Democratic Party win the CA-06 House seat?,2026-11-03
+2026-CA-HOUSE-06-REP,2026-CA-HOUSE-06,2026,CA,HOUSE,06,REP,Will the Republican Party win the CA-06 House seat?,2026-11-03
+2026-CA-HOUSE-07-DEM,2026-CA-HOUSE-07,2026,CA,HOUSE,07,DEM,Will the Democratic Party win the CA-07 House seat?,2026-11-03
+2026-CA-HOUSE-07-REP,2026-CA-HOUSE-07,2026,CA,HOUSE,07,REP,Will the Republican Party win the CA-07 House seat?,2026-11-03
+2026-CA-HOUSE-08-DEM,2026-CA-HOUSE-08,2026,CA,HOUSE,08,DEM,Will the Democratic Party win the CA-08 House seat?,2026-11-03
+2026-CA-HOUSE-08-REP,2026-CA-HOUSE-08,2026,CA,HOUSE,08,REP,Will the Republican Party win the CA-08 House seat?,2026-11-03
+2026-CA-HOUSE-09-DEM,2026-CA-HOUSE-09,2026,CA,HOUSE,09,DEM,Will the Democratic Party win the CA-09 House seat?,2026-11-03
+2026-CA-HOUSE-09-REP,2026-CA-HOUSE-09,2026,CA,HOUSE,09,REP,Will the Republican Party win the CA-09 House seat?,2026-11-03
+2026-CA-HOUSE-10-DEM,2026-CA-HOUSE-10,2026,CA,HOUSE,10,DEM,Will the Democratic Party win the CA-10 House seat?,2026-11-03
+2026-CA-HOUSE-10-REP,2026-CA-HOUSE-10,2026,CA,HOUSE,10,REP,Will the Republican Party win the CA-10 House seat?,2026-11-03
+2026-CA-HOUSE-11-DEM,2026-CA-HOUSE-11,2026,CA,HOUSE,11,DEM,Will the Democratic Party win the CA-11 House seat?,2026-11-03
+2026-CA-HOUSE-11-REP,2026-CA-HOUSE-11,2026,CA,HOUSE,11,REP,Will the Republican Party win the CA-11 House seat?,2026-11-03
+2026-CA-HOUSE-12-DEM,2026-CA-HOUSE-12,2026,CA,HOUSE,12,DEM,Will the Democratic Party win the CA-12 House seat?,2026-11-03
+2026-CA-HOUSE-12-REP,2026-CA-HOUSE-12,2026,CA,HOUSE,12,REP,Will the Republican Party win the CA-12 House seat?,2026-11-03
+2026-CA-HOUSE-13-DEM,2026-CA-HOUSE-13,2026,CA,HOUSE,13,DEM,Will the Democratic Party win the CA-13 House seat?,2026-11-03
+2026-CA-HOUSE-13-REP,2026-CA-HOUSE-13,2026,CA,HOUSE,13,REP,Will the Republican Party win the CA-13 House seat?,2026-11-03
+2026-CA-HOUSE-14-DEM,2026-CA-HOUSE-14,2026,CA,HOUSE,14,DEM,Will the Democratic Party win the CA-14 House seat?,2026-11-03
+2026-CA-HOUSE-14-REP,2026-CA-HOUSE-14,2026,CA,HOUSE,14,REP,Will the Republican Party win the CA-14 House seat?,2026-11-03
+2026-CA-HOUSE-15-DEM,2026-CA-HOUSE-15,2026,CA,HOUSE,15,DEM,Will the Democratic Party win the CA-15 House seat?,2026-11-03
+2026-CA-HOUSE-15-REP,2026-CA-HOUSE-15,2026,CA,HOUSE,15,REP,Will the Republican Party win the CA-15 House seat?,2026-11-03
+2026-CA-HOUSE-16-DEM,2026-CA-HOUSE-16,2026,CA,HOUSE,16,DEM,Will the Democratic Party win the CA-16 House seat?,2026-11-03
+2026-CA-HOUSE-16-REP,2026-CA-HOUSE-16,2026,CA,HOUSE,16,REP,Will the Republican Party win the CA-16 House seat?,2026-11-03
+2026-CA-HOUSE-17-DEM,2026-CA-HOUSE-17,2026,CA,HOUSE,17,DEM,Will the Democratic Party win the CA-17 House seat?,2026-11-03
+2026-CA-HOUSE-17-REP,2026-CA-HOUSE-17,2026,CA,HOUSE,17,REP,Will the Republican Party win the CA-17 House seat?,2026-11-03
+2026-CA-HOUSE-18-DEM,2026-CA-HOUSE-18,2026,CA,HOUSE,18,DEM,Will the Democratic Party win the CA-18 House seat?,2026-11-03
+2026-CA-HOUSE-18-REP,2026-CA-HOUSE-18,2026,CA,HOUSE,18,REP,Will the Republican Party win the CA-18 House seat?,2026-11-03
+2026-CA-HOUSE-19-DEM,2026-CA-HOUSE-19,2026,CA,HOUSE,19,DEM,Will the Democratic Party win the CA-19 House seat?,2026-11-03
+2026-CA-HOUSE-19-REP,2026-CA-HOUSE-19,2026,CA,HOUSE,19,REP,Will the Republican Party win the CA-19 House seat?,2026-11-03
+2026-CA-HOUSE-20-DEM,2026-CA-HOUSE-20,2026,CA,HOUSE,20,DEM,Will the Democratic Party win the CA-20 House seat?,2026-11-03
+2026-CA-HOUSE-20-REP,2026-CA-HOUSE-20,2026,CA,HOUSE,20,REP,Will the Republican Party win the CA-20 House seat?,2026-11-03
+2026-CA-HOUSE-21-DEM,2026-CA-HOUSE-21,2026,CA,HOUSE,21,DEM,Will the Democratic Party win the CA-21 House seat?,2026-11-03
+2026-CA-HOUSE-21-REP,2026-CA-HOUSE-21,2026,CA,HOUSE,21,REP,Will the Republican Party win the CA-21 House seat?,2026-11-03
+2026-CA-HOUSE-22-DEM,2026-CA-HOUSE-22,2026,CA,HOUSE,22,DEM,Will the Democratic Party win the CA-22 House seat?,2026-11-03
+2026-CA-HOUSE-22-REP,2026-CA-HOUSE-22,2026,CA,HOUSE,22,REP,Will the Republican Party win the CA-22 House seat?,2026-11-03
+2026-CA-HOUSE-23-DEM,2026-CA-HOUSE-23,2026,CA,HOUSE,23,DEM,Will the Democratic Party win the CA-23 House seat?,2026-11-03
+2026-CA-HOUSE-23-REP,2026-CA-HOUSE-23,2026,CA,HOUSE,23,REP,Will the Republican Party win the CA-23 House seat?,2026-11-03
+2026-CA-HOUSE-24-DEM,2026-CA-HOUSE-24,2026,CA,HOUSE,24,DEM,Will the Democratic Party win the CA-24 House seat?,2026-11-03
+2026-CA-HOUSE-24-REP,2026-CA-HOUSE-24,2026,CA,HOUSE,24,REP,Will the Republican Party win the CA-24 House seat?,2026-11-03
+2026-CA-HOUSE-25-DEM,2026-CA-HOUSE-25,2026,CA,HOUSE,25,DEM,Will the Democratic Party win the CA-25 House seat?,2026-11-03
+2026-CA-HOUSE-25-REP,2026-CA-HOUSE-25,2026,CA,HOUSE,25,REP,Will the Republican Party win the CA-25 House seat?,2026-11-03
+2026-CA-HOUSE-26-DEM,2026-CA-HOUSE-26,2026,CA,HOUSE,26,DEM,Will the Democratic Party win the CA-26 House seat?,2026-11-03
+2026-CA-HOUSE-26-REP,2026-CA-HOUSE-26,2026,CA,HOUSE,26,REP,Will the Republican Party win the CA-26 House seat?,2026-11-03
+2026-CA-HOUSE-27-DEM,2026-CA-HOUSE-27,2026,CA,HOUSE,27,DEM,Will the Democratic Party win the CA-27 House seat?,2026-11-03
+2026-CA-HOUSE-27-REP,2026-CA-HOUSE-27,2026,CA,HOUSE,27,REP,Will the Republican Party win the CA-27 House seat?,2026-11-03
+2026-CA-HOUSE-28-DEM,2026-CA-HOUSE-28,2026,CA,HOUSE,28,DEM,Will the Democratic Party win the CA-28 House seat?,2026-11-03
+2026-CA-HOUSE-28-REP,2026-CA-HOUSE-28,2026,CA,HOUSE,28,REP,Will the Republican Party win the CA-28 House seat?,2026-11-03
+2026-CA-HOUSE-29-DEM,2026-CA-HOUSE-29,2026,CA,HOUSE,29,DEM,Will the Democratic Party win the CA-29 House seat?,2026-11-03
+2026-CA-HOUSE-29-REP,2026-CA-HOUSE-29,2026,CA,HOUSE,29,REP,Will the Republican Party win the CA-29 House seat?,2026-11-03
+2026-CA-HOUSE-30-DEM,2026-CA-HOUSE-30,2026,CA,HOUSE,30,DEM,Will the Democratic Party win the CA-30 House seat?,2026-11-03
+2026-CA-HOUSE-30-REP,2026-CA-HOUSE-30,2026,CA,HOUSE,30,REP,Will the Republican Party win the CA-30 House seat?,2026-11-03
+2026-CA-HOUSE-31-DEM,2026-CA-HOUSE-31,2026,CA,HOUSE,31,DEM,Will the Democratic Party win the CA-31 House seat?,2026-11-03
+2026-CA-HOUSE-31-REP,2026-CA-HOUSE-31,2026,CA,HOUSE,31,REP,Will the Republican Party win the CA-31 House seat?,2026-11-03
+2026-CA-HOUSE-32-DEM,2026-CA-HOUSE-32,2026,CA,HOUSE,32,DEM,Will the Democratic Party win the CA-32 House seat?,2026-11-03
+2026-CA-HOUSE-32-REP,2026-CA-HOUSE-32,2026,CA,HOUSE,32,REP,Will the Republican Party win the CA-32 House seat?,2026-11-03
+2026-CA-HOUSE-33-DEM,2026-CA-HOUSE-33,2026,CA,HOUSE,33,DEM,Will the Democratic Party win the CA-33 House seat?,2026-11-03
+2026-CA-HOUSE-33-REP,2026-CA-HOUSE-33,2026,CA,HOUSE,33,REP,Will the Republican Party win the CA-33 House seat?,2026-11-03
+2026-CA-HOUSE-34-DEM,2026-CA-HOUSE-34,2026,CA,HOUSE,34,DEM,Will the Democratic Party win the CA-34 House seat?,2026-11-03
+2026-CA-HOUSE-34-REP,2026-CA-HOUSE-34,2026,CA,HOUSE,34,REP,Will the Republican Party win the CA-34 House seat?,2026-11-03
+2026-CA-HOUSE-35-DEM,2026-CA-HOUSE-35,2026,CA,HOUSE,35,DEM,Will the Democratic Party win the CA-35 House seat?,2026-11-03
+2026-CA-HOUSE-35-REP,2026-CA-HOUSE-35,2026,CA,HOUSE,35,REP,Will the Republican Party win the CA-35 House seat?,2026-11-03
+2026-CA-HOUSE-36-DEM,2026-CA-HOUSE-36,2026,CA,HOUSE,36,DEM,Will the Democratic Party win the CA-36 House seat?,2026-11-03
+2026-CA-HOUSE-36-REP,2026-CA-HOUSE-36,2026,CA,HOUSE,36,REP,Will the Republican Party win the CA-36 House seat?,2026-11-03
+2026-CA-HOUSE-37-DEM,2026-CA-HOUSE-37,2026,CA,HOUSE,37,DEM,Will the Democratic Party win the CA-37 House seat?,2026-11-03
+2026-CA-HOUSE-37-REP,2026-CA-HOUSE-37,2026,CA,HOUSE,37,REP,Will the Republican Party win the CA-37 House seat?,2026-11-03
+2026-CA-HOUSE-38-DEM,2026-CA-HOUSE-38,2026,CA,HOUSE,38,DEM,Will the Democratic Party win the CA-38 House seat?,2026-11-03
+2026-CA-HOUSE-38-REP,2026-CA-HOUSE-38,2026,CA,HOUSE,38,REP,Will the Republican Party win the CA-38 House seat?,2026-11-03
+2026-CA-HOUSE-39-DEM,2026-CA-HOUSE-39,2026,CA,HOUSE,39,DEM,Will the Democratic Party win the CA-39 House seat?,2026-11-03
+2026-CA-HOUSE-39-REP,2026-CA-HOUSE-39,2026,CA,HOUSE,39,REP,Will the Republican Party win the CA-39 House seat?,2026-11-03
+2026-CA-HOUSE-41-DEM,2026-CA-HOUSE-41,2026,CA,HOUSE,41,DEM,Will the Democratic Party win the CA-41 House seat?,2026-11-03
+2026-CA-HOUSE-41-REP,2026-CA-HOUSE-41,2026,CA,HOUSE,41,REP,Will the Republican Party win the CA-41 House seat?,2026-11-03
+2026-CA-HOUSE-42-DEM,2026-CA-HOUSE-42,2026,CA,HOUSE,42,DEM,Will the Democratic Party win the CA-42 House seat?,2026-11-03
+2026-CA-HOUSE-42-REP,2026-CA-HOUSE-42,2026,CA,HOUSE,42,REP,Will the Republican Party win the CA-42 House seat?,2026-11-03
+2026-CA-HOUSE-43-DEM,2026-CA-HOUSE-43,2026,CA,HOUSE,43,DEM,Will the Democratic Party win the CA-43 House seat?,2026-11-03
+2026-CA-HOUSE-43-REP,2026-CA-HOUSE-43,2026,CA,HOUSE,43,REP,Will the Republican Party win the CA-43 House seat?,2026-11-03
+2026-CA-HOUSE-44-DEM,2026-CA-HOUSE-44,2026,CA,HOUSE,44,DEM,Will the Democratic Party win the CA-44 House seat?,2026-11-03
+2026-CA-HOUSE-44-REP,2026-CA-HOUSE-44,2026,CA,HOUSE,44,REP,Will the Republican Party win the CA-44 House seat?,2026-11-03
+2026-CA-HOUSE-45-DEM,2026-CA-HOUSE-45,2026,CA,HOUSE,45,DEM,Will the Democratic Party win the CA-45 House seat?,2026-11-03
+2026-CA-HOUSE-45-REP,2026-CA-HOUSE-45,2026,CA,HOUSE,45,REP,Will the Republican Party win the CA-45 House seat?,2026-11-03
+2026-CA-HOUSE-46-DEM,2026-CA-HOUSE-46,2026,CA,HOUSE,46,DEM,Will the Democratic Party win the CA-46 House seat?,2026-11-03
+2026-CA-HOUSE-46-REP,2026-CA-HOUSE-46,2026,CA,HOUSE,46,REP,Will the Republican Party win the CA-46 House seat?,2026-11-03
+2026-CA-HOUSE-47-DEM,2026-CA-HOUSE-47,2026,CA,HOUSE,47,DEM,Will the Democratic Party win the CA-47 House seat?,2026-11-03
+2026-CA-HOUSE-47-REP,2026-CA-HOUSE-47,2026,CA,HOUSE,47,REP,Will the Republican Party win the CA-47 House seat?,2026-11-03
+2026-CA-HOUSE-48-DEM,2026-CA-HOUSE-48,2026,CA,HOUSE,48,DEM,Will the Democratic Party win the CA-48 House seat?,2026-11-03
+2026-CA-HOUSE-48-REP,2026-CA-HOUSE-48,2026,CA,HOUSE,48,REP,Will the Republican Party win the CA-48 House seat?,2026-11-03
+2026-CA-HOUSE-49-DEM,2026-CA-HOUSE-49,2026,CA,HOUSE,49,DEM,Will the Democratic Party win the CA-49 House seat?,2026-11-03
+2026-CA-HOUSE-49-REP,2026-CA-HOUSE-49,2026,CA,HOUSE,49,REP,Will the Republican Party win the CA-49 House seat?,2026-11-03
+2026-CA-HOUSE-50-DEM,2026-CA-HOUSE-50,2026,CA,HOUSE,50,DEM,Will the Democratic Party win the CA-50 House seat?,2026-11-03
+2026-CA-HOUSE-50-REP,2026-CA-HOUSE-50,2026,CA,HOUSE,50,REP,Will the Republican Party win the CA-50 House seat?,2026-11-03
+2026-CA-HOUSE-51-DEM,2026-CA-HOUSE-51,2026,CA,HOUSE,51,DEM,Will the Democratic Party win the CA-51 House seat?,2026-11-03
+2026-CA-HOUSE-51-REP,2026-CA-HOUSE-51,2026,CA,HOUSE,51,REP,Will the Republican Party win the CA-51 House seat?,2026-11-03
+2026-CA-HOUSE-52-DEM,2026-CA-HOUSE-52,2026,CA,HOUSE,52,DEM,Will the Democratic Party win the CA-52 House seat?,2026-11-03
+2026-CA-HOUSE-52-REP,2026-CA-HOUSE-52,2026,CA,HOUSE,52,REP,Will the Republican Party win the CA-52 House seat?,2026-11-03
+2026-CO-GOV-DEM,2026-CO-GOV,2026,CO,GOVERNOR,,DEM,Will the Democratic Party win the Colorado Governor?,2026-11-03
+2026-CO-GOV-REP,2026-CO-GOV,2026,CO,GOVERNOR,,REP,Will the Republican Party win the Colorado Governor?,2026-11-03
+2026-CO-HOUSE-01-DEM,2026-CO-HOUSE-01,2026,CO,HOUSE,01,DEM,Will the Democratic Party win the CO-01 House seat?,2026-11-03
+2026-CO-HOUSE-01-REP,2026-CO-HOUSE-01,2026,CO,HOUSE,01,REP,Will the Republican Party win the CO-01 House seat?,2026-11-03
+2026-CO-HOUSE-02-DEM,2026-CO-HOUSE-02,2026,CO,HOUSE,02,DEM,Will the Democratic Party win the CO-02 House seat?,2026-11-03
+2026-CO-HOUSE-02-REP,2026-CO-HOUSE-02,2026,CO,HOUSE,02,REP,Will the Republican Party win the CO-02 House seat?,2026-11-03
+2026-CO-HOUSE-03-DEM,2026-CO-HOUSE-03,2026,CO,HOUSE,03,DEM,Will the Democratic Party win the CO-03 House seat?,2026-11-03
+2026-CO-HOUSE-03-REP,2026-CO-HOUSE-03,2026,CO,HOUSE,03,REP,Will the Republican Party win the CO-03 House seat?,2026-11-03
+2026-CO-HOUSE-04-DEM,2026-CO-HOUSE-04,2026,CO,HOUSE,04,DEM,Will the Democratic Party win the CO-04 House seat?,2026-11-03
+2026-CO-HOUSE-04-REP,2026-CO-HOUSE-04,2026,CO,HOUSE,04,REP,Will the Republican Party win the CO-04 House seat?,2026-11-03
+2026-CO-HOUSE-05-DEM,2026-CO-HOUSE-05,2026,CO,HOUSE,05,DEM,Will the Democratic Party win the CO-05 House seat?,2026-11-03
+2026-CO-HOUSE-05-REP,2026-CO-HOUSE-05,2026,CO,HOUSE,05,REP,Will the Republican Party win the CO-05 House seat?,2026-11-03
+2026-CO-HOUSE-06-DEM,2026-CO-HOUSE-06,2026,CO,HOUSE,06,DEM,Will the Democratic Party win the CO-06 House seat?,2026-11-03
+2026-CO-HOUSE-06-REP,2026-CO-HOUSE-06,2026,CO,HOUSE,06,REP,Will the Republican Party win the CO-06 House seat?,2026-11-03
+2026-CO-HOUSE-07-DEM,2026-CO-HOUSE-07,2026,CO,HOUSE,07,DEM,Will the Democratic Party win the CO-07 House seat?,2026-11-03
+2026-CO-HOUSE-07-REP,2026-CO-HOUSE-07,2026,CO,HOUSE,07,REP,Will the Republican Party win the CO-07 House seat?,2026-11-03
+2026-CO-HOUSE-08-DEM,2026-CO-HOUSE-08,2026,CO,HOUSE,08,DEM,Will the Democratic Party win the CO-08 House seat?,2026-11-03
+2026-CO-HOUSE-08-REP,2026-CO-HOUSE-08,2026,CO,HOUSE,08,REP,Will the Republican Party win the CO-08 House seat?,2026-11-03
+2026-CO-SEN-DEM,2026-CO-SEN,2026,CO,SENATE,,DEM,Will the Democratic Party win the Colorado Senate?,2026-11-03
+2026-CO-SEN-REP,2026-CO-SEN,2026,CO,SENATE,,REP,Will the Republican Party win the Colorado Senate?,2026-11-03
+2026-CT-GOV-DEM,2026-CT-GOV,2026,CT,GOVERNOR,,DEM,Will the Democratic Party win the Connecticut Governor?,2026-11-03
+2026-CT-GOV-REP,2026-CT-GOV,2026,CT,GOVERNOR,,REP,Will the Republican Party win the Connecticut Governor?,2026-11-03
+2026-CT-HOUSE-01-DEM,2026-CT-HOUSE-01,2026,CT,HOUSE,01,DEM,Will the Democratic Party win the CT-01 House seat?,2026-11-03
+2026-CT-HOUSE-01-REP,2026-CT-HOUSE-01,2026,CT,HOUSE,01,REP,Will the Republican Party win the CT-01 House seat?,2026-11-03
+2026-CT-HOUSE-02-DEM,2026-CT-HOUSE-02,2026,CT,HOUSE,02,DEM,Will the Democratic Party win the CT-02 House seat?,2026-11-03
+2026-CT-HOUSE-02-REP,2026-CT-HOUSE-02,2026,CT,HOUSE,02,REP,Will the Republican Party win the CT-02 House seat?,2026-11-03
+2026-CT-HOUSE-03-DEM,2026-CT-HOUSE-03,2026,CT,HOUSE,03,DEM,Will the Democratic Party win the CT-03 House seat?,2026-11-03
+2026-CT-HOUSE-03-REP,2026-CT-HOUSE-03,2026,CT,HOUSE,03,REP,Will the Republican Party win the CT-03 House seat?,2026-11-03
+2026-CT-HOUSE-04-DEM,2026-CT-HOUSE-04,2026,CT,HOUSE,04,DEM,Will the Democratic Party win the CT-04 House seat?,2026-11-03
+2026-CT-HOUSE-04-REP,2026-CT-HOUSE-04,2026,CT,HOUSE,04,REP,Will the Republican Party win the CT-04 House seat?,2026-11-03
+2026-CT-HOUSE-05-DEM,2026-CT-HOUSE-05,2026,CT,HOUSE,05,DEM,Will the Democratic Party win the CT-05 House seat?,2026-11-03
+2026-CT-HOUSE-05-REP,2026-CT-HOUSE-05,2026,CT,HOUSE,05,REP,Will the Republican Party win the CT-05 House seat?,2026-11-03
+2026-DE-HOUSE-AL-DEM,2026-DE-HOUSE-AL,2026,DE,HOUSE,AL,DEM,Will the Democratic Party win the DE-AL House seat?,2026-11-03
+2026-DE-HOUSE-AL-REP,2026-DE-HOUSE-AL,2026,DE,HOUSE,AL,REP,Will the Republican Party win the DE-AL House seat?,2026-11-03
+2026-DE-SEN-DEM,2026-DE-SEN,2026,DE,SENATE,,DEM,Will the Democratic Party win the Delaware Senate?,2026-11-03
+2026-DE-SEN-REP,2026-DE-SEN,2026,DE,SENATE,,REP,Will the Republican Party win the Delaware Senate?,2026-11-03
+2026-FL-AG-DEM,2026-FL-AG,2026,FL,ATTORNEY_GENERAL,,DEM,Will the Democratic Party win the Florida Attorney General?,2026-11-03
+2026-FL-AG-REP,2026-FL-AG,2026,FL,ATTORNEY_GENERAL,,REP,Will the Republican Party win the Florida Attorney General?,2026-11-03
+2026-FL-GOV-DEM,2026-FL-GOV,2026,FL,GOVERNOR,,DEM,Will the Democratic Party win the Florida Governor?,2026-11-03
+2026-FL-GOV-REP,2026-FL-GOV,2026,FL,GOVERNOR,,REP,Will the Republican Party win the Florida Governor?,2026-11-03
+2026-FL-HOUSE-01-DEM,2026-FL-HOUSE-01,2026,FL,HOUSE,01,DEM,Will the Democratic Party win the FL-01 House seat?,2026-11-03
+2026-FL-HOUSE-01-REP,2026-FL-HOUSE-01,2026,FL,HOUSE,01,REP,Will the Republican Party win the FL-01 House seat?,2026-11-03
+2026-FL-HOUSE-02-DEM,2026-FL-HOUSE-02,2026,FL,HOUSE,02,DEM,Will the Democratic Party win the FL-02 House seat?,2026-11-03
+2026-FL-HOUSE-02-REP,2026-FL-HOUSE-02,2026,FL,HOUSE,02,REP,Will the Republican Party win the FL-02 House seat?,2026-11-03
+2026-FL-HOUSE-03-DEM,2026-FL-HOUSE-03,2026,FL,HOUSE,03,DEM,Will the Democratic Party win the FL-03 House seat?,2026-11-03
+2026-FL-HOUSE-03-REP,2026-FL-HOUSE-03,2026,FL,HOUSE,03,REP,Will the Republican Party win the FL-03 House seat?,2026-11-03
+2026-FL-HOUSE-04-DEM,2026-FL-HOUSE-04,2026,FL,HOUSE,04,DEM,Will the Democratic Party win the FL-04 House seat?,2026-11-03
+2026-FL-HOUSE-04-REP,2026-FL-HOUSE-04,2026,FL,HOUSE,04,REP,Will the Republican Party win the FL-04 House seat?,2026-11-03
+2026-FL-HOUSE-05-DEM,2026-FL-HOUSE-05,2026,FL,HOUSE,05,DEM,Will the Democratic Party win the FL-05 House seat?,2026-11-03
+2026-FL-HOUSE-05-REP,2026-FL-HOUSE-05,2026,FL,HOUSE,05,REP,Will the Republican Party win the FL-05 House seat?,2026-11-03
+2026-FL-HOUSE-06-DEM,2026-FL-HOUSE-06,2026,FL,HOUSE,06,DEM,Will the Democratic Party win the FL-06 House seat?,2026-11-03
+2026-FL-HOUSE-06-REP,2026-FL-HOUSE-06,2026,FL,HOUSE,06,REP,Will the Republican Party win the FL-06 House seat?,2026-11-03
+2026-FL-HOUSE-07-DEM,2026-FL-HOUSE-07,2026,FL,HOUSE,07,DEM,Will the Democratic Party win the FL-07 House seat?,2026-11-03
+2026-FL-HOUSE-07-REP,2026-FL-HOUSE-07,2026,FL,HOUSE,07,REP,Will the Republican Party win the FL-07 House seat?,2026-11-03
+2026-FL-HOUSE-08-DEM,2026-FL-HOUSE-08,2026,FL,HOUSE,08,DEM,Will the Democratic Party win the FL-08 House seat?,2026-11-03
+2026-FL-HOUSE-08-REP,2026-FL-HOUSE-08,2026,FL,HOUSE,08,REP,Will the Republican Party win the FL-08 House seat?,2026-11-03
+2026-FL-HOUSE-09-DEM,2026-FL-HOUSE-09,2026,FL,HOUSE,09,DEM,Will the Democratic Party win the FL-09 House seat?,2026-11-03
+2026-FL-HOUSE-09-REP,2026-FL-HOUSE-09,2026,FL,HOUSE,09,REP,Will the Republican Party win the FL-09 House seat?,2026-11-03
+2026-FL-HOUSE-10-DEM,2026-FL-HOUSE-10,2026,FL,HOUSE,10,DEM,Will the Democratic Party win the FL-10 House seat?,2026-11-03
+2026-FL-HOUSE-10-REP,2026-FL-HOUSE-10,2026,FL,HOUSE,10,REP,Will the Republican Party win the FL-10 House seat?,2026-11-03
+2026-FL-HOUSE-11-DEM,2026-FL-HOUSE-11,2026,FL,HOUSE,11,DEM,Will the Democratic Party win the FL-11 House seat?,2026-11-03
+2026-FL-HOUSE-11-REP,2026-FL-HOUSE-11,2026,FL,HOUSE,11,REP,Will the Republican Party win the FL-11 House seat?,2026-11-03
+2026-FL-HOUSE-12-DEM,2026-FL-HOUSE-12,2026,FL,HOUSE,12,DEM,Will the Democratic Party win the FL-12 House seat?,2026-11-03
+2026-FL-HOUSE-12-REP,2026-FL-HOUSE-12,2026,FL,HOUSE,12,REP,Will the Republican Party win the FL-12 House seat?,2026-11-03
+2026-FL-HOUSE-13-DEM,2026-FL-HOUSE-13,2026,FL,HOUSE,13,DEM,Will the Democratic Party win the FL-13 House seat?,2026-11-03
+2026-FL-HOUSE-13-REP,2026-FL-HOUSE-13,2026,FL,HOUSE,13,REP,Will the Republican Party win the FL-13 House seat?,2026-11-03
+2026-FL-HOUSE-14-DEM,2026-FL-HOUSE-14,2026,FL,HOUSE,14,DEM,Will the Democratic Party win the FL-14 House seat?,2026-11-03
+2026-FL-HOUSE-14-REP,2026-FL-HOUSE-14,2026,FL,HOUSE,14,REP,Will the Republican Party win the FL-14 House seat?,2026-11-03
+2026-FL-HOUSE-15-DEM,2026-FL-HOUSE-15,2026,FL,HOUSE,15,DEM,Will the Democratic Party win the FL-15 House seat?,2026-11-03
+2026-FL-HOUSE-15-REP,2026-FL-HOUSE-15,2026,FL,HOUSE,15,REP,Will the Republican Party win the FL-15 House seat?,2026-11-03
+2026-FL-HOUSE-16-DEM,2026-FL-HOUSE-16,2026,FL,HOUSE,16,DEM,Will the Democratic Party win the FL-16 House seat?,2026-11-03
+2026-FL-HOUSE-16-REP,2026-FL-HOUSE-16,2026,FL,HOUSE,16,REP,Will the Republican Party win the FL-16 House seat?,2026-11-03
+2026-FL-HOUSE-17-DEM,2026-FL-HOUSE-17,2026,FL,HOUSE,17,DEM,Will the Democratic Party win the FL-17 House seat?,2026-11-03
+2026-FL-HOUSE-17-REP,2026-FL-HOUSE-17,2026,FL,HOUSE,17,REP,Will the Republican Party win the FL-17 House seat?,2026-11-03
+2026-FL-HOUSE-18-DEM,2026-FL-HOUSE-18,2026,FL,HOUSE,18,DEM,Will the Democratic Party win the FL-18 House seat?,2026-11-03
+2026-FL-HOUSE-18-REP,2026-FL-HOUSE-18,2026,FL,HOUSE,18,REP,Will the Republican Party win the FL-18 House seat?,2026-11-03
+2026-FL-HOUSE-19-DEM,2026-FL-HOUSE-19,2026,FL,HOUSE,19,DEM,Will the Democratic Party win the FL-19 House seat?,2026-11-03
+2026-FL-HOUSE-19-REP,2026-FL-HOUSE-19,2026,FL,HOUSE,19,REP,Will the Republican Party win the FL-19 House seat?,2026-11-03
+2026-FL-HOUSE-20-DEM,2026-FL-HOUSE-20,2026,FL,HOUSE,20,DEM,Will the Democratic Party win the FL-20 House seat?,2026-11-03
+2026-FL-HOUSE-20-REP,2026-FL-HOUSE-20,2026,FL,HOUSE,20,REP,Will the Republican Party win the FL-20 House seat?,2026-11-03
+2026-FL-HOUSE-21-DEM,2026-FL-HOUSE-21,2026,FL,HOUSE,21,DEM,Will the Democratic Party win the FL-21 House seat?,2026-11-03
+2026-FL-HOUSE-21-REP,2026-FL-HOUSE-21,2026,FL,HOUSE,21,REP,Will the Republican Party win the FL-21 House seat?,2026-11-03
+2026-FL-HOUSE-22-DEM,2026-FL-HOUSE-22,2026,FL,HOUSE,22,DEM,Will the Democratic Party win the FL-22 House seat?,2026-11-03
+2026-FL-HOUSE-22-REP,2026-FL-HOUSE-22,2026,FL,HOUSE,22,REP,Will the Republican Party win the FL-22 House seat?,2026-11-03
+2026-FL-HOUSE-23-DEM,2026-FL-HOUSE-23,2026,FL,HOUSE,23,DEM,Will the Democratic Party win the FL-23 House seat?,2026-11-03
+2026-FL-HOUSE-23-REP,2026-FL-HOUSE-23,2026,FL,HOUSE,23,REP,Will the Republican Party win the FL-23 House seat?,2026-11-03
+2026-FL-HOUSE-24-DEM,2026-FL-HOUSE-24,2026,FL,HOUSE,24,DEM,Will the Democratic Party win the FL-24 House seat?,2026-11-03
+2026-FL-HOUSE-24-REP,2026-FL-HOUSE-24,2026,FL,HOUSE,24,REP,Will the Republican Party win the FL-24 House seat?,2026-11-03
+2026-FL-HOUSE-25-DEM,2026-FL-HOUSE-25,2026,FL,HOUSE,25,DEM,Will the Democratic Party win the FL-25 House seat?,2026-11-03
+2026-FL-HOUSE-25-REP,2026-FL-HOUSE-25,2026,FL,HOUSE,25,REP,Will the Republican Party win the FL-25 House seat?,2026-11-03
+2026-FL-HOUSE-26-DEM,2026-FL-HOUSE-26,2026,FL,HOUSE,26,DEM,Will the Democratic Party win the FL-26 House seat?,2026-11-03
+2026-FL-HOUSE-26-REP,2026-FL-HOUSE-26,2026,FL,HOUSE,26,REP,Will the Republican Party win the FL-26 House seat?,2026-11-03
+2026-FL-HOUSE-27-DEM,2026-FL-HOUSE-27,2026,FL,HOUSE,27,DEM,Will the Democratic Party win the FL-27 House seat?,2026-11-03
+2026-FL-HOUSE-27-REP,2026-FL-HOUSE-27,2026,FL,HOUSE,27,REP,Will the Republican Party win the FL-27 House seat?,2026-11-03
+2026-FL-HOUSE-28-DEM,2026-FL-HOUSE-28,2026,FL,HOUSE,28,DEM,Will the Democratic Party win the FL-28 House seat?,2026-11-03
+2026-FL-HOUSE-28-REP,2026-FL-HOUSE-28,2026,FL,HOUSE,28,REP,Will the Republican Party win the FL-28 House seat?,2026-11-03
+2026-FL-SEN-DEM,2026-FL-SEN,2026,FL,SENATE,,DEM,Will the Democratic Party win the Florida Senate?,2026-11-03
+2026-FL-SEN-REP,2026-FL-SEN,2026,FL,SENATE,,REP,Will the Republican Party win the Florida Senate?,2026-11-03
+2026-GA-AG-DEM,2026-GA-AG,2026,GA,ATTORNEY_GENERAL,,DEM,Will the Democratic Party win the Georgia Attorney General?,2026-11-03
+2026-GA-AG-REP,2026-GA-AG,2026,GA,ATTORNEY_GENERAL,,REP,Will the Republican Party win the Georgia Attorney General?,2026-11-03
+2026-GA-GOV-DEM,2026-GA-GOV,2026,GA,GOVERNOR,,DEM,Will the Democratic Party win the Georgia Governor?,2026-11-03
+2026-GA-GOV-REP,2026-GA-GOV,2026,GA,GOVERNOR,,REP,Will the Republican Party win the Georgia Governor?,2026-11-03
+2026-GA-HOUSE-01-DEM,2026-GA-HOUSE-01,2026,GA,HOUSE,01,DEM,Will the Democratic Party win the GA-01 House seat?,2026-11-03
+2026-GA-HOUSE-01-REP,2026-GA-HOUSE-01,2026,GA,HOUSE,01,REP,Will the Republican Party win the GA-01 House seat?,2026-11-03
+2026-GA-HOUSE-02-DEM,2026-GA-HOUSE-02,2026,GA,HOUSE,02,DEM,Will the Democratic Party win the GA-02 House seat?,2026-11-03
+2026-GA-HOUSE-02-REP,2026-GA-HOUSE-02,2026,GA,HOUSE,02,REP,Will the Republican Party win the GA-02 House seat?,2026-11-03
+2026-GA-HOUSE-03-DEM,2026-GA-HOUSE-03,2026,GA,HOUSE,03,DEM,Will the Democratic Party win the GA-03 House seat?,2026-11-03
+2026-GA-HOUSE-03-REP,2026-GA-HOUSE-03,2026,GA,HOUSE,03,REP,Will the Republican Party win the GA-03 House seat?,2026-11-03
+2026-GA-HOUSE-04-DEM,2026-GA-HOUSE-04,2026,GA,HOUSE,04,DEM,Will the Democratic Party win the GA-04 House seat?,2026-11-03
+2026-GA-HOUSE-04-REP,2026-GA-HOUSE-04,2026,GA,HOUSE,04,REP,Will the Republican Party win the GA-04 House seat?,2026-11-03
+2026-GA-HOUSE-05-DEM,2026-GA-HOUSE-05,2026,GA,HOUSE,05,DEM,Will the Democratic Party win the GA-05 House seat?,2026-11-03
+2026-GA-HOUSE-05-REP,2026-GA-HOUSE-05,2026,GA,HOUSE,05,REP,Will the Republican Party win the GA-05 House seat?,2026-11-03
+2026-GA-HOUSE-06-DEM,2026-GA-HOUSE-06,2026,GA,HOUSE,06,DEM,Will the Democratic Party win the GA-06 House seat?,2026-11-03
+2026-GA-HOUSE-06-REP,2026-GA-HOUSE-06,2026,GA,HOUSE,06,REP,Will the Republican Party win the GA-06 House seat?,2026-11-03
+2026-GA-HOUSE-07-DEM,2026-GA-HOUSE-07,2026,GA,HOUSE,07,DEM,Will the Democratic Party win the GA-07 House seat?,2026-11-03
+2026-GA-HOUSE-07-REP,2026-GA-HOUSE-07,2026,GA,HOUSE,07,REP,Will the Republican Party win the GA-07 House seat?,2026-11-03
+2026-GA-HOUSE-08-DEM,2026-GA-HOUSE-08,2026,GA,HOUSE,08,DEM,Will the Democratic Party win the GA-08 House seat?,2026-11-03
+2026-GA-HOUSE-08-REP,2026-GA-HOUSE-08,2026,GA,HOUSE,08,REP,Will the Republican Party win the GA-08 House seat?,2026-11-03
+2026-GA-HOUSE-09-DEM,2026-GA-HOUSE-09,2026,GA,HOUSE,09,DEM,Will the Democratic Party win the GA-09 House seat?,2026-11-03
+2026-GA-HOUSE-09-REP,2026-GA-HOUSE-09,2026,GA,HOUSE,09,REP,Will the Republican Party win the GA-09 House seat?,2026-11-03
+2026-GA-HOUSE-10-DEM,2026-GA-HOUSE-10,2026,GA,HOUSE,10,DEM,Will the Democratic Party win the GA-10 House seat?,2026-11-03
+2026-GA-HOUSE-10-REP,2026-GA-HOUSE-10,2026,GA,HOUSE,10,REP,Will the Republican Party win the GA-10 House seat?,2026-11-03
+2026-GA-HOUSE-11-DEM,2026-GA-HOUSE-11,2026,GA,HOUSE,11,DEM,Will the Democratic Party win the GA-11 House seat?,2026-11-03
+2026-GA-HOUSE-11-REP,2026-GA-HOUSE-11,2026,GA,HOUSE,11,REP,Will the Republican Party win the GA-11 House seat?,2026-11-03
+2026-GA-HOUSE-12-DEM,2026-GA-HOUSE-12,2026,GA,HOUSE,12,DEM,Will the Democratic Party win the GA-12 House seat?,2026-11-03
+2026-GA-HOUSE-12-REP,2026-GA-HOUSE-12,2026,GA,HOUSE,12,REP,Will the Republican Party win the GA-12 House seat?,2026-11-03
+2026-GA-HOUSE-13-DEM,2026-GA-HOUSE-13,2026,GA,HOUSE,13,DEM,Will the Democratic Party win the GA-13 House seat?,2026-11-03
+2026-GA-HOUSE-13-REP,2026-GA-HOUSE-13,2026,GA,HOUSE,13,REP,Will the Republican Party win the GA-13 House seat?,2026-11-03
+2026-GA-HOUSE-14-DEM,2026-GA-HOUSE-14,2026,GA,HOUSE,14,DEM,Will the Democratic Party win the GA-14 House seat?,2026-11-03
+2026-GA-HOUSE-14-REP,2026-GA-HOUSE-14,2026,GA,HOUSE,14,REP,Will the Republican Party win the GA-14 House seat?,2026-11-03
+2026-GA-LTGOV-DEM,2026-GA-LTGOV,2026,GA,LIEUTENANT_GOVERNOR,,DEM,Will the Democratic Party win the Georgia Lieutenant Governor?,2026-11-03
+2026-GA-LTGOV-REP,2026-GA-LTGOV,2026,GA,LIEUTENANT_GOVERNOR,,REP,Will the Republican Party win the Georgia Lieutenant Governor?,2026-11-03
+2026-GA-SEN-DEM,2026-GA-SEN,2026,GA,SENATE,,DEM,Will the Democratic Party win the Georgia Senate?,2026-11-03
+2026-GA-SEN-REP,2026-GA-SEN,2026,GA,SENATE,,REP,Will the Republican Party win the Georgia Senate?,2026-11-03
+2026-GA-SOS-DEM,2026-GA-SOS,2026,GA,SECRETARY_OF_STATE,,DEM,Will the Democratic Party win the Georgia Secretary of State?,2026-11-03
+2026-GA-SOS-REP,2026-GA-SOS,2026,GA,SECRETARY_OF_STATE,,REP,Will the Republican Party win the Georgia Secretary of State?,2026-11-03
+2026-GU-GOV-DEM,2026-GU-GOV,2026,GU,GOVERNOR,,DEM,Will the Democratic Party win the Guam Governor?,2026-11-03
+2026-GU-GOV-REP,2026-GU-GOV,2026,GU,GOVERNOR,,REP,Will the Republican Party win the Guam Governor?,2026-11-03
+2026-HI-GOV-DEM,2026-HI-GOV,2026,HI,GOVERNOR,,DEM,Will the Democratic Party win the Hawaii Governor?,2026-11-03
+2026-HI-GOV-REP,2026-HI-GOV,2026,HI,GOVERNOR,,REP,Will the Republican Party win the Hawaii Governor?,2026-11-03
+2026-HI-HOUSE-01-DEM,2026-HI-HOUSE-01,2026,HI,HOUSE,01,DEM,Will the Democratic Party win the HI-01 House seat?,2026-11-03
+2026-HI-HOUSE-01-REP,2026-HI-HOUSE-01,2026,HI,HOUSE,01,REP,Will the Republican Party win the HI-01 House seat?,2026-11-03
+2026-HI-HOUSE-02-DEM,2026-HI-HOUSE-02,2026,HI,HOUSE,02,DEM,Will the Democratic Party win the HI-02 House seat?,2026-11-03
+2026-HI-HOUSE-02-REP,2026-HI-HOUSE-02,2026,HI,HOUSE,02,REP,Will the Republican Party win the HI-02 House seat?,2026-11-03
+2026-IA-AG-DEM,2026-IA-AG,2026,IA,ATTORNEY_GENERAL,,DEM,Will the Democratic Party win the Iowa Attorney General?,2026-11-03
+2026-IA-AG-REP,2026-IA-AG,2026,IA,ATTORNEY_GENERAL,,REP,Will the Republican Party win the Iowa Attorney General?,2026-11-03
+2026-IA-GOV-DEM,2026-IA-GOV,2026,IA,GOVERNOR,,DEM,Will the Democratic Party win the Iowa Governor?,2026-11-03
+2026-IA-GOV-REP,2026-IA-GOV,2026,IA,GOVERNOR,,REP,Will the Republican Party win the Iowa Governor?,2026-11-03
+2026-IA-HOUSE-01-DEM,2026-IA-HOUSE-01,2026,IA,HOUSE,01,DEM,Will the Democratic Party win the IA-01 House seat?,2026-11-03
+2026-IA-HOUSE-01-REP,2026-IA-HOUSE-01,2026,IA,HOUSE,01,REP,Will the Republican Party win the IA-01 House seat?,2026-11-03
+2026-IA-HOUSE-02-DEM,2026-IA-HOUSE-02,2026,IA,HOUSE,02,DEM,Will the Democratic Party win the IA-02 House seat?,2026-11-03
+2026-IA-HOUSE-02-REP,2026-IA-HOUSE-02,2026,IA,HOUSE,02,REP,Will the Republican Party win the IA-02 House seat?,2026-11-03
+2026-IA-HOUSE-03-DEM,2026-IA-HOUSE-03,2026,IA,HOUSE,03,DEM,Will the Democratic Party win the IA-03 House seat?,2026-11-03
+2026-IA-HOUSE-03-REP,2026-IA-HOUSE-03,2026,IA,HOUSE,03,REP,Will the Republican Party win the IA-03 House seat?,2026-11-03
+2026-IA-HOUSE-04-DEM,2026-IA-HOUSE-04,2026,IA,HOUSE,04,DEM,Will the Democratic Party win the IA-04 House seat?,2026-11-03
+2026-IA-HOUSE-04-REP,2026-IA-HOUSE-04,2026,IA,HOUSE,04,REP,Will the Republican Party win the IA-04 House seat?,2026-11-03
+2026-IA-SEN-DEM,2026-IA-SEN,2026,IA,SENATE,,DEM,Will the Democratic Party win the Iowa Senate?,2026-11-03
+2026-IA-SEN-REP,2026-IA-SEN,2026,IA,SENATE,,REP,Will the Republican Party win the Iowa Senate?,2026-11-03
+2026-ID-GOV-DEM,2026-ID-GOV,2026,ID,GOVERNOR,,DEM,Will the Democratic Party win the Idaho Governor?,2026-11-03
+2026-ID-GOV-REP,2026-ID-GOV,2026,ID,GOVERNOR,,REP,Will the Republican Party win the Idaho Governor?,2026-11-03
+2026-ID-HOUSE-01-DEM,2026-ID-HOUSE-01,2026,ID,HOUSE,01,DEM,Will the Democratic Party win the ID-01 House seat?,2026-11-03
+2026-ID-HOUSE-01-REP,2026-ID-HOUSE-01,2026,ID,HOUSE,01,REP,Will the Republican Party win the ID-01 House seat?,2026-11-03
+2026-ID-HOUSE-02-DEM,2026-ID-HOUSE-02,2026,ID,HOUSE,02,DEM,Will the Democratic Party win the ID-02 House seat?,2026-11-03
+2026-ID-HOUSE-02-REP,2026-ID-HOUSE-02,2026,ID,HOUSE,02,REP,Will the Republican Party win the ID-02 House seat?,2026-11-03
+2026-ID-SEN-DEM,2026-ID-SEN,2026,ID,SENATE,,DEM,Will the Democratic Party win the Idaho Senate?,2026-11-03
+2026-ID-SEN-REP,2026-ID-SEN,2026,ID,SENATE,,REP,Will the Republican Party win the Idaho Senate?,2026-11-03
+2026-IL-GOV-DEM,2026-IL-GOV,2026,IL,GOVERNOR,,DEM,Will the Democratic Party win the Illinois Governor?,2026-11-03
+2026-IL-GOV-REP,2026-IL-GOV,2026,IL,GOVERNOR,,REP,Will the Republican Party win the Illinois Governor?,2026-11-03
+2026-IL-HOUSE-01-DEM,2026-IL-HOUSE-01,2026,IL,HOUSE,01,DEM,Will the Democratic Party win the IL-01 House seat?,2026-11-03
+2026-IL-HOUSE-01-REP,2026-IL-HOUSE-01,2026,IL,HOUSE,01,REP,Will the Republican Party win the IL-01 House seat?,2026-11-03
+2026-IL-HOUSE-02-DEM,2026-IL-HOUSE-02,2026,IL,HOUSE,02,DEM,Will the Democratic Party win the IL-02 House seat?,2026-11-03
+2026-IL-HOUSE-02-REP,2026-IL-HOUSE-02,2026,IL,HOUSE,02,REP,Will the Republican Party win the IL-02 House seat?,2026-11-03
+2026-IL-HOUSE-03-DEM,2026-IL-HOUSE-03,2026,IL,HOUSE,03,DEM,Will the Democratic Party win the IL-03 House seat?,2026-11-03
+2026-IL-HOUSE-03-REP,2026-IL-HOUSE-03,2026,IL,HOUSE,03,REP,Will the Republican Party win the IL-03 House seat?,2026-11-03
+2026-IL-HOUSE-04-DEM,2026-IL-HOUSE-04,2026,IL,HOUSE,04,DEM,Will the Democratic Party win the IL-04 House seat?,2026-11-03
+2026-IL-HOUSE-04-REP,2026-IL-HOUSE-04,2026,IL,HOUSE,04,REP,Will the Republican Party win the IL-04 House seat?,2026-11-03
+2026-IL-HOUSE-05-DEM,2026-IL-HOUSE-05,2026,IL,HOUSE,05,DEM,Will the Democratic Party win the IL-05 House seat?,2026-11-03
+2026-IL-HOUSE-05-REP,2026-IL-HOUSE-05,2026,IL,HOUSE,05,REP,Will the Republican Party win the IL-05 House seat?,2026-11-03
+2026-IL-HOUSE-06-DEM,2026-IL-HOUSE-06,2026,IL,HOUSE,06,DEM,Will the Democratic Party win the IL-06 House seat?,2026-11-03
+2026-IL-HOUSE-06-REP,2026-IL-HOUSE-06,2026,IL,HOUSE,06,REP,Will the Republican Party win the IL-06 House seat?,2026-11-03
+2026-IL-HOUSE-07-DEM,2026-IL-HOUSE-07,2026,IL,HOUSE,07,DEM,Will the Democratic Party win the IL-07 House seat?,2026-11-03
+2026-IL-HOUSE-07-REP,2026-IL-HOUSE-07,2026,IL,HOUSE,07,REP,Will the Republican Party win the IL-07 House seat?,2026-11-03
+2026-IL-HOUSE-08-DEM,2026-IL-HOUSE-08,2026,IL,HOUSE,08,DEM,Will the Democratic Party win the IL-08 House seat?,2026-11-03
+2026-IL-HOUSE-08-REP,2026-IL-HOUSE-08,2026,IL,HOUSE,08,REP,Will the Republican Party win the IL-08 House seat?,2026-11-03
+2026-IL-HOUSE-09-DEM,2026-IL-HOUSE-09,2026,IL,HOUSE,09,DEM,Will the Democratic Party win the IL-09 House seat?,2026-11-03
+2026-IL-HOUSE-09-REP,2026-IL-HOUSE-09,2026,IL,HOUSE,09,REP,Will the Republican Party win the IL-09 House seat?,2026-11-03
+2026-IL-HOUSE-10-DEM,2026-IL-HOUSE-10,2026,IL,HOUSE,10,DEM,Will the Democratic Party win the IL-10 House seat?,2026-11-03
+2026-IL-HOUSE-10-REP,2026-IL-HOUSE-10,2026,IL,HOUSE,10,REP,Will the Republican Party win the IL-10 House seat?,2026-11-03
+2026-IL-HOUSE-11-DEM,2026-IL-HOUSE-11,2026,IL,HOUSE,11,DEM,Will the Democratic Party win the IL-11 House seat?,2026-11-03
+2026-IL-HOUSE-11-REP,2026-IL-HOUSE-11,2026,IL,HOUSE,11,REP,Will the Republican Party win the IL-11 House seat?,2026-11-03
+2026-IL-HOUSE-12-DEM,2026-IL-HOUSE-12,2026,IL,HOUSE,12,DEM,Will the Democratic Party win the IL-12 House seat?,2026-11-03
+2026-IL-HOUSE-12-REP,2026-IL-HOUSE-12,2026,IL,HOUSE,12,REP,Will the Republican Party win the IL-12 House seat?,2026-11-03
+2026-IL-HOUSE-13-DEM,2026-IL-HOUSE-13,2026,IL,HOUSE,13,DEM,Will the Democratic Party win the IL-13 House seat?,2026-11-03
+2026-IL-HOUSE-13-REP,2026-IL-HOUSE-13,2026,IL,HOUSE,13,REP,Will the Republican Party win the IL-13 House seat?,2026-11-03
+2026-IL-HOUSE-14-DEM,2026-IL-HOUSE-14,2026,IL,HOUSE,14,DEM,Will the Democratic Party win the IL-14 House seat?,2026-11-03
+2026-IL-HOUSE-14-REP,2026-IL-HOUSE-14,2026,IL,HOUSE,14,REP,Will the Republican Party win the IL-14 House seat?,2026-11-03
+2026-IL-HOUSE-15-DEM,2026-IL-HOUSE-15,2026,IL,HOUSE,15,DEM,Will the Democratic Party win the IL-15 House seat?,2026-11-03
+2026-IL-HOUSE-15-REP,2026-IL-HOUSE-15,2026,IL,HOUSE,15,REP,Will the Republican Party win the IL-15 House seat?,2026-11-03
+2026-IL-HOUSE-16-DEM,2026-IL-HOUSE-16,2026,IL,HOUSE,16,DEM,Will the Democratic Party win the IL-16 House seat?,2026-11-03
+2026-IL-HOUSE-16-REP,2026-IL-HOUSE-16,2026,IL,HOUSE,16,REP,Will the Republican Party win the IL-16 House seat?,2026-11-03
+2026-IL-HOUSE-17-DEM,2026-IL-HOUSE-17,2026,IL,HOUSE,17,DEM,Will the Democratic Party win the IL-17 House seat?,2026-11-03
+2026-IL-HOUSE-17-REP,2026-IL-HOUSE-17,2026,IL,HOUSE,17,REP,Will the Republican Party win the IL-17 House seat?,2026-11-03
+2026-IL-SEN-DEM,2026-IL-SEN,2026,IL,SENATE,,DEM,Will the Democratic Party win the Illinois Senate?,2026-11-03
+2026-IL-SEN-REP,2026-IL-SEN,2026,IL,SENATE,,REP,Will the Republican Party win the Illinois Senate?,2026-11-03
+2026-IN-HOUSE-01-DEM,2026-IN-HOUSE-01,2026,IN,HOUSE,01,DEM,Will the Democratic Party win the IN-01 House seat?,2026-11-03
+2026-IN-HOUSE-01-REP,2026-IN-HOUSE-01,2026,IN,HOUSE,01,REP,Will the Republican Party win the IN-01 House seat?,2026-11-03
+2026-IN-HOUSE-02-DEM,2026-IN-HOUSE-02,2026,IN,HOUSE,02,DEM,Will the Democratic Party win the IN-02 House seat?,2026-11-03
+2026-IN-HOUSE-02-REP,2026-IN-HOUSE-02,2026,IN,HOUSE,02,REP,Will the Republican Party win the IN-02 House seat?,2026-11-03
+2026-IN-HOUSE-03-DEM,2026-IN-HOUSE-03,2026,IN,HOUSE,03,DEM,Will the Democratic Party win the IN-03 House seat?,2026-11-03
+2026-IN-HOUSE-03-REP,2026-IN-HOUSE-03,2026,IN,HOUSE,03,REP,Will the Republican Party win the IN-03 House seat?,2026-11-03
+2026-IN-HOUSE-04-DEM,2026-IN-HOUSE-04,2026,IN,HOUSE,04,DEM,Will the Democratic Party win the IN-04 House seat?,2026-11-03
+2026-IN-HOUSE-04-REP,2026-IN-HOUSE-04,2026,IN,HOUSE,04,REP,Will the Republican Party win the IN-04 House seat?,2026-11-03
+2026-IN-HOUSE-05-DEM,2026-IN-HOUSE-05,2026,IN,HOUSE,05,DEM,Will the Democratic Party win the IN-05 House seat?,2026-11-03
+2026-IN-HOUSE-05-REP,2026-IN-HOUSE-05,2026,IN,HOUSE,05,REP,Will the Republican Party win the IN-05 House seat?,2026-11-03
+2026-IN-HOUSE-06-DEM,2026-IN-HOUSE-06,2026,IN,HOUSE,06,DEM,Will the Democratic Party win the IN-06 House seat?,2026-11-03
+2026-IN-HOUSE-06-REP,2026-IN-HOUSE-06,2026,IN,HOUSE,06,REP,Will the Republican Party win the IN-06 House seat?,2026-11-03
+2026-IN-HOUSE-07-DEM,2026-IN-HOUSE-07,2026,IN,HOUSE,07,DEM,Will the Democratic Party win the IN-07 House seat?,2026-11-03
+2026-IN-HOUSE-07-REP,2026-IN-HOUSE-07,2026,IN,HOUSE,07,REP,Will the Republican Party win the IN-07 House seat?,2026-11-03
+2026-IN-HOUSE-08-DEM,2026-IN-HOUSE-08,2026,IN,HOUSE,08,DEM,Will the Democratic Party win the IN-08 House seat?,2026-11-03
+2026-IN-HOUSE-08-REP,2026-IN-HOUSE-08,2026,IN,HOUSE,08,REP,Will the Republican Party win the IN-08 House seat?,2026-11-03
+2026-IN-HOUSE-09-DEM,2026-IN-HOUSE-09,2026,IN,HOUSE,09,DEM,Will the Democratic Party win the IN-09 House seat?,2026-11-03
+2026-IN-HOUSE-09-REP,2026-IN-HOUSE-09,2026,IN,HOUSE,09,REP,Will the Republican Party win the IN-09 House seat?,2026-11-03
+2026-IN-SOS-DEM,2026-IN-SOS,2026,IN,SECRETARY_OF_STATE,,DEM,Will the Democratic Party win the Indiana Secretary of State?,2026-11-03
+2026-IN-SOS-REP,2026-IN-SOS,2026,IN,SECRETARY_OF_STATE,,REP,Will the Republican Party win the Indiana Secretary of State?,2026-11-03
+2026-KS-AG-DEM,2026-KS-AG,2026,KS,ATTORNEY_GENERAL,,DEM,Will the Democratic Party win the Kansas Attorney General?,2026-11-03
+2026-KS-AG-REP,2026-KS-AG,2026,KS,ATTORNEY_GENERAL,,REP,Will the Republican Party win the Kansas Attorney General?,2026-11-03
+2026-KS-GOV-DEM,2026-KS-GOV,2026,KS,GOVERNOR,,DEM,Will the Democratic Party win the Kansas Governor?,2026-11-03
+2026-KS-GOV-REP,2026-KS-GOV,2026,KS,GOVERNOR,,REP,Will the Republican Party win the Kansas Governor?,2026-11-03
+2026-KS-HOUSE-01-DEM,2026-KS-HOUSE-01,2026,KS,HOUSE,01,DEM,Will the Democratic Party win the KS-01 House seat?,2026-11-03
+2026-KS-HOUSE-01-REP,2026-KS-HOUSE-01,2026,KS,HOUSE,01,REP,Will the Republican Party win the KS-01 House seat?,2026-11-03
+2026-KS-HOUSE-02-DEM,2026-KS-HOUSE-02,2026,KS,HOUSE,02,DEM,Will the Democratic Party win the KS-02 House seat?,2026-11-03
+2026-KS-HOUSE-02-REP,2026-KS-HOUSE-02,2026,KS,HOUSE,02,REP,Will the Republican Party win the KS-02 House seat?,2026-11-03
+2026-KS-HOUSE-03-DEM,2026-KS-HOUSE-03,2026,KS,HOUSE,03,DEM,Will the Democratic Party win the KS-03 House seat?,2026-11-03
+2026-KS-HOUSE-03-REP,2026-KS-HOUSE-03,2026,KS,HOUSE,03,REP,Will the Republican Party win the KS-03 House seat?,2026-11-03
+2026-KS-HOUSE-04-DEM,2026-KS-HOUSE-04,2026,KS,HOUSE,04,DEM,Will the Democratic Party win the KS-04 House seat?,2026-11-03
+2026-KS-HOUSE-04-REP,2026-KS-HOUSE-04,2026,KS,HOUSE,04,REP,Will the Republican Party win the KS-04 House seat?,2026-11-03
+2026-KS-SEN-DEM,2026-KS-SEN,2026,KS,SENATE,,DEM,Will the Democratic Party win the Kansas Senate?,2026-11-03
+2026-KS-SEN-REP,2026-KS-SEN,2026,KS,SENATE,,REP,Will the Republican Party win the Kansas Senate?,2026-11-03
+2026-KY-HOUSE-01-DEM,2026-KY-HOUSE-01,2026,KY,HOUSE,01,DEM,Will the Democratic Party win the KY-01 House seat?,2026-11-03
+2026-KY-HOUSE-01-REP,2026-KY-HOUSE-01,2026,KY,HOUSE,01,REP,Will the Republican Party win the KY-01 House seat?,2026-11-03
+2026-KY-HOUSE-02-DEM,2026-KY-HOUSE-02,2026,KY,HOUSE,02,DEM,Will the Democratic Party win the KY-02 House seat?,2026-11-03
+2026-KY-HOUSE-02-REP,2026-KY-HOUSE-02,2026,KY,HOUSE,02,REP,Will the Republican Party win the KY-02 House seat?,2026-11-03
+2026-KY-HOUSE-03-DEM,2026-KY-HOUSE-03,2026,KY,HOUSE,03,DEM,Will the Democratic Party win the KY-03 House seat?,2026-11-03
+2026-KY-HOUSE-03-REP,2026-KY-HOUSE-03,2026,KY,HOUSE,03,REP,Will the Republican Party win the KY-03 House seat?,2026-11-03
+2026-KY-HOUSE-04-DEM,2026-KY-HOUSE-04,2026,KY,HOUSE,04,DEM,Will the Democratic Party win the KY-04 House seat?,2026-11-03
+2026-KY-HOUSE-04-REP,2026-KY-HOUSE-04,2026,KY,HOUSE,04,REP,Will the Republican Party win the KY-04 House seat?,2026-11-03
+2026-KY-HOUSE-05-DEM,2026-KY-HOUSE-05,2026,KY,HOUSE,05,DEM,Will the Democratic Party win the KY-05 House seat?,2026-11-03
+2026-KY-HOUSE-05-REP,2026-KY-HOUSE-05,2026,KY,HOUSE,05,REP,Will the Republican Party win the KY-05 House seat?,2026-11-03
+2026-KY-HOUSE-06-DEM,2026-KY-HOUSE-06,2026,KY,HOUSE,06,DEM,Will the Democratic Party win the KY-06 House seat?,2026-11-03
+2026-KY-HOUSE-06-REP,2026-KY-HOUSE-06,2026,KY,HOUSE,06,REP,Will the Republican Party win the KY-06 House seat?,2026-11-03
+2026-KY-SEN-DEM,2026-KY-SEN,2026,KY,SENATE,,DEM,Will the Democratic Party win the Kentucky Senate?,2026-11-03
+2026-KY-SEN-REP,2026-KY-SEN,2026,KY,SENATE,,REP,Will the Republican Party win the Kentucky Senate?,2026-11-03
+2026-LA-HOUSE-01-DEM,2026-LA-HOUSE-01,2026,LA,HOUSE,01,DEM,Will the Democratic Party win the LA-01 House seat?,2026-11-03
+2026-LA-HOUSE-01-REP,2026-LA-HOUSE-01,2026,LA,HOUSE,01,REP,Will the Republican Party win the LA-01 House seat?,2026-11-03
+2026-LA-HOUSE-02-DEM,2026-LA-HOUSE-02,2026,LA,HOUSE,02,DEM,Will the Democratic Party win the LA-02 House seat?,2026-11-03
+2026-LA-HOUSE-02-REP,2026-LA-HOUSE-02,2026,LA,HOUSE,02,REP,Will the Republican Party win the LA-02 House seat?,2026-11-03
+2026-LA-HOUSE-03-DEM,2026-LA-HOUSE-03,2026,LA,HOUSE,03,DEM,Will the Democratic Party win the LA-03 House seat?,2026-11-03
+2026-LA-HOUSE-03-REP,2026-LA-HOUSE-03,2026,LA,HOUSE,03,REP,Will the Republican Party win the LA-03 House seat?,2026-11-03
+2026-LA-HOUSE-04-DEM,2026-LA-HOUSE-04,2026,LA,HOUSE,04,DEM,Will the Democratic Party win the LA-04 House seat?,2026-11-03
+2026-LA-HOUSE-04-REP,2026-LA-HOUSE-04,2026,LA,HOUSE,04,REP,Will the Republican Party win the LA-04 House seat?,2026-11-03
+2026-LA-HOUSE-05-DEM,2026-LA-HOUSE-05,2026,LA,HOUSE,05,DEM,Will the Democratic Party win the LA-05 House seat?,2026-11-03
+2026-LA-HOUSE-05-REP,2026-LA-HOUSE-05,2026,LA,HOUSE,05,REP,Will the Republican Party win the LA-05 House seat?,2026-11-03
+2026-LA-HOUSE-06-DEM,2026-LA-HOUSE-06,2026,LA,HOUSE,06,DEM,Will the Democratic Party win the LA-06 House seat?,2026-11-03
+2026-LA-HOUSE-06-REP,2026-LA-HOUSE-06,2026,LA,HOUSE,06,REP,Will the Republican Party win the LA-06 House seat?,2026-11-03
+2026-LA-SEN-DEM,2026-LA-SEN,2026,LA,SENATE,,DEM,Will the Democratic Party win the Louisiana Senate?,2026-11-03
+2026-LA-SEN-REP,2026-LA-SEN,2026,LA,SENATE,,REP,Will the Republican Party win the Louisiana Senate?,2026-11-03
+2026-MA-GOV-DEM,2026-MA-GOV,2026,MA,GOVERNOR,,DEM,Will the Democratic Party win the Massachusetts Governor?,2026-11-03
+2026-MA-GOV-REP,2026-MA-GOV,2026,MA,GOVERNOR,,REP,Will the Republican Party win the Massachusetts Governor?,2026-11-03
+2026-MA-HOUSE-01-DEM,2026-MA-HOUSE-01,2026,MA,HOUSE,01,DEM,Will the Democratic Party win the MA-01 House seat?,2026-11-03
+2026-MA-HOUSE-01-REP,2026-MA-HOUSE-01,2026,MA,HOUSE,01,REP,Will the Republican Party win the MA-01 House seat?,2026-11-03
+2026-MA-HOUSE-02-DEM,2026-MA-HOUSE-02,2026,MA,HOUSE,02,DEM,Will the Democratic Party win the MA-02 House seat?,2026-11-03
+2026-MA-HOUSE-02-REP,2026-MA-HOUSE-02,2026,MA,HOUSE,02,REP,Will the Republican Party win the MA-02 House seat?,2026-11-03
+2026-MA-HOUSE-03-DEM,2026-MA-HOUSE-03,2026,MA,HOUSE,03,DEM,Will the Democratic Party win the MA-03 House seat?,2026-11-03
+2026-MA-HOUSE-03-REP,2026-MA-HOUSE-03,2026,MA,HOUSE,03,REP,Will the Republican Party win the MA-03 House seat?,2026-11-03
+2026-MA-HOUSE-04-DEM,2026-MA-HOUSE-04,2026,MA,HOUSE,04,DEM,Will the Democratic Party win the MA-04 House seat?,2026-11-03
+2026-MA-HOUSE-04-REP,2026-MA-HOUSE-04,2026,MA,HOUSE,04,REP,Will the Republican Party win the MA-04 House seat?,2026-11-03
+2026-MA-HOUSE-05-DEM,2026-MA-HOUSE-05,2026,MA,HOUSE,05,DEM,Will the Democratic Party win the MA-05 House seat?,2026-11-03
+2026-MA-HOUSE-05-REP,2026-MA-HOUSE-05,2026,MA,HOUSE,05,REP,Will the Republican Party win the MA-05 House seat?,2026-11-03
+2026-MA-HOUSE-06-DEM,2026-MA-HOUSE-06,2026,MA,HOUSE,06,DEM,Will the Democratic Party win the MA-06 House seat?,2026-11-03
+2026-MA-HOUSE-06-REP,2026-MA-HOUSE-06,2026,MA,HOUSE,06,REP,Will the Republican Party win the MA-06 House seat?,2026-11-03
+2026-MA-HOUSE-07-DEM,2026-MA-HOUSE-07,2026,MA,HOUSE,07,DEM,Will the Democratic Party win the MA-07 House seat?,2026-11-03
+2026-MA-HOUSE-07-REP,2026-MA-HOUSE-07,2026,MA,HOUSE,07,REP,Will the Republican Party win the MA-07 House seat?,2026-11-03
+2026-MA-HOUSE-08-DEM,2026-MA-HOUSE-08,2026,MA,HOUSE,08,DEM,Will the Democratic Party win the MA-08 House seat?,2026-11-03
+2026-MA-HOUSE-08-REP,2026-MA-HOUSE-08,2026,MA,HOUSE,08,REP,Will the Republican Party win the MA-08 House seat?,2026-11-03
+2026-MA-HOUSE-09-DEM,2026-MA-HOUSE-09,2026,MA,HOUSE,09,DEM,Will the Democratic Party win the MA-09 House seat?,2026-11-03
+2026-MA-HOUSE-09-REP,2026-MA-HOUSE-09,2026,MA,HOUSE,09,REP,Will the Republican Party win the MA-09 House seat?,2026-11-03
+2026-MA-SEN-DEM,2026-MA-SEN,2026,MA,SENATE,,DEM,Will the Democratic Party win the Massachusetts Senate?,2026-11-03
+2026-MA-SEN-REP,2026-MA-SEN,2026,MA,SENATE,,REP,Will the Republican Party win the Massachusetts Senate?,2026-11-03
+2026-MD-GOV-DEM,2026-MD-GOV,2026,MD,GOVERNOR,,DEM,Will the Democratic Party win the Maryland Governor?,2026-11-03
+2026-MD-GOV-REP,2026-MD-GOV,2026,MD,GOVERNOR,,REP,Will the Republican Party win the Maryland Governor?,2026-11-03
+2026-MD-HOUSE-01-DEM,2026-MD-HOUSE-01,2026,MD,HOUSE,01,DEM,Will the Democratic Party win the MD-01 House seat?,2026-11-03
+2026-MD-HOUSE-01-REP,2026-MD-HOUSE-01,2026,MD,HOUSE,01,REP,Will the Republican Party win the MD-01 House seat?,2026-11-03
+2026-MD-HOUSE-02-DEM,2026-MD-HOUSE-02,2026,MD,HOUSE,02,DEM,Will the Democratic Party win the MD-02 House seat?,2026-11-03
+2026-MD-HOUSE-02-REP,2026-MD-HOUSE-02,2026,MD,HOUSE,02,REP,Will the Republican Party win the MD-02 House seat?,2026-11-03
+2026-MD-HOUSE-03-DEM,2026-MD-HOUSE-03,2026,MD,HOUSE,03,DEM,Will the Democratic Party win the MD-03 House seat?,2026-11-03
+2026-MD-HOUSE-03-REP,2026-MD-HOUSE-03,2026,MD,HOUSE,03,REP,Will the Republican Party win the MD-03 House seat?,2026-11-03
+2026-MD-HOUSE-04-DEM,2026-MD-HOUSE-04,2026,MD,HOUSE,04,DEM,Will the Democratic Party win the MD-04 House seat?,2026-11-03
+2026-MD-HOUSE-04-REP,2026-MD-HOUSE-04,2026,MD,HOUSE,04,REP,Will the Republican Party win the MD-04 House seat?,2026-11-03
+2026-MD-HOUSE-05-DEM,2026-MD-HOUSE-05,2026,MD,HOUSE,05,DEM,Will the Democratic Party win the MD-05 House seat?,2026-11-03
+2026-MD-HOUSE-05-REP,2026-MD-HOUSE-05,2026,MD,HOUSE,05,REP,Will the Republican Party win the MD-05 House seat?,2026-11-03
+2026-MD-HOUSE-06-DEM,2026-MD-HOUSE-06,2026,MD,HOUSE,06,DEM,Will the Democratic Party win the MD-06 House seat?,2026-11-03
+2026-MD-HOUSE-06-REP,2026-MD-HOUSE-06,2026,MD,HOUSE,06,REP,Will the Republican Party win the MD-06 House seat?,2026-11-03
+2026-MD-HOUSE-07-DEM,2026-MD-HOUSE-07,2026,MD,HOUSE,07,DEM,Will the Democratic Party win the MD-07 House seat?,2026-11-03
+2026-MD-HOUSE-07-REP,2026-MD-HOUSE-07,2026,MD,HOUSE,07,REP,Will the Republican Party win the MD-07 House seat?,2026-11-03
+2026-MD-HOUSE-08-DEM,2026-MD-HOUSE-08,2026,MD,HOUSE,08,DEM,Will the Democratic Party win the MD-08 House seat?,2026-11-03
+2026-MD-HOUSE-08-REP,2026-MD-HOUSE-08,2026,MD,HOUSE,08,REP,Will the Republican Party win the MD-08 House seat?,2026-11-03
+2026-ME-GOV-DEM,2026-ME-GOV,2026,ME,GOVERNOR,,DEM,Will the Democratic Party win the Maine Governor?,2026-11-03
+2026-ME-GOV-REP,2026-ME-GOV,2026,ME,GOVERNOR,,REP,Will the Republican Party win the Maine Governor?,2026-11-03
+2026-ME-HOUSE-01-DEM,2026-ME-HOUSE-01,2026,ME,HOUSE,01,DEM,Will the Democratic Party win the ME-01 House seat?,2026-11-03
+2026-ME-HOUSE-01-REP,2026-ME-HOUSE-01,2026,ME,HOUSE,01,REP,Will the Republican Party win the ME-01 House seat?,2026-11-03
+2026-ME-HOUSE-02-DEM,2026-ME-HOUSE-02,2026,ME,HOUSE,02,DEM,Will the Democratic Party win the ME-02 House seat?,2026-11-03
+2026-ME-HOUSE-02-REP,2026-ME-HOUSE-02,2026,ME,HOUSE,02,REP,Will the Republican Party win the ME-02 House seat?,2026-11-03
+2026-ME-SEN-DEM,2026-ME-SEN,2026,ME,SENATE,,DEM,Will the Democratic Party win the Maine Senate?,2026-11-03
+2026-ME-SEN-REP,2026-ME-SEN,2026,ME,SENATE,,REP,Will the Republican Party win the Maine Senate?,2026-11-03
+2026-MI-AG-DEM,2026-MI-AG,2026,MI,ATTORNEY_GENERAL,,DEM,Will the Democratic Party win the Michigan Attorney General?,2026-11-03
+2026-MI-AG-REP,2026-MI-AG,2026,MI,ATTORNEY_GENERAL,,REP,Will the Republican Party win the Michigan Attorney General?,2026-11-03
+2026-MI-GOV-DEM,2026-MI-GOV,2026,MI,GOVERNOR,,DEM,Will the Democratic Party win the Michigan Governor?,2026-11-03
+2026-MI-GOV-IND,2026-MI-GOV,2026,MI,GOVERNOR,,IND,Will an independent win the Michigan Governor?,2026-11-03
+2026-MI-GOV-REP,2026-MI-GOV,2026,MI,GOVERNOR,,REP,Will the Republican Party win the Michigan Governor?,2026-11-03
+2026-MI-HOUSE-01-DEM,2026-MI-HOUSE-01,2026,MI,HOUSE,01,DEM,Will the Democratic Party win the MI-01 House seat?,2026-11-03
+2026-MI-HOUSE-01-REP,2026-MI-HOUSE-01,2026,MI,HOUSE,01,REP,Will the Republican Party win the MI-01 House seat?,2026-11-03
+2026-MI-HOUSE-02-DEM,2026-MI-HOUSE-02,2026,MI,HOUSE,02,DEM,Will the Democratic Party win the MI-02 House seat?,2026-11-03
+2026-MI-HOUSE-02-REP,2026-MI-HOUSE-02,2026,MI,HOUSE,02,REP,Will the Republican Party win the MI-02 House seat?,2026-11-03
+2026-MI-HOUSE-03-DEM,2026-MI-HOUSE-03,2026,MI,HOUSE,03,DEM,Will the Democratic Party win the MI-03 House seat?,2026-11-03
+2026-MI-HOUSE-03-REP,2026-MI-HOUSE-03,2026,MI,HOUSE,03,REP,Will the Republican Party win the MI-03 House seat?,2026-11-03
+2026-MI-HOUSE-04-DEM,2026-MI-HOUSE-04,2026,MI,HOUSE,04,DEM,Will the Democratic Party win the MI-04 House seat?,2026-11-03
+2026-MI-HOUSE-04-REP,2026-MI-HOUSE-04,2026,MI,HOUSE,04,REP,Will the Republican Party win the MI-04 House seat?,2026-11-03
+2026-MI-HOUSE-05-DEM,2026-MI-HOUSE-05,2026,MI,HOUSE,05,DEM,Will the Democratic Party win the MI-05 House seat?,2026-11-03
+2026-MI-HOUSE-05-REP,2026-MI-HOUSE-05,2026,MI,HOUSE,05,REP,Will the Republican Party win the MI-05 House seat?,2026-11-03
+2026-MI-HOUSE-06-DEM,2026-MI-HOUSE-06,2026,MI,HOUSE,06,DEM,Will the Democratic Party win the MI-06 House seat?,2026-11-03
+2026-MI-HOUSE-06-REP,2026-MI-HOUSE-06,2026,MI,HOUSE,06,REP,Will the Republican Party win the MI-06 House seat?,2026-11-03
+2026-MI-HOUSE-07-DEM,2026-MI-HOUSE-07,2026,MI,HOUSE,07,DEM,Will the Democratic Party win the MI-07 House seat?,2026-11-03
+2026-MI-HOUSE-07-REP,2026-MI-HOUSE-07,2026,MI,HOUSE,07,REP,Will the Republican Party win the MI-07 House seat?,2026-11-03
+2026-MI-HOUSE-08-DEM,2026-MI-HOUSE-08,2026,MI,HOUSE,08,DEM,Will the Democratic Party win the MI-08 House seat?,2026-11-03
+2026-MI-HOUSE-08-REP,2026-MI-HOUSE-08,2026,MI,HOUSE,08,REP,Will the Republican Party win the MI-08 House seat?,2026-11-03
+2026-MI-HOUSE-09-DEM,2026-MI-HOUSE-09,2026,MI,HOUSE,09,DEM,Will the Democratic Party win the MI-09 House seat?,2026-11-03
+2026-MI-HOUSE-09-REP,2026-MI-HOUSE-09,2026,MI,HOUSE,09,REP,Will the Republican Party win the MI-09 House seat?,2026-11-03
+2026-MI-HOUSE-10-DEM,2026-MI-HOUSE-10,2026,MI,HOUSE,10,DEM,Will the Democratic Party win the MI-10 House seat?,2026-11-03
+2026-MI-HOUSE-10-REP,2026-MI-HOUSE-10,2026,MI,HOUSE,10,REP,Will the Republican Party win the MI-10 House seat?,2026-11-03
+2026-MI-HOUSE-11-DEM,2026-MI-HOUSE-11,2026,MI,HOUSE,11,DEM,Will the Democratic Party win the MI-11 House seat?,2026-11-03
+2026-MI-HOUSE-11-REP,2026-MI-HOUSE-11,2026,MI,HOUSE,11,REP,Will the Republican Party win the MI-11 House seat?,2026-11-03
+2026-MI-HOUSE-12-DEM,2026-MI-HOUSE-12,2026,MI,HOUSE,12,DEM,Will the Democratic Party win the MI-12 House seat?,2026-11-03
+2026-MI-HOUSE-12-REP,2026-MI-HOUSE-12,2026,MI,HOUSE,12,REP,Will the Republican Party win the MI-12 House seat?,2026-11-03
+2026-MI-HOUSE-13-DEM,2026-MI-HOUSE-13,2026,MI,HOUSE,13,DEM,Will the Democratic Party win the MI-13 House seat?,2026-11-03
+2026-MI-HOUSE-13-REP,2026-MI-HOUSE-13,2026,MI,HOUSE,13,REP,Will the Republican Party win the MI-13 House seat?,2026-11-03
+2026-MI-SEN-DEM,2026-MI-SEN,2026,MI,SENATE,,DEM,Will the Democratic Party win the Michigan Senate?,2026-11-03
+2026-MI-SEN-REP,2026-MI-SEN,2026,MI,SENATE,,REP,Will the Republican Party win the Michigan Senate?,2026-11-03
+2026-MI-SOS-DEM,2026-MI-SOS,2026,MI,SECRETARY_OF_STATE,,DEM,Will the Democratic Party win the Michigan Secretary of State?,2026-11-03
+2026-MI-SOS-REP,2026-MI-SOS,2026,MI,SECRETARY_OF_STATE,,REP,Will the Republican Party win the Michigan Secretary of State?,2026-11-03
+2026-MN-AG-DEM,2026-MN-AG,2026,MN,ATTORNEY_GENERAL,,DEM,Will the Democratic Party win the Minnesota Attorney General?,2026-11-03
+2026-MN-AG-REP,2026-MN-AG,2026,MN,ATTORNEY_GENERAL,,REP,Will the Republican Party win the Minnesota Attorney General?,2026-11-03
+2026-MN-GOV-DEM,2026-MN-GOV,2026,MN,GOVERNOR,,DEM,Will the Democratic Party win the Minnesota Governor?,2026-11-03
+2026-MN-GOV-REP,2026-MN-GOV,2026,MN,GOVERNOR,,REP,Will the Republican Party win the Minnesota Governor?,2026-11-03
+2026-MN-HOUSE-01-DEM,2026-MN-HOUSE-01,2026,MN,HOUSE,01,DEM,Will the Democratic Party win the MN-01 House seat?,2026-11-03
+2026-MN-HOUSE-01-REP,2026-MN-HOUSE-01,2026,MN,HOUSE,01,REP,Will the Republican Party win the MN-01 House seat?,2026-11-03
+2026-MN-HOUSE-02-DEM,2026-MN-HOUSE-02,2026,MN,HOUSE,02,DEM,Will the Democratic Party win the MN-02 House seat?,2026-11-03
+2026-MN-HOUSE-02-REP,2026-MN-HOUSE-02,2026,MN,HOUSE,02,REP,Will the Republican Party win the MN-02 House seat?,2026-11-03
+2026-MN-HOUSE-03-DEM,2026-MN-HOUSE-03,2026,MN,HOUSE,03,DEM,Will the Democratic Party win the MN-03 House seat?,2026-11-03
+2026-MN-HOUSE-03-REP,2026-MN-HOUSE-03,2026,MN,HOUSE,03,REP,Will the Republican Party win the MN-03 House seat?,2026-11-03
+2026-MN-HOUSE-04-DEM,2026-MN-HOUSE-04,2026,MN,HOUSE,04,DEM,Will the Democratic Party win the MN-04 House seat?,2026-11-03
+2026-MN-HOUSE-04-REP,2026-MN-HOUSE-04,2026,MN,HOUSE,04,REP,Will the Republican Party win the MN-04 House seat?,2026-11-03
+2026-MN-HOUSE-05-DEM,2026-MN-HOUSE-05,2026,MN,HOUSE,05,DEM,Will the Democratic Party win the MN-05 House seat?,2026-11-03
+2026-MN-HOUSE-05-REP,2026-MN-HOUSE-05,2026,MN,HOUSE,05,REP,Will the Republican Party win the MN-05 House seat?,2026-11-03
+2026-MN-HOUSE-06-DEM,2026-MN-HOUSE-06,2026,MN,HOUSE,06,DEM,Will the Democratic Party win the MN-06 House seat?,2026-11-03
+2026-MN-HOUSE-06-REP,2026-MN-HOUSE-06,2026,MN,HOUSE,06,REP,Will the Republican Party win the MN-06 House seat?,2026-11-03
+2026-MN-HOUSE-07-DEM,2026-MN-HOUSE-07,2026,MN,HOUSE,07,DEM,Will the Democratic Party win the MN-07 House seat?,2026-11-03
+2026-MN-HOUSE-07-REP,2026-MN-HOUSE-07,2026,MN,HOUSE,07,REP,Will the Republican Party win the MN-07 House seat?,2026-11-03
+2026-MN-HOUSE-08-DEM,2026-MN-HOUSE-08,2026,MN,HOUSE,08,DEM,Will the Democratic Party win the MN-08 House seat?,2026-11-03
+2026-MN-HOUSE-08-REP,2026-MN-HOUSE-08,2026,MN,HOUSE,08,REP,Will the Republican Party win the MN-08 House seat?,2026-11-03
+2026-MN-SEN-DEM,2026-MN-SEN,2026,MN,SENATE,,DEM,Will the Democratic Party win the Minnesota Senate?,2026-11-03
+2026-MN-SEN-REP,2026-MN-SEN,2026,MN,SENATE,,REP,Will the Republican Party win the Minnesota Senate?,2026-11-03
+2026-MO-HOUSE-01-DEM,2026-MO-HOUSE-01,2026,MO,HOUSE,01,DEM,Will the Democratic Party win the MO-01 House seat?,2026-11-03
+2026-MO-HOUSE-01-REP,2026-MO-HOUSE-01,2026,MO,HOUSE,01,REP,Will the Republican Party win the MO-01 House seat?,2026-11-03
+2026-MO-HOUSE-02-DEM,2026-MO-HOUSE-02,2026,MO,HOUSE,02,DEM,Will the Democratic Party win the MO-02 House seat?,2026-11-03
+2026-MO-HOUSE-02-REP,2026-MO-HOUSE-02,2026,MO,HOUSE,02,REP,Will the Republican Party win the MO-02 House seat?,2026-11-03
+2026-MO-HOUSE-03-DEM,2026-MO-HOUSE-03,2026,MO,HOUSE,03,DEM,Will the Democratic Party win the MO-03 House seat?,2026-11-03
+2026-MO-HOUSE-03-REP,2026-MO-HOUSE-03,2026,MO,HOUSE,03,REP,Will the Republican Party win the MO-03 House seat?,2026-11-03
+2026-MO-HOUSE-04-DEM,2026-MO-HOUSE-04,2026,MO,HOUSE,04,DEM,Will the Democratic Party win the MO-04 House seat?,2026-11-03
+2026-MO-HOUSE-04-REP,2026-MO-HOUSE-04,2026,MO,HOUSE,04,REP,Will the Republican Party win the MO-04 House seat?,2026-11-03
+2026-MO-HOUSE-05-DEM,2026-MO-HOUSE-05,2026,MO,HOUSE,05,DEM,Will the Democratic Party win the MO-05 House seat?,2026-11-03
+2026-MO-HOUSE-05-REP,2026-MO-HOUSE-05,2026,MO,HOUSE,05,REP,Will the Republican Party win the MO-05 House seat?,2026-11-03
+2026-MO-HOUSE-06-DEM,2026-MO-HOUSE-06,2026,MO,HOUSE,06,DEM,Will the Democratic Party win the MO-06 House seat?,2026-11-03
+2026-MO-HOUSE-06-REP,2026-MO-HOUSE-06,2026,MO,HOUSE,06,REP,Will the Republican Party win the MO-06 House seat?,2026-11-03
+2026-MO-HOUSE-07-DEM,2026-MO-HOUSE-07,2026,MO,HOUSE,07,DEM,Will the Democratic Party win the MO-07 House seat?,2026-11-03
+2026-MO-HOUSE-07-REP,2026-MO-HOUSE-07,2026,MO,HOUSE,07,REP,Will the Republican Party win the MO-07 House seat?,2026-11-03
+2026-MO-HOUSE-08-DEM,2026-MO-HOUSE-08,2026,MO,HOUSE,08,DEM,Will the Democratic Party win the MO-08 House seat?,2026-11-03
+2026-MO-HOUSE-08-REP,2026-MO-HOUSE-08,2026,MO,HOUSE,08,REP,Will the Republican Party win the MO-08 House seat?,2026-11-03
+2026-MS-HOUSE-01-DEM,2026-MS-HOUSE-01,2026,MS,HOUSE,01,DEM,Will the Democratic Party win the MS-01 House seat?,2026-11-03
+2026-MS-HOUSE-01-REP,2026-MS-HOUSE-01,2026,MS,HOUSE,01,REP,Will the Republican Party win the MS-01 House seat?,2026-11-03
+2026-MS-HOUSE-02-DEM,2026-MS-HOUSE-02,2026,MS,HOUSE,02,DEM,Will the Democratic Party win the MS-02 House seat?,2026-11-03
+2026-MS-HOUSE-02-REP,2026-MS-HOUSE-02,2026,MS,HOUSE,02,REP,Will the Republican Party win the MS-02 House seat?,2026-11-03
+2026-MS-HOUSE-03-DEM,2026-MS-HOUSE-03,2026,MS,HOUSE,03,DEM,Will the Democratic Party win the MS-03 House seat?,2026-11-03
+2026-MS-HOUSE-03-REP,2026-MS-HOUSE-03,2026,MS,HOUSE,03,REP,Will the Republican Party win the MS-03 House seat?,2026-11-03
+2026-MS-HOUSE-04-DEM,2026-MS-HOUSE-04,2026,MS,HOUSE,04,DEM,Will the Democratic Party win the MS-04 House seat?,2026-11-03
+2026-MS-HOUSE-04-REP,2026-MS-HOUSE-04,2026,MS,HOUSE,04,REP,Will the Republican Party win the MS-04 House seat?,2026-11-03
+2026-MS-SEN-DEM,2026-MS-SEN,2026,MS,SENATE,,DEM,Will the Democratic Party win the Mississippi Senate?,2026-11-03
+2026-MS-SEN-REP,2026-MS-SEN,2026,MS,SENATE,,REP,Will the Republican Party win the Mississippi Senate?,2026-11-03
+2026-MT-HOUSE-01-DEM,2026-MT-HOUSE-01,2026,MT,HOUSE,01,DEM,Will the Democratic Party win the MT-01 House seat?,2026-11-03
+2026-MT-HOUSE-01-REP,2026-MT-HOUSE-01,2026,MT,HOUSE,01,REP,Will the Republican Party win the MT-01 House seat?,2026-11-03
+2026-MT-HOUSE-02-DEM,2026-MT-HOUSE-02,2026,MT,HOUSE,02,DEM,Will the Democratic Party win the MT-02 House seat?,2026-11-03
+2026-MT-HOUSE-02-REP,2026-MT-HOUSE-02,2026,MT,HOUSE,02,REP,Will the Republican Party win the MT-02 House seat?,2026-11-03
+2026-MT-SEN-DEM,2026-MT-SEN,2026,MT,SENATE,,DEM,Will the Democratic Party win the Montana Senate?,2026-11-03
+2026-MT-SEN-IND,2026-MT-SEN,2026,MT,SENATE,,IND,Will an independent win the Montana Senate?,2026-11-03
+2026-MT-SEN-REP,2026-MT-SEN,2026,MT,SENATE,,REP,Will the Republican Party win the Montana Senate?,2026-11-03
+2026-NC-HOUSE-01-DEM,2026-NC-HOUSE-01,2026,NC,HOUSE,01,DEM,Will the Democratic Party win the NC-01 House seat?,2026-11-03
+2026-NC-HOUSE-01-REP,2026-NC-HOUSE-01,2026,NC,HOUSE,01,REP,Will the Republican Party win the NC-01 House seat?,2026-11-03
+2026-NC-HOUSE-02-DEM,2026-NC-HOUSE-02,2026,NC,HOUSE,02,DEM,Will the Democratic Party win the NC-02 House seat?,2026-11-03
+2026-NC-HOUSE-02-REP,2026-NC-HOUSE-02,2026,NC,HOUSE,02,REP,Will the Republican Party win the NC-02 House seat?,2026-11-03
+2026-NC-HOUSE-03-DEM,2026-NC-HOUSE-03,2026,NC,HOUSE,03,DEM,Will the Democratic Party win the NC-03 House seat?,2026-11-03
+2026-NC-HOUSE-03-REP,2026-NC-HOUSE-03,2026,NC,HOUSE,03,REP,Will the Republican Party win the NC-03 House seat?,2026-11-03
+2026-NC-HOUSE-04-DEM,2026-NC-HOUSE-04,2026,NC,HOUSE,04,DEM,Will the Democratic Party win the NC-04 House seat?,2026-11-03
+2026-NC-HOUSE-04-REP,2026-NC-HOUSE-04,2026,NC,HOUSE,04,REP,Will the Republican Party win the NC-04 House seat?,2026-11-03
+2026-NC-HOUSE-05-DEM,2026-NC-HOUSE-05,2026,NC,HOUSE,05,DEM,Will the Democratic Party win the NC-05 House seat?,2026-11-03
+2026-NC-HOUSE-05-REP,2026-NC-HOUSE-05,2026,NC,HOUSE,05,REP,Will the Republican Party win the NC-05 House seat?,2026-11-03
+2026-NC-HOUSE-06-DEM,2026-NC-HOUSE-06,2026,NC,HOUSE,06,DEM,Will the Democratic Party win the NC-06 House seat?,2026-11-03
+2026-NC-HOUSE-06-REP,2026-NC-HOUSE-06,2026,NC,HOUSE,06,REP,Will the Republican Party win the NC-06 House seat?,2026-11-03
+2026-NC-HOUSE-07-DEM,2026-NC-HOUSE-07,2026,NC,HOUSE,07,DEM,Will the Democratic Party win the NC-07 House seat?,2026-11-03
+2026-NC-HOUSE-07-REP,2026-NC-HOUSE-07,2026,NC,HOUSE,07,REP,Will the Republican Party win the NC-07 House seat?,2026-11-03
+2026-NC-HOUSE-08-DEM,2026-NC-HOUSE-08,2026,NC,HOUSE,08,DEM,Will the Democratic Party win the NC-08 House seat?,2026-11-03
+2026-NC-HOUSE-08-REP,2026-NC-HOUSE-08,2026,NC,HOUSE,08,REP,Will the Republican Party win the NC-08 House seat?,2026-11-03
+2026-NC-HOUSE-09-DEM,2026-NC-HOUSE-09,2026,NC,HOUSE,09,DEM,Will the Democratic Party win the NC-09 House seat?,2026-11-03
+2026-NC-HOUSE-09-REP,2026-NC-HOUSE-09,2026,NC,HOUSE,09,REP,Will the Republican Party win the NC-09 House seat?,2026-11-03
+2026-NC-HOUSE-10-DEM,2026-NC-HOUSE-10,2026,NC,HOUSE,10,DEM,Will the Democratic Party win the NC-10 House seat?,2026-11-03
+2026-NC-HOUSE-10-REP,2026-NC-HOUSE-10,2026,NC,HOUSE,10,REP,Will the Republican Party win the NC-10 House seat?,2026-11-03
+2026-NC-HOUSE-11-DEM,2026-NC-HOUSE-11,2026,NC,HOUSE,11,DEM,Will the Democratic Party win the NC-11 House seat?,2026-11-03
+2026-NC-HOUSE-11-REP,2026-NC-HOUSE-11,2026,NC,HOUSE,11,REP,Will the Republican Party win the NC-11 House seat?,2026-11-03
+2026-NC-HOUSE-12-DEM,2026-NC-HOUSE-12,2026,NC,HOUSE,12,DEM,Will the Democratic Party win the NC-12 House seat?,2026-11-03
+2026-NC-HOUSE-12-REP,2026-NC-HOUSE-12,2026,NC,HOUSE,12,REP,Will the Republican Party win the NC-12 House seat?,2026-11-03
+2026-NC-HOUSE-13-DEM,2026-NC-HOUSE-13,2026,NC,HOUSE,13,DEM,Will the Democratic Party win the NC-13 House seat?,2026-11-03
+2026-NC-HOUSE-13-REP,2026-NC-HOUSE-13,2026,NC,HOUSE,13,REP,Will the Republican Party win the NC-13 House seat?,2026-11-03
+2026-NC-HOUSE-14-DEM,2026-NC-HOUSE-14,2026,NC,HOUSE,14,DEM,Will the Democratic Party win the NC-14 House seat?,2026-11-03
+2026-NC-HOUSE-14-REP,2026-NC-HOUSE-14,2026,NC,HOUSE,14,REP,Will the Republican Party win the NC-14 House seat?,2026-11-03
+2026-NC-SEN-DEM,2026-NC-SEN,2026,NC,SENATE,,DEM,Will the Democratic Party win the North Carolina Senate?,2026-11-03
+2026-NC-SEN-REP,2026-NC-SEN,2026,NC,SENATE,,REP,Will the Republican Party win the North Carolina Senate?,2026-11-03
+2026-ND-HOUSE-AL-DEM,2026-ND-HOUSE-AL,2026,ND,HOUSE,AL,DEM,Will the Democratic Party win the ND-AL House seat?,2026-11-03
+2026-ND-HOUSE-AL-REP,2026-ND-HOUSE-AL,2026,ND,HOUSE,AL,REP,Will the Republican Party win the ND-AL House seat?,2026-11-03
+2026-NE-GOV-DEM,2026-NE-GOV,2026,NE,GOVERNOR,,DEM,Will the Democratic Party win the Nebraska Governor?,2026-11-03
+2026-NE-GOV-REP,2026-NE-GOV,2026,NE,GOVERNOR,,REP,Will the Republican Party win the Nebraska Governor?,2026-11-03
+2026-NE-HOUSE-01-DEM,2026-NE-HOUSE-01,2026,NE,HOUSE,01,DEM,Will the Democratic Party win the NE-01 House seat?,2026-11-03
+2026-NE-HOUSE-01-REP,2026-NE-HOUSE-01,2026,NE,HOUSE,01,REP,Will the Republican Party win the NE-01 House seat?,2026-11-03
+2026-NE-HOUSE-02-DEM,2026-NE-HOUSE-02,2026,NE,HOUSE,02,DEM,Will the Democratic Party win the NE-02 House seat?,2026-11-03
+2026-NE-HOUSE-02-REP,2026-NE-HOUSE-02,2026,NE,HOUSE,02,REP,Will the Republican Party win the NE-02 House seat?,2026-11-03
+2026-NE-HOUSE-03-DEM,2026-NE-HOUSE-03,2026,NE,HOUSE,03,DEM,Will the Democratic Party win the NE-03 House seat?,2026-11-03
+2026-NE-HOUSE-03-REP,2026-NE-HOUSE-03,2026,NE,HOUSE,03,REP,Will the Republican Party win the NE-03 House seat?,2026-11-03
+2026-NE-SEN-DEM,2026-NE-SEN,2026,NE,SENATE,,DEM,Will the Democratic Party win the Nebraska Senate?,2026-11-03
+2026-NE-SEN-IND,2026-NE-SEN,2026,NE,SENATE,,IND,Will an independent win the Nebraska Senate?,2026-11-03
+2026-NE-SEN-REP,2026-NE-SEN,2026,NE,SENATE,,REP,Will the Republican Party win the Nebraska Senate?,2026-11-03
+2026-NH-GOV-DEM,2026-NH-GOV,2026,NH,GOVERNOR,,DEM,Will the Democratic Party win the New Hampshire Governor?,2026-11-03
+2026-NH-GOV-REP,2026-NH-GOV,2026,NH,GOVERNOR,,REP,Will the Republican Party win the New Hampshire Governor?,2026-11-03
+2026-NH-HOUSE-01-DEM,2026-NH-HOUSE-01,2026,NH,HOUSE,01,DEM,Will the Democratic Party win the NH-01 House seat?,2026-11-03
+2026-NH-HOUSE-01-REP,2026-NH-HOUSE-01,2026,NH,HOUSE,01,REP,Will the Republican Party win the NH-01 House seat?,2026-11-03
+2026-NH-HOUSE-02-DEM,2026-NH-HOUSE-02,2026,NH,HOUSE,02,DEM,Will the Democratic Party win the NH-02 House seat?,2026-11-03
+2026-NH-HOUSE-02-REP,2026-NH-HOUSE-02,2026,NH,HOUSE,02,REP,Will the Republican Party win the NH-02 House seat?,2026-11-03
+2026-NH-SEN-DEM,2026-NH-SEN,2026,NH,SENATE,,DEM,Will the Democratic Party win the New Hampshire Senate?,2026-11-03
+2026-NH-SEN-REP,2026-NH-SEN,2026,NH,SENATE,,REP,Will the Republican Party win the New Hampshire Senate?,2026-11-03
+2026-NJ-HOUSE-01-DEM,2026-NJ-HOUSE-01,2026,NJ,HOUSE,01,DEM,Will the Democratic Party win the NJ-01 House seat?,2026-11-03
+2026-NJ-HOUSE-01-REP,2026-NJ-HOUSE-01,2026,NJ,HOUSE,01,REP,Will the Republican Party win the NJ-01 House seat?,2026-11-03
+2026-NJ-HOUSE-02-DEM,2026-NJ-HOUSE-02,2026,NJ,HOUSE,02,DEM,Will the Democratic Party win the NJ-02 House seat?,2026-11-03
+2026-NJ-HOUSE-02-REP,2026-NJ-HOUSE-02,2026,NJ,HOUSE,02,REP,Will the Republican Party win the NJ-02 House seat?,2026-11-03
+2026-NJ-HOUSE-03-DEM,2026-NJ-HOUSE-03,2026,NJ,HOUSE,03,DEM,Will the Democratic Party win the NJ-03 House seat?,2026-11-03
+2026-NJ-HOUSE-03-REP,2026-NJ-HOUSE-03,2026,NJ,HOUSE,03,REP,Will the Republican Party win the NJ-03 House seat?,2026-11-03
+2026-NJ-HOUSE-04-DEM,2026-NJ-HOUSE-04,2026,NJ,HOUSE,04,DEM,Will the Democratic Party win the NJ-04 House seat?,2026-11-03
+2026-NJ-HOUSE-04-REP,2026-NJ-HOUSE-04,2026,NJ,HOUSE,04,REP,Will the Republican Party win the NJ-04 House seat?,2026-11-03
+2026-NJ-HOUSE-05-DEM,2026-NJ-HOUSE-05,2026,NJ,HOUSE,05,DEM,Will the Democratic Party win the NJ-05 House seat?,2026-11-03
+2026-NJ-HOUSE-05-REP,2026-NJ-HOUSE-05,2026,NJ,HOUSE,05,REP,Will the Republican Party win the NJ-05 House seat?,2026-11-03
+2026-NJ-HOUSE-06-DEM,2026-NJ-HOUSE-06,2026,NJ,HOUSE,06,DEM,Will the Democratic Party win the NJ-06 House seat?,2026-11-03
+2026-NJ-HOUSE-06-REP,2026-NJ-HOUSE-06,2026,NJ,HOUSE,06,REP,Will the Republican Party win the NJ-06 House seat?,2026-11-03
+2026-NJ-HOUSE-07-DEM,2026-NJ-HOUSE-07,2026,NJ,HOUSE,07,DEM,Will the Democratic Party win the NJ-07 House seat?,2026-11-03
+2026-NJ-HOUSE-07-REP,2026-NJ-HOUSE-07,2026,NJ,HOUSE,07,REP,Will the Republican Party win the NJ-07 House seat?,2026-11-03
+2026-NJ-HOUSE-08-DEM,2026-NJ-HOUSE-08,2026,NJ,HOUSE,08,DEM,Will the Democratic Party win the NJ-08 House seat?,2026-11-03
+2026-NJ-HOUSE-08-REP,2026-NJ-HOUSE-08,2026,NJ,HOUSE,08,REP,Will the Republican Party win the NJ-08 House seat?,2026-11-03
+2026-NJ-HOUSE-09-DEM,2026-NJ-HOUSE-09,2026,NJ,HOUSE,09,DEM,Will the Democratic Party win the NJ-09 House seat?,2026-11-03
+2026-NJ-HOUSE-09-REP,2026-NJ-HOUSE-09,2026,NJ,HOUSE,09,REP,Will the Republican Party win the NJ-09 House seat?,2026-11-03
+2026-NJ-HOUSE-10-DEM,2026-NJ-HOUSE-10,2026,NJ,HOUSE,10,DEM,Will the Democratic Party win the NJ-10 House seat?,2026-11-03
+2026-NJ-HOUSE-10-REP,2026-NJ-HOUSE-10,2026,NJ,HOUSE,10,REP,Will the Republican Party win the NJ-10 House seat?,2026-11-03
+2026-NJ-HOUSE-11-DEM,2026-NJ-HOUSE-11,2026,NJ,HOUSE,11,DEM,Will the Democratic Party win the NJ-11 House seat?,2026-11-03
+2026-NJ-HOUSE-11-REP,2026-NJ-HOUSE-11,2026,NJ,HOUSE,11,REP,Will the Republican Party win the NJ-11 House seat?,2026-11-03
+2026-NJ-HOUSE-12-DEM,2026-NJ-HOUSE-12,2026,NJ,HOUSE,12,DEM,Will the Democratic Party win the NJ-12 House seat?,2026-11-03
+2026-NJ-HOUSE-12-REP,2026-NJ-HOUSE-12,2026,NJ,HOUSE,12,REP,Will the Republican Party win the NJ-12 House seat?,2026-11-03
+2026-NJ-SEN-DEM,2026-NJ-SEN,2026,NJ,SENATE,,DEM,Will the Democratic Party win the New Jersey Senate?,2026-11-03
+2026-NJ-SEN-REP,2026-NJ-SEN,2026,NJ,SENATE,,REP,Will the Republican Party win the New Jersey Senate?,2026-11-03
+2026-NM-GOV-DEM,2026-NM-GOV,2026,NM,GOVERNOR,,DEM,Will the Democratic Party win the New Mexico Governor?,2026-11-03
+2026-NM-GOV-REP,2026-NM-GOV,2026,NM,GOVERNOR,,REP,Will the Republican Party win the New Mexico Governor?,2026-11-03
+2026-NM-HOUSE-01-DEM,2026-NM-HOUSE-01,2026,NM,HOUSE,01,DEM,Will the Democratic Party win the NM-01 House seat?,2026-11-03
+2026-NM-HOUSE-01-REP,2026-NM-HOUSE-01,2026,NM,HOUSE,01,REP,Will the Republican Party win the NM-01 House seat?,2026-11-03
+2026-NM-HOUSE-02-DEM,2026-NM-HOUSE-02,2026,NM,HOUSE,02,DEM,Will the Democratic Party win the NM-02 House seat?,2026-11-03
+2026-NM-HOUSE-02-REP,2026-NM-HOUSE-02,2026,NM,HOUSE,02,REP,Will the Republican Party win the NM-02 House seat?,2026-11-03
+2026-NM-HOUSE-03-DEM,2026-NM-HOUSE-03,2026,NM,HOUSE,03,DEM,Will the Democratic Party win the NM-03 House seat?,2026-11-03
+2026-NM-HOUSE-03-REP,2026-NM-HOUSE-03,2026,NM,HOUSE,03,REP,Will the Republican Party win the NM-03 House seat?,2026-11-03
+2026-NM-SEN-DEM,2026-NM-SEN,2026,NM,SENATE,,DEM,Will the Democratic Party win the New Mexico Senate?,2026-11-03
+2026-NM-SEN-REP,2026-NM-SEN,2026,NM,SENATE,,REP,Will the Republican Party win the New Mexico Senate?,2026-11-03
+2026-NV-AG-DEM,2026-NV-AG,2026,NV,ATTORNEY_GENERAL,,DEM,Will the Democratic Party win the Nevada Attorney General?,2026-11-03
+2026-NV-AG-REP,2026-NV-AG,2026,NV,ATTORNEY_GENERAL,,REP,Will the Republican Party win the Nevada Attorney General?,2026-11-03
+2026-NV-GOV-DEM,2026-NV-GOV,2026,NV,GOVERNOR,,DEM,Will the Democratic Party win the Nevada Governor?,2026-11-03
+2026-NV-GOV-REP,2026-NV-GOV,2026,NV,GOVERNOR,,REP,Will the Republican Party win the Nevada Governor?,2026-11-03
+2026-NV-HOUSE-01-DEM,2026-NV-HOUSE-01,2026,NV,HOUSE,01,DEM,Will the Democratic Party win the NV-01 House seat?,2026-11-03
+2026-NV-HOUSE-01-REP,2026-NV-HOUSE-01,2026,NV,HOUSE,01,REP,Will the Republican Party win the NV-01 House seat?,2026-11-03
+2026-NV-HOUSE-02-DEM,2026-NV-HOUSE-02,2026,NV,HOUSE,02,DEM,Will the Democratic Party win the NV-02 House seat?,2026-11-03
+2026-NV-HOUSE-02-REP,2026-NV-HOUSE-02,2026,NV,HOUSE,02,REP,Will the Republican Party win the NV-02 House seat?,2026-11-03
+2026-NV-HOUSE-03-DEM,2026-NV-HOUSE-03,2026,NV,HOUSE,03,DEM,Will the Democratic Party win the NV-03 House seat?,2026-11-03
+2026-NV-HOUSE-03-REP,2026-NV-HOUSE-03,2026,NV,HOUSE,03,REP,Will the Republican Party win the NV-03 House seat?,2026-11-03
+2026-NV-HOUSE-04-DEM,2026-NV-HOUSE-04,2026,NV,HOUSE,04,DEM,Will the Democratic Party win the NV-04 House seat?,2026-11-03
+2026-NV-HOUSE-04-REP,2026-NV-HOUSE-04,2026,NV,HOUSE,04,REP,Will the Republican Party win the NV-04 House seat?,2026-11-03
+2026-NV-SOS-DEM,2026-NV-SOS,2026,NV,SECRETARY_OF_STATE,,DEM,Will the Democratic Party win the Nevada Secretary of State?,2026-11-03
+2026-NV-SOS-REP,2026-NV-SOS,2026,NV,SECRETARY_OF_STATE,,REP,Will the Republican Party win the Nevada Secretary of State?,2026-11-03
+2026-NY-AG-DEM,2026-NY-AG,2026,NY,ATTORNEY_GENERAL,,DEM,Will the Democratic Party win the New York Attorney General?,2026-11-03
+2026-NY-AG-REP,2026-NY-AG,2026,NY,ATTORNEY_GENERAL,,REP,Will the Republican Party win the New York Attorney General?,2026-11-03
+2026-NY-GOV-DEM,2026-NY-GOV,2026,NY,GOVERNOR,,DEM,Will the Democratic Party win the New York Governor?,2026-11-03
+2026-NY-GOV-REP,2026-NY-GOV,2026,NY,GOVERNOR,,REP,Will the Republican Party win the New York Governor?,2026-11-03
+2026-NY-HOUSE-01-DEM,2026-NY-HOUSE-01,2026,NY,HOUSE,01,DEM,Will the Democratic Party win the NY-01 House seat?,2026-11-03
+2026-NY-HOUSE-01-REP,2026-NY-HOUSE-01,2026,NY,HOUSE,01,REP,Will the Republican Party win the NY-01 House seat?,2026-11-03
+2026-NY-HOUSE-02-DEM,2026-NY-HOUSE-02,2026,NY,HOUSE,02,DEM,Will the Democratic Party win the NY-02 House seat?,2026-11-03
+2026-NY-HOUSE-02-REP,2026-NY-HOUSE-02,2026,NY,HOUSE,02,REP,Will the Republican Party win the NY-02 House seat?,2026-11-03
+2026-NY-HOUSE-03-DEM,2026-NY-HOUSE-03,2026,NY,HOUSE,03,DEM,Will the Democratic Party win the NY-03 House seat?,2026-11-03
+2026-NY-HOUSE-03-REP,2026-NY-HOUSE-03,2026,NY,HOUSE,03,REP,Will the Republican Party win the NY-03 House seat?,2026-11-03
+2026-NY-HOUSE-04-DEM,2026-NY-HOUSE-04,2026,NY,HOUSE,04,DEM,Will the Democratic Party win the NY-04 House seat?,2026-11-03
+2026-NY-HOUSE-04-REP,2026-NY-HOUSE-04,2026,NY,HOUSE,04,REP,Will the Republican Party win the NY-04 House seat?,2026-11-03
+2026-NY-HOUSE-05-DEM,2026-NY-HOUSE-05,2026,NY,HOUSE,05,DEM,Will the Democratic Party win the NY-05 House seat?,2026-11-03
+2026-NY-HOUSE-05-REP,2026-NY-HOUSE-05,2026,NY,HOUSE,05,REP,Will the Republican Party win the NY-05 House seat?,2026-11-03
+2026-NY-HOUSE-06-DEM,2026-NY-HOUSE-06,2026,NY,HOUSE,06,DEM,Will the Democratic Party win the NY-06 House seat?,2026-11-03
+2026-NY-HOUSE-06-REP,2026-NY-HOUSE-06,2026,NY,HOUSE,06,REP,Will the Republican Party win the NY-06 House seat?,2026-11-03
+2026-NY-HOUSE-07-DEM,2026-NY-HOUSE-07,2026,NY,HOUSE,07,DEM,Will the Democratic Party win the NY-07 House seat?,2026-11-03
+2026-NY-HOUSE-07-REP,2026-NY-HOUSE-07,2026,NY,HOUSE,07,REP,Will the Republican Party win the NY-07 House seat?,2026-11-03
+2026-NY-HOUSE-08-DEM,2026-NY-HOUSE-08,2026,NY,HOUSE,08,DEM,Will the Democratic Party win the NY-08 House seat?,2026-11-03
+2026-NY-HOUSE-08-REP,2026-NY-HOUSE-08,2026,NY,HOUSE,08,REP,Will the Republican Party win the NY-08 House seat?,2026-11-03
+2026-NY-HOUSE-09-DEM,2026-NY-HOUSE-09,2026,NY,HOUSE,09,DEM,Will the Democratic Party win the NY-09 House seat?,2026-11-03
+2026-NY-HOUSE-09-REP,2026-NY-HOUSE-09,2026,NY,HOUSE,09,REP,Will the Republican Party win the NY-09 House seat?,2026-11-03
+2026-NY-HOUSE-10-DEM,2026-NY-HOUSE-10,2026,NY,HOUSE,10,DEM,Will the Democratic Party win the NY-10 House seat?,2026-11-03
+2026-NY-HOUSE-10-REP,2026-NY-HOUSE-10,2026,NY,HOUSE,10,REP,Will the Republican Party win the NY-10 House seat?,2026-11-03
+2026-NY-HOUSE-11-DEM,2026-NY-HOUSE-11,2026,NY,HOUSE,11,DEM,Will the Democratic Party win the NY-11 House seat?,2026-11-03
+2026-NY-HOUSE-11-REP,2026-NY-HOUSE-11,2026,NY,HOUSE,11,REP,Will the Republican Party win the NY-11 House seat?,2026-11-03
+2026-NY-HOUSE-12-DEM,2026-NY-HOUSE-12,2026,NY,HOUSE,12,DEM,Will the Democratic Party win the NY-12 House seat?,2026-11-03
+2026-NY-HOUSE-12-REP,2026-NY-HOUSE-12,2026,NY,HOUSE,12,REP,Will the Republican Party win the NY-12 House seat?,2026-11-03
+2026-NY-HOUSE-13-DEM,2026-NY-HOUSE-13,2026,NY,HOUSE,13,DEM,Will the Democratic Party win the NY-13 House seat?,2026-11-03
+2026-NY-HOUSE-13-REP,2026-NY-HOUSE-13,2026,NY,HOUSE,13,REP,Will the Republican Party win the NY-13 House seat?,2026-11-03
+2026-NY-HOUSE-14-DEM,2026-NY-HOUSE-14,2026,NY,HOUSE,14,DEM,Will the Democratic Party win the NY-14 House seat?,2026-11-03
+2026-NY-HOUSE-14-REP,2026-NY-HOUSE-14,2026,NY,HOUSE,14,REP,Will the Republican Party win the NY-14 House seat?,2026-11-03
+2026-NY-HOUSE-15-DEM,2026-NY-HOUSE-15,2026,NY,HOUSE,15,DEM,Will the Democratic Party win the NY-15 House seat?,2026-11-03
+2026-NY-HOUSE-15-REP,2026-NY-HOUSE-15,2026,NY,HOUSE,15,REP,Will the Republican Party win the NY-15 House seat?,2026-11-03
+2026-NY-HOUSE-16-DEM,2026-NY-HOUSE-16,2026,NY,HOUSE,16,DEM,Will the Democratic Party win the NY-16 House seat?,2026-11-03
+2026-NY-HOUSE-16-REP,2026-NY-HOUSE-16,2026,NY,HOUSE,16,REP,Will the Republican Party win the NY-16 House seat?,2026-11-03
+2026-NY-HOUSE-17-DEM,2026-NY-HOUSE-17,2026,NY,HOUSE,17,DEM,Will the Democratic Party win the NY-17 House seat?,2026-11-03
+2026-NY-HOUSE-17-REP,2026-NY-HOUSE-17,2026,NY,HOUSE,17,REP,Will the Republican Party win the NY-17 House seat?,2026-11-03
+2026-NY-HOUSE-18-DEM,2026-NY-HOUSE-18,2026,NY,HOUSE,18,DEM,Will the Democratic Party win the NY-18 House seat?,2026-11-03
+2026-NY-HOUSE-18-REP,2026-NY-HOUSE-18,2026,NY,HOUSE,18,REP,Will the Republican Party win the NY-18 House seat?,2026-11-03
+2026-NY-HOUSE-19-DEM,2026-NY-HOUSE-19,2026,NY,HOUSE,19,DEM,Will the Democratic Party win the NY-19 House seat?,2026-11-03
+2026-NY-HOUSE-19-REP,2026-NY-HOUSE-19,2026,NY,HOUSE,19,REP,Will the Republican Party win the NY-19 House seat?,2026-11-03
+2026-NY-HOUSE-20-DEM,2026-NY-HOUSE-20,2026,NY,HOUSE,20,DEM,Will the Democratic Party win the NY-20 House seat?,2026-11-03
+2026-NY-HOUSE-20-REP,2026-NY-HOUSE-20,2026,NY,HOUSE,20,REP,Will the Republican Party win the NY-20 House seat?,2026-11-03
+2026-NY-HOUSE-21-DEM,2026-NY-HOUSE-21,2026,NY,HOUSE,21,DEM,Will the Democratic Party win the NY-21 House seat?,2026-11-03
+2026-NY-HOUSE-21-REP,2026-NY-HOUSE-21,2026,NY,HOUSE,21,REP,Will the Republican Party win the NY-21 House seat?,2026-11-03
+2026-NY-HOUSE-22-DEM,2026-NY-HOUSE-22,2026,NY,HOUSE,22,DEM,Will the Democratic Party win the NY-22 House seat?,2026-11-03
+2026-NY-HOUSE-22-REP,2026-NY-HOUSE-22,2026,NY,HOUSE,22,REP,Will the Republican Party win the NY-22 House seat?,2026-11-03
+2026-NY-HOUSE-23-DEM,2026-NY-HOUSE-23,2026,NY,HOUSE,23,DEM,Will the Democratic Party win the NY-23 House seat?,2026-11-03
+2026-NY-HOUSE-23-REP,2026-NY-HOUSE-23,2026,NY,HOUSE,23,REP,Will the Republican Party win the NY-23 House seat?,2026-11-03
+2026-NY-HOUSE-24-DEM,2026-NY-HOUSE-24,2026,NY,HOUSE,24,DEM,Will the Democratic Party win the NY-24 House seat?,2026-11-03
+2026-NY-HOUSE-24-REP,2026-NY-HOUSE-24,2026,NY,HOUSE,24,REP,Will the Republican Party win the NY-24 House seat?,2026-11-03
+2026-NY-HOUSE-25-DEM,2026-NY-HOUSE-25,2026,NY,HOUSE,25,DEM,Will the Democratic Party win the NY-25 House seat?,2026-11-03
+2026-NY-HOUSE-25-REP,2026-NY-HOUSE-25,2026,NY,HOUSE,25,REP,Will the Republican Party win the NY-25 House seat?,2026-11-03
+2026-NY-HOUSE-26-DEM,2026-NY-HOUSE-26,2026,NY,HOUSE,26,DEM,Will the Democratic Party win the NY-26 House seat?,2026-11-03
+2026-NY-HOUSE-26-REP,2026-NY-HOUSE-26,2026,NY,HOUSE,26,REP,Will the Republican Party win the NY-26 House seat?,2026-11-03
+2026-OH-AG-DEM,2026-OH-AG,2026,OH,ATTORNEY_GENERAL,,DEM,Will the Democratic Party win the Ohio Attorney General?,2026-11-03
+2026-OH-AG-REP,2026-OH-AG,2026,OH,ATTORNEY_GENERAL,,REP,Will the Republican Party win the Ohio Attorney General?,2026-11-03
+2026-OH-GOV-DEM,2026-OH-GOV,2026,OH,GOVERNOR,,DEM,Will the Democratic Party win the Ohio Governor?,2026-11-03
+2026-OH-GOV-REP,2026-OH-GOV,2026,OH,GOVERNOR,,REP,Will the Republican Party win the Ohio Governor?,2026-11-03
+2026-OH-HOUSE-01-DEM,2026-OH-HOUSE-01,2026,OH,HOUSE,01,DEM,Will the Democratic Party win the OH-01 House seat?,2026-11-03
+2026-OH-HOUSE-01-REP,2026-OH-HOUSE-01,2026,OH,HOUSE,01,REP,Will the Republican Party win the OH-01 House seat?,2026-11-03
+2026-OH-HOUSE-02-DEM,2026-OH-HOUSE-02,2026,OH,HOUSE,02,DEM,Will the Democratic Party win the OH-02 House seat?,2026-11-03
+2026-OH-HOUSE-02-REP,2026-OH-HOUSE-02,2026,OH,HOUSE,02,REP,Will the Republican Party win the OH-02 House seat?,2026-11-03
+2026-OH-HOUSE-03-DEM,2026-OH-HOUSE-03,2026,OH,HOUSE,03,DEM,Will the Democratic Party win the OH-03 House seat?,2026-11-03
+2026-OH-HOUSE-03-REP,2026-OH-HOUSE-03,2026,OH,HOUSE,03,REP,Will the Republican Party win the OH-03 House seat?,2026-11-03
+2026-OH-HOUSE-04-DEM,2026-OH-HOUSE-04,2026,OH,HOUSE,04,DEM,Will the Democratic Party win the OH-04 House seat?,2026-11-03
+2026-OH-HOUSE-04-REP,2026-OH-HOUSE-04,2026,OH,HOUSE,04,REP,Will the Republican Party win the OH-04 House seat?,2026-11-03
+2026-OH-HOUSE-05-DEM,2026-OH-HOUSE-05,2026,OH,HOUSE,05,DEM,Will the Democratic Party win the OH-05 House seat?,2026-11-03
+2026-OH-HOUSE-05-REP,2026-OH-HOUSE-05,2026,OH,HOUSE,05,REP,Will the Republican Party win the OH-05 House seat?,2026-11-03
+2026-OH-HOUSE-06-DEM,2026-OH-HOUSE-06,2026,OH,HOUSE,06,DEM,Will the Democratic Party win the OH-06 House seat?,2026-11-03
+2026-OH-HOUSE-06-REP,2026-OH-HOUSE-06,2026,OH,HOUSE,06,REP,Will the Republican Party win the OH-06 House seat?,2026-11-03
+2026-OH-HOUSE-07-DEM,2026-OH-HOUSE-07,2026,OH,HOUSE,07,DEM,Will the Democratic Party win the OH-07 House seat?,2026-11-03
+2026-OH-HOUSE-07-REP,2026-OH-HOUSE-07,2026,OH,HOUSE,07,REP,Will the Republican Party win the OH-07 House seat?,2026-11-03
+2026-OH-HOUSE-08-DEM,2026-OH-HOUSE-08,2026,OH,HOUSE,08,DEM,Will the Democratic Party win the OH-08 House seat?,2026-11-03
+2026-OH-HOUSE-08-REP,2026-OH-HOUSE-08,2026,OH,HOUSE,08,REP,Will the Republican Party win the OH-08 House seat?,2026-11-03
+2026-OH-HOUSE-09-DEM,2026-OH-HOUSE-09,2026,OH,HOUSE,09,DEM,Will the Democratic Party win the OH-09 House seat?,2026-11-03
+2026-OH-HOUSE-09-REP,2026-OH-HOUSE-09,2026,OH,HOUSE,09,REP,Will the Republican Party win the OH-09 House seat?,2026-11-03
+2026-OH-HOUSE-10-DEM,2026-OH-HOUSE-10,2026,OH,HOUSE,10,DEM,Will the Democratic Party win the OH-10 House seat?,2026-11-03
+2026-OH-HOUSE-10-REP,2026-OH-HOUSE-10,2026,OH,HOUSE,10,REP,Will the Republican Party win the OH-10 House seat?,2026-11-03
+2026-OH-HOUSE-11-DEM,2026-OH-HOUSE-11,2026,OH,HOUSE,11,DEM,Will the Democratic Party win the OH-11 House seat?,2026-11-03
+2026-OH-HOUSE-11-REP,2026-OH-HOUSE-11,2026,OH,HOUSE,11,REP,Will the Republican Party win the OH-11 House seat?,2026-11-03
+2026-OH-HOUSE-12-DEM,2026-OH-HOUSE-12,2026,OH,HOUSE,12,DEM,Will the Democratic Party win the OH-12 House seat?,2026-11-03
+2026-OH-HOUSE-12-REP,2026-OH-HOUSE-12,2026,OH,HOUSE,12,REP,Will the Republican Party win the OH-12 House seat?,2026-11-03
+2026-OH-HOUSE-13-DEM,2026-OH-HOUSE-13,2026,OH,HOUSE,13,DEM,Will the Democratic Party win the OH-13 House seat?,2026-11-03
+2026-OH-HOUSE-13-REP,2026-OH-HOUSE-13,2026,OH,HOUSE,13,REP,Will the Republican Party win the OH-13 House seat?,2026-11-03
+2026-OH-HOUSE-14-DEM,2026-OH-HOUSE-14,2026,OH,HOUSE,14,DEM,Will the Democratic Party win the OH-14 House seat?,2026-11-03
+2026-OH-HOUSE-14-REP,2026-OH-HOUSE-14,2026,OH,HOUSE,14,REP,Will the Republican Party win the OH-14 House seat?,2026-11-03
+2026-OH-HOUSE-15-DEM,2026-OH-HOUSE-15,2026,OH,HOUSE,15,DEM,Will the Democratic Party win the OH-15 House seat?,2026-11-03
+2026-OH-HOUSE-15-REP,2026-OH-HOUSE-15,2026,OH,HOUSE,15,REP,Will the Republican Party win the OH-15 House seat?,2026-11-03
+2026-OH-SEN-DEM,2026-OH-SEN,2026,OH,SENATE,,DEM,Will the Democratic Party win the Ohio Senate?,2026-11-03
+2026-OH-SEN-REP,2026-OH-SEN,2026,OH,SENATE,,REP,Will the Republican Party win the Ohio Senate?,2026-11-03
+2026-OH-SOS-DEM,2026-OH-SOS,2026,OH,SECRETARY_OF_STATE,,DEM,Will the Democratic Party win the Ohio Secretary of State?,2026-11-03
+2026-OH-SOS-REP,2026-OH-SOS,2026,OH,SECRETARY_OF_STATE,,REP,Will the Republican Party win the Ohio Secretary of State?,2026-11-03
+2026-OK-GOV-DEM,2026-OK-GOV,2026,OK,GOVERNOR,,DEM,Will the Democratic Party win the Oklahoma Governor?,2026-11-03
+2026-OK-GOV-REP,2026-OK-GOV,2026,OK,GOVERNOR,,REP,Will the Republican Party win the Oklahoma Governor?,2026-11-03
+2026-OK-HOUSE-01-DEM,2026-OK-HOUSE-01,2026,OK,HOUSE,01,DEM,Will the Democratic Party win the OK-01 House seat?,2026-11-03
+2026-OK-HOUSE-01-REP,2026-OK-HOUSE-01,2026,OK,HOUSE,01,REP,Will the Republican Party win the OK-01 House seat?,2026-11-03
+2026-OK-HOUSE-02-DEM,2026-OK-HOUSE-02,2026,OK,HOUSE,02,DEM,Will the Democratic Party win the OK-02 House seat?,2026-11-03
+2026-OK-HOUSE-02-REP,2026-OK-HOUSE-02,2026,OK,HOUSE,02,REP,Will the Republican Party win the OK-02 House seat?,2026-11-03
+2026-OK-HOUSE-03-DEM,2026-OK-HOUSE-03,2026,OK,HOUSE,03,DEM,Will the Democratic Party win the OK-03 House seat?,2026-11-03
+2026-OK-HOUSE-03-REP,2026-OK-HOUSE-03,2026,OK,HOUSE,03,REP,Will the Republican Party win the OK-03 House seat?,2026-11-03
+2026-OK-HOUSE-04-DEM,2026-OK-HOUSE-04,2026,OK,HOUSE,04,DEM,Will the Democratic Party win the OK-04 House seat?,2026-11-03
+2026-OK-HOUSE-04-REP,2026-OK-HOUSE-04,2026,OK,HOUSE,04,REP,Will the Republican Party win the OK-04 House seat?,2026-11-03
+2026-OK-HOUSE-05-DEM,2026-OK-HOUSE-05,2026,OK,HOUSE,05,DEM,Will the Democratic Party win the OK-05 House seat?,2026-11-03
+2026-OK-HOUSE-05-REP,2026-OK-HOUSE-05,2026,OK,HOUSE,05,REP,Will the Republican Party win the OK-05 House seat?,2026-11-03
+2026-OK-SEN-DEM,2026-OK-SEN,2026,OK,SENATE,,DEM,Will the Democratic Party win the Oklahoma Senate?,2026-11-03
+2026-OK-SEN-REP,2026-OK-SEN,2026,OK,SENATE,,REP,Will the Republican Party win the Oklahoma Senate?,2026-11-03
+2026-OR-GOV-DEM,2026-OR-GOV,2026,OR,GOVERNOR,,DEM,Will the Democratic Party win the Oregon Governor?,2026-11-03
+2026-OR-GOV-REP,2026-OR-GOV,2026,OR,GOVERNOR,,REP,Will the Republican Party win the Oregon Governor?,2026-11-03
+2026-OR-HOUSE-01-DEM,2026-OR-HOUSE-01,2026,OR,HOUSE,01,DEM,Will the Democratic Party win the OR-01 House seat?,2026-11-03
+2026-OR-HOUSE-01-REP,2026-OR-HOUSE-01,2026,OR,HOUSE,01,REP,Will the Republican Party win the OR-01 House seat?,2026-11-03
+2026-OR-HOUSE-02-DEM,2026-OR-HOUSE-02,2026,OR,HOUSE,02,DEM,Will the Democratic Party win the OR-02 House seat?,2026-11-03
+2026-OR-HOUSE-02-REP,2026-OR-HOUSE-02,2026,OR,HOUSE,02,REP,Will the Republican Party win the OR-02 House seat?,2026-11-03
+2026-OR-HOUSE-03-DEM,2026-OR-HOUSE-03,2026,OR,HOUSE,03,DEM,Will the Democratic Party win the OR-03 House seat?,2026-11-03
+2026-OR-HOUSE-03-REP,2026-OR-HOUSE-03,2026,OR,HOUSE,03,REP,Will the Republican Party win the OR-03 House seat?,2026-11-03
+2026-OR-HOUSE-04-DEM,2026-OR-HOUSE-04,2026,OR,HOUSE,04,DEM,Will the Democratic Party win the OR-04 House seat?,2026-11-03
+2026-OR-HOUSE-04-REP,2026-OR-HOUSE-04,2026,OR,HOUSE,04,REP,Will the Republican Party win the OR-04 House seat?,2026-11-03
+2026-OR-HOUSE-05-DEM,2026-OR-HOUSE-05,2026,OR,HOUSE,05,DEM,Will the Democratic Party win the OR-05 House seat?,2026-11-03
+2026-OR-HOUSE-05-REP,2026-OR-HOUSE-05,2026,OR,HOUSE,05,REP,Will the Republican Party win the OR-05 House seat?,2026-11-03
+2026-OR-HOUSE-06-DEM,2026-OR-HOUSE-06,2026,OR,HOUSE,06,DEM,Will the Democratic Party win the OR-06 House seat?,2026-11-03
+2026-OR-HOUSE-06-REP,2026-OR-HOUSE-06,2026,OR,HOUSE,06,REP,Will the Republican Party win the OR-06 House seat?,2026-11-03
+2026-OR-SEN-DEM,2026-OR-SEN,2026,OR,SENATE,,DEM,Will the Democratic Party win the Oregon Senate?,2026-11-03
+2026-OR-SEN-REP,2026-OR-SEN,2026,OR,SENATE,,REP,Will the Republican Party win the Oregon Senate?,2026-11-03
+2026-PA-GOV-DEM,2026-PA-GOV,2026,PA,GOVERNOR,,DEM,Will the Democratic Party win the Pennsylvania Governor?,2026-11-03
+2026-PA-GOV-REP,2026-PA-GOV,2026,PA,GOVERNOR,,REP,Will the Republican Party win the Pennsylvania Governor?,2026-11-03
+2026-PA-HOUSE-01-DEM,2026-PA-HOUSE-01,2026,PA,HOUSE,01,DEM,Will the Democratic Party win the PA-01 House seat?,2026-11-03
+2026-PA-HOUSE-01-REP,2026-PA-HOUSE-01,2026,PA,HOUSE,01,REP,Will the Republican Party win the PA-01 House seat?,2026-11-03
+2026-PA-HOUSE-02-DEM,2026-PA-HOUSE-02,2026,PA,HOUSE,02,DEM,Will the Democratic Party win the PA-02 House seat?,2026-11-03
+2026-PA-HOUSE-02-REP,2026-PA-HOUSE-02,2026,PA,HOUSE,02,REP,Will the Republican Party win the PA-02 House seat?,2026-11-03
+2026-PA-HOUSE-03-DEM,2026-PA-HOUSE-03,2026,PA,HOUSE,03,DEM,Will the Democratic Party win the PA-03 House seat?,2026-11-03
+2026-PA-HOUSE-03-REP,2026-PA-HOUSE-03,2026,PA,HOUSE,03,REP,Will the Republican Party win the PA-03 House seat?,2026-11-03
+2026-PA-HOUSE-04-DEM,2026-PA-HOUSE-04,2026,PA,HOUSE,04,DEM,Will the Democratic Party win the PA-04 House seat?,2026-11-03
+2026-PA-HOUSE-04-REP,2026-PA-HOUSE-04,2026,PA,HOUSE,04,REP,Will the Republican Party win the PA-04 House seat?,2026-11-03
+2026-PA-HOUSE-05-DEM,2026-PA-HOUSE-05,2026,PA,HOUSE,05,DEM,Will the Democratic Party win the PA-05 House seat?,2026-11-03
+2026-PA-HOUSE-05-REP,2026-PA-HOUSE-05,2026,PA,HOUSE,05,REP,Will the Republican Party win the PA-05 House seat?,2026-11-03
+2026-PA-HOUSE-06-DEM,2026-PA-HOUSE-06,2026,PA,HOUSE,06,DEM,Will the Democratic Party win the PA-06 House seat?,2026-11-03
+2026-PA-HOUSE-06-REP,2026-PA-HOUSE-06,2026,PA,HOUSE,06,REP,Will the Republican Party win the PA-06 House seat?,2026-11-03
+2026-PA-HOUSE-07-DEM,2026-PA-HOUSE-07,2026,PA,HOUSE,07,DEM,Will the Democratic Party win the PA-07 House seat?,2026-11-03
+2026-PA-HOUSE-07-REP,2026-PA-HOUSE-07,2026,PA,HOUSE,07,REP,Will the Republican Party win the PA-07 House seat?,2026-11-03
+2026-PA-HOUSE-08-DEM,2026-PA-HOUSE-08,2026,PA,HOUSE,08,DEM,Will the Democratic Party win the PA-08 House seat?,2026-11-03
+2026-PA-HOUSE-08-REP,2026-PA-HOUSE-08,2026,PA,HOUSE,08,REP,Will the Republican Party win the PA-08 House seat?,2026-11-03
+2026-PA-HOUSE-09-DEM,2026-PA-HOUSE-09,2026,PA,HOUSE,09,DEM,Will the Democratic Party win the PA-09 House seat?,2026-11-03
+2026-PA-HOUSE-09-REP,2026-PA-HOUSE-09,2026,PA,HOUSE,09,REP,Will the Republican Party win the PA-09 House seat?,2026-11-03
+2026-PA-HOUSE-10-DEM,2026-PA-HOUSE-10,2026,PA,HOUSE,10,DEM,Will the Democratic Party win the PA-10 House seat?,2026-11-03
+2026-PA-HOUSE-10-REP,2026-PA-HOUSE-10,2026,PA,HOUSE,10,REP,Will the Republican Party win the PA-10 House seat?,2026-11-03
+2026-PA-HOUSE-11-DEM,2026-PA-HOUSE-11,2026,PA,HOUSE,11,DEM,Will the Democratic Party win the PA-11 House seat?,2026-11-03
+2026-PA-HOUSE-11-REP,2026-PA-HOUSE-11,2026,PA,HOUSE,11,REP,Will the Republican Party win the PA-11 House seat?,2026-11-03
+2026-PA-HOUSE-12-DEM,2026-PA-HOUSE-12,2026,PA,HOUSE,12,DEM,Will the Democratic Party win the PA-12 House seat?,2026-11-03
+2026-PA-HOUSE-12-REP,2026-PA-HOUSE-12,2026,PA,HOUSE,12,REP,Will the Republican Party win the PA-12 House seat?,2026-11-03
+2026-PA-HOUSE-13-DEM,2026-PA-HOUSE-13,2026,PA,HOUSE,13,DEM,Will the Democratic Party win the PA-13 House seat?,2026-11-03
+2026-PA-HOUSE-13-REP,2026-PA-HOUSE-13,2026,PA,HOUSE,13,REP,Will the Republican Party win the PA-13 House seat?,2026-11-03
+2026-PA-HOUSE-14-DEM,2026-PA-HOUSE-14,2026,PA,HOUSE,14,DEM,Will the Democratic Party win the PA-14 House seat?,2026-11-03
+2026-PA-HOUSE-14-REP,2026-PA-HOUSE-14,2026,PA,HOUSE,14,REP,Will the Republican Party win the PA-14 House seat?,2026-11-03
+2026-PA-HOUSE-15-DEM,2026-PA-HOUSE-15,2026,PA,HOUSE,15,DEM,Will the Democratic Party win the PA-15 House seat?,2026-11-03
+2026-PA-HOUSE-15-REP,2026-PA-HOUSE-15,2026,PA,HOUSE,15,REP,Will the Republican Party win the PA-15 House seat?,2026-11-03
+2026-PA-HOUSE-16-DEM,2026-PA-HOUSE-16,2026,PA,HOUSE,16,DEM,Will the Democratic Party win the PA-16 House seat?,2026-11-03
+2026-PA-HOUSE-16-REP,2026-PA-HOUSE-16,2026,PA,HOUSE,16,REP,Will the Republican Party win the PA-16 House seat?,2026-11-03
+2026-PA-HOUSE-17-DEM,2026-PA-HOUSE-17,2026,PA,HOUSE,17,DEM,Will the Democratic Party win the PA-17 House seat?,2026-11-03
+2026-PA-HOUSE-17-REP,2026-PA-HOUSE-17,2026,PA,HOUSE,17,REP,Will the Republican Party win the PA-17 House seat?,2026-11-03
+2026-RI-GOV-DEM,2026-RI-GOV,2026,RI,GOVERNOR,,DEM,Will the Democratic Party win the Rhode Island Governor?,2026-11-03
+2026-RI-GOV-IND,2026-RI-GOV,2026,RI,GOVERNOR,,IND,Will an independent win the Rhode Island Governor?,2026-11-03
+2026-RI-GOV-REP,2026-RI-GOV,2026,RI,GOVERNOR,,REP,Will the Republican Party win the Rhode Island Governor?,2026-11-03
+2026-RI-HOUSE-01-DEM,2026-RI-HOUSE-01,2026,RI,HOUSE,01,DEM,Will the Democratic Party win the RI-01 House seat?,2026-11-03
+2026-RI-HOUSE-01-REP,2026-RI-HOUSE-01,2026,RI,HOUSE,01,REP,Will the Republican Party win the RI-01 House seat?,2026-11-03
+2026-RI-HOUSE-02-DEM,2026-RI-HOUSE-02,2026,RI,HOUSE,02,DEM,Will the Democratic Party win the RI-02 House seat?,2026-11-03
+2026-RI-HOUSE-02-REP,2026-RI-HOUSE-02,2026,RI,HOUSE,02,REP,Will the Republican Party win the RI-02 House seat?,2026-11-03
+2026-RI-SEN-DEM,2026-RI-SEN,2026,RI,SENATE,,DEM,Will the Democratic Party win the Rhode Island Senate?,2026-11-03
+2026-RI-SEN-REP,2026-RI-SEN,2026,RI,SENATE,,REP,Will the Republican Party win the Rhode Island Senate?,2026-11-03
+2026-SC-GOV-DEM,2026-SC-GOV,2026,SC,GOVERNOR,,DEM,Will the Democratic Party win the South Carolina Governor?,2026-11-03
+2026-SC-GOV-REP,2026-SC-GOV,2026,SC,GOVERNOR,,REP,Will the Republican Party win the South Carolina Governor?,2026-11-03
+2026-SC-HOUSE-01-DEM,2026-SC-HOUSE-01,2026,SC,HOUSE,01,DEM,Will the Democratic Party win the SC-01 House seat?,2026-11-03
+2026-SC-HOUSE-01-REP,2026-SC-HOUSE-01,2026,SC,HOUSE,01,REP,Will the Republican Party win the SC-01 House seat?,2026-11-03
+2026-SC-HOUSE-02-DEM,2026-SC-HOUSE-02,2026,SC,HOUSE,02,DEM,Will the Democratic Party win the SC-02 House seat?,2026-11-03
+2026-SC-HOUSE-02-REP,2026-SC-HOUSE-02,2026,SC,HOUSE,02,REP,Will the Republican Party win the SC-02 House seat?,2026-11-03
+2026-SC-HOUSE-03-DEM,2026-SC-HOUSE-03,2026,SC,HOUSE,03,DEM,Will the Democratic Party win the SC-03 House seat?,2026-11-03
+2026-SC-HOUSE-03-REP,2026-SC-HOUSE-03,2026,SC,HOUSE,03,REP,Will the Republican Party win the SC-03 House seat?,2026-11-03
+2026-SC-HOUSE-04-DEM,2026-SC-HOUSE-04,2026,SC,HOUSE,04,DEM,Will the Democratic Party win the SC-04 House seat?,2026-11-03
+2026-SC-HOUSE-04-REP,2026-SC-HOUSE-04,2026,SC,HOUSE,04,REP,Will the Republican Party win the SC-04 House seat?,2026-11-03
+2026-SC-HOUSE-05-DEM,2026-SC-HOUSE-05,2026,SC,HOUSE,05,DEM,Will the Democratic Party win the SC-05 House seat?,2026-11-03
+2026-SC-HOUSE-05-REP,2026-SC-HOUSE-05,2026,SC,HOUSE,05,REP,Will the Republican Party win the SC-05 House seat?,2026-11-03
+2026-SC-HOUSE-06-DEM,2026-SC-HOUSE-06,2026,SC,HOUSE,06,DEM,Will the Democratic Party win the SC-06 House seat?,2026-11-03
+2026-SC-HOUSE-06-REP,2026-SC-HOUSE-06,2026,SC,HOUSE,06,REP,Will the Republican Party win the SC-06 House seat?,2026-11-03
+2026-SC-HOUSE-07-DEM,2026-SC-HOUSE-07,2026,SC,HOUSE,07,DEM,Will the Democratic Party win the SC-07 House seat?,2026-11-03
+2026-SC-HOUSE-07-REP,2026-SC-HOUSE-07,2026,SC,HOUSE,07,REP,Will the Republican Party win the SC-07 House seat?,2026-11-03
+2026-SC-SEN-DEM,2026-SC-SEN,2026,SC,SENATE,,DEM,Will the Democratic Party win the South Carolina Senate?,2026-11-03
+2026-SC-SEN-REP,2026-SC-SEN,2026,SC,SENATE,,REP,Will the Republican Party win the South Carolina Senate?,2026-11-03
+2026-SD-GOV-DEM,2026-SD-GOV,2026,SD,GOVERNOR,,DEM,Will the Democratic Party win the South Dakota Governor?,2026-11-03
+2026-SD-GOV-REP,2026-SD-GOV,2026,SD,GOVERNOR,,REP,Will the Republican Party win the South Dakota Governor?,2026-11-03
+2026-SD-HOUSE-AL-DEM,2026-SD-HOUSE-AL,2026,SD,HOUSE,AL,DEM,Will the Democratic Party win the SD-AL House seat?,2026-11-03
+2026-SD-HOUSE-AL-REP,2026-SD-HOUSE-AL,2026,SD,HOUSE,AL,REP,Will the Republican Party win the SD-AL House seat?,2026-11-03
+2026-SD-SEN-DEM,2026-SD-SEN,2026,SD,SENATE,,DEM,Will the Democratic Party win the South Dakota Senate?,2026-11-03
+2026-SD-SEN-REP,2026-SD-SEN,2026,SD,SENATE,,REP,Will the Republican Party win the South Dakota Senate?,2026-11-03
+2026-TN-GOV-DEM,2026-TN-GOV,2026,TN,GOVERNOR,,DEM,Will the Democratic Party win the Tennessee Governor?,2026-11-03
+2026-TN-GOV-REP,2026-TN-GOV,2026,TN,GOVERNOR,,REP,Will the Republican Party win the Tennessee Governor?,2026-11-03
+2026-TN-HOUSE-01-DEM,2026-TN-HOUSE-01,2026,TN,HOUSE,01,DEM,Will the Democratic Party win the TN-01 House seat?,2026-11-03
+2026-TN-HOUSE-01-REP,2026-TN-HOUSE-01,2026,TN,HOUSE,01,REP,Will the Republican Party win the TN-01 House seat?,2026-11-03
+2026-TN-HOUSE-02-DEM,2026-TN-HOUSE-02,2026,TN,HOUSE,02,DEM,Will the Democratic Party win the TN-02 House seat?,2026-11-03
+2026-TN-HOUSE-02-REP,2026-TN-HOUSE-02,2026,TN,HOUSE,02,REP,Will the Republican Party win the TN-02 House seat?,2026-11-03
+2026-TN-HOUSE-03-DEM,2026-TN-HOUSE-03,2026,TN,HOUSE,03,DEM,Will the Democratic Party win the TN-03 House seat?,2026-11-03
+2026-TN-HOUSE-03-REP,2026-TN-HOUSE-03,2026,TN,HOUSE,03,REP,Will the Republican Party win the TN-03 House seat?,2026-11-03
+2026-TN-HOUSE-04-DEM,2026-TN-HOUSE-04,2026,TN,HOUSE,04,DEM,Will the Democratic Party win the TN-04 House seat?,2026-11-03
+2026-TN-HOUSE-04-REP,2026-TN-HOUSE-04,2026,TN,HOUSE,04,REP,Will the Republican Party win the TN-04 House seat?,2026-11-03
+2026-TN-HOUSE-05-DEM,2026-TN-HOUSE-05,2026,TN,HOUSE,05,DEM,Will the Democratic Party win the TN-05 House seat?,2026-11-03
+2026-TN-HOUSE-05-REP,2026-TN-HOUSE-05,2026,TN,HOUSE,05,REP,Will the Republican Party win the TN-05 House seat?,2026-11-03
+2026-TN-HOUSE-06-DEM,2026-TN-HOUSE-06,2026,TN,HOUSE,06,DEM,Will the Democratic Party win the TN-06 House seat?,2026-11-03
+2026-TN-HOUSE-06-REP,2026-TN-HOUSE-06,2026,TN,HOUSE,06,REP,Will the Republican Party win the TN-06 House seat?,2026-11-03
+2026-TN-HOUSE-07-DEM,2026-TN-HOUSE-07,2026,TN,HOUSE,07,DEM,Will the Democratic Party win the TN-07 House seat?,2026-11-03
+2026-TN-HOUSE-07-REP,2026-TN-HOUSE-07,2026,TN,HOUSE,07,REP,Will the Republican Party win the TN-07 House seat?,2026-11-03
+2026-TN-HOUSE-08-DEM,2026-TN-HOUSE-08,2026,TN,HOUSE,08,DEM,Will the Democratic Party win the TN-08 House seat?,2026-11-03
+2026-TN-HOUSE-08-REP,2026-TN-HOUSE-08,2026,TN,HOUSE,08,REP,Will the Republican Party win the TN-08 House seat?,2026-11-03
+2026-TN-HOUSE-09-DEM,2026-TN-HOUSE-09,2026,TN,HOUSE,09,DEM,Will the Democratic Party win the TN-09 House seat?,2026-11-03
+2026-TN-HOUSE-09-REP,2026-TN-HOUSE-09,2026,TN,HOUSE,09,REP,Will the Republican Party win the TN-09 House seat?,2026-11-03
+2026-TN-SEN-DEM,2026-TN-SEN,2026,TN,SENATE,,DEM,Will the Democratic Party win the Tennessee Senate?,2026-11-03
+2026-TN-SEN-REP,2026-TN-SEN,2026,TN,SENATE,,REP,Will the Republican Party win the Tennessee Senate?,2026-11-03
+2026-TX-AG-DEM,2026-TX-AG,2026,TX,ATTORNEY_GENERAL,,DEM,Will the Democratic Party win the Texas Attorney General?,2026-11-03
+2026-TX-AG-REP,2026-TX-AG,2026,TX,ATTORNEY_GENERAL,,REP,Will the Republican Party win the Texas Attorney General?,2026-11-03
+2026-TX-GOV-DEM,2026-TX-GOV,2026,TX,GOVERNOR,,DEM,Will the Democratic Party win the Texas Governor?,2026-11-03
+2026-TX-GOV-REP,2026-TX-GOV,2026,TX,GOVERNOR,,REP,Will the Republican Party win the Texas Governor?,2026-11-03
+2026-TX-HOUSE-01-DEM,2026-TX-HOUSE-01,2026,TX,HOUSE,01,DEM,Will the Democratic Party win the TX-01 House seat?,2026-11-03
+2026-TX-HOUSE-01-REP,2026-TX-HOUSE-01,2026,TX,HOUSE,01,REP,Will the Republican Party win the TX-01 House seat?,2026-11-03
+2026-TX-HOUSE-02-DEM,2026-TX-HOUSE-02,2026,TX,HOUSE,02,DEM,Will the Democratic Party win the TX-02 House seat?,2026-11-03
+2026-TX-HOUSE-02-REP,2026-TX-HOUSE-02,2026,TX,HOUSE,02,REP,Will the Republican Party win the TX-02 House seat?,2026-11-03
+2026-TX-HOUSE-03-DEM,2026-TX-HOUSE-03,2026,TX,HOUSE,03,DEM,Will the Democratic Party win the TX-03 House seat?,2026-11-03
+2026-TX-HOUSE-03-REP,2026-TX-HOUSE-03,2026,TX,HOUSE,03,REP,Will the Republican Party win the TX-03 House seat?,2026-11-03
+2026-TX-HOUSE-04-DEM,2026-TX-HOUSE-04,2026,TX,HOUSE,04,DEM,Will the Democratic Party win the TX-04 House seat?,2026-11-03
+2026-TX-HOUSE-04-REP,2026-TX-HOUSE-04,2026,TX,HOUSE,04,REP,Will the Republican Party win the TX-04 House seat?,2026-11-03
+2026-TX-HOUSE-05-DEM,2026-TX-HOUSE-05,2026,TX,HOUSE,05,DEM,Will the Democratic Party win the TX-05 House seat?,2026-11-03
+2026-TX-HOUSE-05-REP,2026-TX-HOUSE-05,2026,TX,HOUSE,05,REP,Will the Republican Party win the TX-05 House seat?,2026-11-03
+2026-TX-HOUSE-06-DEM,2026-TX-HOUSE-06,2026,TX,HOUSE,06,DEM,Will the Democratic Party win the TX-06 House seat?,2026-11-03
+2026-TX-HOUSE-06-REP,2026-TX-HOUSE-06,2026,TX,HOUSE,06,REP,Will the Republican Party win the TX-06 House seat?,2026-11-03
+2026-TX-HOUSE-07-DEM,2026-TX-HOUSE-07,2026,TX,HOUSE,07,DEM,Will the Democratic Party win the TX-07 House seat?,2026-11-03
+2026-TX-HOUSE-07-REP,2026-TX-HOUSE-07,2026,TX,HOUSE,07,REP,Will the Republican Party win the TX-07 House seat?,2026-11-03
+2026-TX-HOUSE-08-DEM,2026-TX-HOUSE-08,2026,TX,HOUSE,08,DEM,Will the Democratic Party win the TX-08 House seat?,2026-11-03
+2026-TX-HOUSE-08-REP,2026-TX-HOUSE-08,2026,TX,HOUSE,08,REP,Will the Republican Party win the TX-08 House seat?,2026-11-03
+2026-TX-HOUSE-09-DEM,2026-TX-HOUSE-09,2026,TX,HOUSE,09,DEM,Will the Democratic Party win the TX-09 House seat?,2026-11-03
+2026-TX-HOUSE-09-REP,2026-TX-HOUSE-09,2026,TX,HOUSE,09,REP,Will the Republican Party win the TX-09 House seat?,2026-11-03
+2026-TX-HOUSE-10-DEM,2026-TX-HOUSE-10,2026,TX,HOUSE,10,DEM,Will the Democratic Party win the TX-10 House seat?,2026-11-03
+2026-TX-HOUSE-10-REP,2026-TX-HOUSE-10,2026,TX,HOUSE,10,REP,Will the Republican Party win the TX-10 House seat?,2026-11-03
+2026-TX-HOUSE-11-DEM,2026-TX-HOUSE-11,2026,TX,HOUSE,11,DEM,Will the Democratic Party win the TX-11 House seat?,2026-11-03
+2026-TX-HOUSE-11-REP,2026-TX-HOUSE-11,2026,TX,HOUSE,11,REP,Will the Republican Party win the TX-11 House seat?,2026-11-03
+2026-TX-HOUSE-12-DEM,2026-TX-HOUSE-12,2026,TX,HOUSE,12,DEM,Will the Democratic Party win the TX-12 House seat?,2026-11-03
+2026-TX-HOUSE-12-REP,2026-TX-HOUSE-12,2026,TX,HOUSE,12,REP,Will the Republican Party win the TX-12 House seat?,2026-11-03
+2026-TX-HOUSE-13-DEM,2026-TX-HOUSE-13,2026,TX,HOUSE,13,DEM,Will the Democratic Party win the TX-13 House seat?,2026-11-03
+2026-TX-HOUSE-13-REP,2026-TX-HOUSE-13,2026,TX,HOUSE,13,REP,Will the Republican Party win the TX-13 House seat?,2026-11-03
+2026-TX-HOUSE-14-DEM,2026-TX-HOUSE-14,2026,TX,HOUSE,14,DEM,Will the Democratic Party win the TX-14 House seat?,2026-11-03
+2026-TX-HOUSE-14-REP,2026-TX-HOUSE-14,2026,TX,HOUSE,14,REP,Will the Republican Party win the TX-14 House seat?,2026-11-03
+2026-TX-HOUSE-15-DEM,2026-TX-HOUSE-15,2026,TX,HOUSE,15,DEM,Will the Democratic Party win the TX-15 House seat?,2026-11-03
+2026-TX-HOUSE-15-REP,2026-TX-HOUSE-15,2026,TX,HOUSE,15,REP,Will the Republican Party win the TX-15 House seat?,2026-11-03
+2026-TX-HOUSE-16-DEM,2026-TX-HOUSE-16,2026,TX,HOUSE,16,DEM,Will the Democratic Party win the TX-16 House seat?,2026-11-03
+2026-TX-HOUSE-16-REP,2026-TX-HOUSE-16,2026,TX,HOUSE,16,REP,Will the Republican Party win the TX-16 House seat?,2026-11-03
+2026-TX-HOUSE-17-DEM,2026-TX-HOUSE-17,2026,TX,HOUSE,17,DEM,Will the Democratic Party win the TX-17 House seat?,2026-11-03
+2026-TX-HOUSE-17-REP,2026-TX-HOUSE-17,2026,TX,HOUSE,17,REP,Will the Republican Party win the TX-17 House seat?,2026-11-03
+2026-TX-HOUSE-18-DEM,2026-TX-HOUSE-18,2026,TX,HOUSE,18,DEM,Will the Democratic Party win the TX-18 House seat?,2026-11-03
+2026-TX-HOUSE-18-REP,2026-TX-HOUSE-18,2026,TX,HOUSE,18,REP,Will the Republican Party win the TX-18 House seat?,2026-11-03
+2026-TX-HOUSE-19-DEM,2026-TX-HOUSE-19,2026,TX,HOUSE,19,DEM,Will the Democratic Party win the TX-19 House seat?,2026-11-03
+2026-TX-HOUSE-19-REP,2026-TX-HOUSE-19,2026,TX,HOUSE,19,REP,Will the Republican Party win the TX-19 House seat?,2026-11-03
+2026-TX-HOUSE-20-DEM,2026-TX-HOUSE-20,2026,TX,HOUSE,20,DEM,Will the Democratic Party win the TX-20 House seat?,2026-11-03
+2026-TX-HOUSE-20-REP,2026-TX-HOUSE-20,2026,TX,HOUSE,20,REP,Will the Republican Party win the TX-20 House seat?,2026-11-03
+2026-TX-HOUSE-21-DEM,2026-TX-HOUSE-21,2026,TX,HOUSE,21,DEM,Will the Democratic Party win the TX-21 House seat?,2026-11-03
+2026-TX-HOUSE-21-REP,2026-TX-HOUSE-21,2026,TX,HOUSE,21,REP,Will the Republican Party win the TX-21 House seat?,2026-11-03
+2026-TX-HOUSE-22-DEM,2026-TX-HOUSE-22,2026,TX,HOUSE,22,DEM,Will the Democratic Party win the TX-22 House seat?,2026-11-03
+2026-TX-HOUSE-22-REP,2026-TX-HOUSE-22,2026,TX,HOUSE,22,REP,Will the Republican Party win the TX-22 House seat?,2026-11-03
+2026-TX-HOUSE-23-DEM,2026-TX-HOUSE-23,2026,TX,HOUSE,23,DEM,Will the Democratic Party win the TX-23 House seat?,2026-11-03
+2026-TX-HOUSE-23-REP,2026-TX-HOUSE-23,2026,TX,HOUSE,23,REP,Will the Republican Party win the TX-23 House seat?,2026-11-03
+2026-TX-HOUSE-24-DEM,2026-TX-HOUSE-24,2026,TX,HOUSE,24,DEM,Will the Democratic Party win the TX-24 House seat?,2026-11-03
+2026-TX-HOUSE-24-REP,2026-TX-HOUSE-24,2026,TX,HOUSE,24,REP,Will the Republican Party win the TX-24 House seat?,2026-11-03
+2026-TX-HOUSE-25-DEM,2026-TX-HOUSE-25,2026,TX,HOUSE,25,DEM,Will the Democratic Party win the TX-25 House seat?,2026-11-03
+2026-TX-HOUSE-25-REP,2026-TX-HOUSE-25,2026,TX,HOUSE,25,REP,Will the Republican Party win the TX-25 House seat?,2026-11-03
+2026-TX-HOUSE-26-DEM,2026-TX-HOUSE-26,2026,TX,HOUSE,26,DEM,Will the Democratic Party win the TX-26 House seat?,2026-11-03
+2026-TX-HOUSE-26-REP,2026-TX-HOUSE-26,2026,TX,HOUSE,26,REP,Will the Republican Party win the TX-26 House seat?,2026-11-03
+2026-TX-HOUSE-27-DEM,2026-TX-HOUSE-27,2026,TX,HOUSE,27,DEM,Will the Democratic Party win the TX-27 House seat?,2026-11-03
+2026-TX-HOUSE-27-REP,2026-TX-HOUSE-27,2026,TX,HOUSE,27,REP,Will the Republican Party win the TX-27 House seat?,2026-11-03
+2026-TX-HOUSE-28-DEM,2026-TX-HOUSE-28,2026,TX,HOUSE,28,DEM,Will the Democratic Party win the TX-28 House seat?,2026-11-03
+2026-TX-HOUSE-28-REP,2026-TX-HOUSE-28,2026,TX,HOUSE,28,REP,Will the Republican Party win the TX-28 House seat?,2026-11-03
+2026-TX-HOUSE-29-DEM,2026-TX-HOUSE-29,2026,TX,HOUSE,29,DEM,Will the Democratic Party win the TX-29 House seat?,2026-11-03
+2026-TX-HOUSE-29-REP,2026-TX-HOUSE-29,2026,TX,HOUSE,29,REP,Will the Republican Party win the TX-29 House seat?,2026-11-03
+2026-TX-HOUSE-30-DEM,2026-TX-HOUSE-30,2026,TX,HOUSE,30,DEM,Will the Democratic Party win the TX-30 House seat?,2026-11-03
+2026-TX-HOUSE-30-REP,2026-TX-HOUSE-30,2026,TX,HOUSE,30,REP,Will the Republican Party win the TX-30 House seat?,2026-11-03
+2026-TX-HOUSE-31-DEM,2026-TX-HOUSE-31,2026,TX,HOUSE,31,DEM,Will the Democratic Party win the TX-31 House seat?,2026-11-03
+2026-TX-HOUSE-31-REP,2026-TX-HOUSE-31,2026,TX,HOUSE,31,REP,Will the Republican Party win the TX-31 House seat?,2026-11-03
+2026-TX-HOUSE-32-DEM,2026-TX-HOUSE-32,2026,TX,HOUSE,32,DEM,Will the Democratic Party win the TX-32 House seat?,2026-11-03
+2026-TX-HOUSE-32-REP,2026-TX-HOUSE-32,2026,TX,HOUSE,32,REP,Will the Republican Party win the TX-32 House seat?,2026-11-03
+2026-TX-HOUSE-33-DEM,2026-TX-HOUSE-33,2026,TX,HOUSE,33,DEM,Will the Democratic Party win the TX-33 House seat?,2026-11-03
+2026-TX-HOUSE-33-REP,2026-TX-HOUSE-33,2026,TX,HOUSE,33,REP,Will the Republican Party win the TX-33 House seat?,2026-11-03
+2026-TX-HOUSE-34-DEM,2026-TX-HOUSE-34,2026,TX,HOUSE,34,DEM,Will the Democratic Party win the TX-34 House seat?,2026-11-03
+2026-TX-HOUSE-34-REP,2026-TX-HOUSE-34,2026,TX,HOUSE,34,REP,Will the Republican Party win the TX-34 House seat?,2026-11-03
+2026-TX-HOUSE-35-DEM,2026-TX-HOUSE-35,2026,TX,HOUSE,35,DEM,Will the Democratic Party win the TX-35 House seat?,2026-11-03
+2026-TX-HOUSE-35-REP,2026-TX-HOUSE-35,2026,TX,HOUSE,35,REP,Will the Republican Party win the TX-35 House seat?,2026-11-03
+2026-TX-HOUSE-36-DEM,2026-TX-HOUSE-36,2026,TX,HOUSE,36,DEM,Will the Democratic Party win the TX-36 House seat?,2026-11-03
+2026-TX-HOUSE-36-REP,2026-TX-HOUSE-36,2026,TX,HOUSE,36,REP,Will the Republican Party win the TX-36 House seat?,2026-11-03
+2026-TX-HOUSE-37-DEM,2026-TX-HOUSE-37,2026,TX,HOUSE,37,DEM,Will the Democratic Party win the TX-37 House seat?,2026-11-03
+2026-TX-HOUSE-37-REP,2026-TX-HOUSE-37,2026,TX,HOUSE,37,REP,Will the Republican Party win the TX-37 House seat?,2026-11-03
+2026-TX-HOUSE-38-DEM,2026-TX-HOUSE-38,2026,TX,HOUSE,38,DEM,Will the Democratic Party win the TX-38 House seat?,2026-11-03
+2026-TX-HOUSE-38-REP,2026-TX-HOUSE-38,2026,TX,HOUSE,38,REP,Will the Republican Party win the TX-38 House seat?,2026-11-03
+2026-TX-LTGOV-DEM,2026-TX-LTGOV,2026,TX,LIEUTENANT_GOVERNOR,,DEM,Will the Democratic Party win the Texas Lieutenant Governor?,2026-11-03
+2026-TX-LTGOV-REP,2026-TX-LTGOV,2026,TX,LIEUTENANT_GOVERNOR,,REP,Will the Republican Party win the Texas Lieutenant Governor?,2026-11-03
+2026-TX-SEN-DEM,2026-TX-SEN,2026,TX,SENATE,,DEM,Will the Democratic Party win the Texas Senate?,2026-11-03
+2026-TX-SEN-REP,2026-TX-SEN,2026,TX,SENATE,,REP,Will the Republican Party win the Texas Senate?,2026-11-03
+2026-UT-HOUSE-01-DEM,2026-UT-HOUSE-01,2026,UT,HOUSE,01,DEM,Will the Democratic Party win the UT-01 House seat?,2026-11-03
+2026-UT-HOUSE-01-REP,2026-UT-HOUSE-01,2026,UT,HOUSE,01,REP,Will the Republican Party win the UT-01 House seat?,2026-11-03
+2026-UT-HOUSE-02-DEM,2026-UT-HOUSE-02,2026,UT,HOUSE,02,DEM,Will the Democratic Party win the UT-02 House seat?,2026-11-03
+2026-UT-HOUSE-02-REP,2026-UT-HOUSE-02,2026,UT,HOUSE,02,REP,Will the Republican Party win the UT-02 House seat?,2026-11-03
+2026-UT-HOUSE-03-DEM,2026-UT-HOUSE-03,2026,UT,HOUSE,03,DEM,Will the Democratic Party win the UT-03 House seat?,2026-11-03
+2026-UT-HOUSE-03-REP,2026-UT-HOUSE-03,2026,UT,HOUSE,03,REP,Will the Republican Party win the UT-03 House seat?,2026-11-03
+2026-UT-HOUSE-04-DEM,2026-UT-HOUSE-04,2026,UT,HOUSE,04,DEM,Will the Democratic Party win the UT-04 House seat?,2026-11-03
+2026-UT-HOUSE-04-REP,2026-UT-HOUSE-04,2026,UT,HOUSE,04,REP,Will the Republican Party win the UT-04 House seat?,2026-11-03
+2026-VA-HOUSE-01-DEM,2026-VA-HOUSE-01,2026,VA,HOUSE,01,DEM,Will the Democratic Party win the VA-01 House seat?,2026-11-03
+2026-VA-HOUSE-01-REP,2026-VA-HOUSE-01,2026,VA,HOUSE,01,REP,Will the Republican Party win the VA-01 House seat?,2026-11-03
+2026-VA-HOUSE-02-DEM,2026-VA-HOUSE-02,2026,VA,HOUSE,02,DEM,Will the Democratic Party win the VA-02 House seat?,2026-11-03
+2026-VA-HOUSE-02-REP,2026-VA-HOUSE-02,2026,VA,HOUSE,02,REP,Will the Republican Party win the VA-02 House seat?,2026-11-03
+2026-VA-HOUSE-03-DEM,2026-VA-HOUSE-03,2026,VA,HOUSE,03,DEM,Will the Democratic Party win the VA-03 House seat?,2026-11-03
+2026-VA-HOUSE-03-REP,2026-VA-HOUSE-03,2026,VA,HOUSE,03,REP,Will the Republican Party win the VA-03 House seat?,2026-11-03
+2026-VA-HOUSE-04-DEM,2026-VA-HOUSE-04,2026,VA,HOUSE,04,DEM,Will the Democratic Party win the VA-04 House seat?,2026-11-03
+2026-VA-HOUSE-04-REP,2026-VA-HOUSE-04,2026,VA,HOUSE,04,REP,Will the Republican Party win the VA-04 House seat?,2026-11-03
+2026-VA-HOUSE-05-DEM,2026-VA-HOUSE-05,2026,VA,HOUSE,05,DEM,Will the Democratic Party win the VA-05 House seat?,2026-11-03
+2026-VA-HOUSE-05-REP,2026-VA-HOUSE-05,2026,VA,HOUSE,05,REP,Will the Republican Party win the VA-05 House seat?,2026-11-03
+2026-VA-HOUSE-06-DEM,2026-VA-HOUSE-06,2026,VA,HOUSE,06,DEM,Will the Democratic Party win the VA-06 House seat?,2026-11-03
+2026-VA-HOUSE-06-REP,2026-VA-HOUSE-06,2026,VA,HOUSE,06,REP,Will the Republican Party win the VA-06 House seat?,2026-11-03
+2026-VA-HOUSE-07-DEM,2026-VA-HOUSE-07,2026,VA,HOUSE,07,DEM,Will the Democratic Party win the VA-07 House seat?,2026-11-03
+2026-VA-HOUSE-07-REP,2026-VA-HOUSE-07,2026,VA,HOUSE,07,REP,Will the Republican Party win the VA-07 House seat?,2026-11-03
+2026-VA-HOUSE-08-DEM,2026-VA-HOUSE-08,2026,VA,HOUSE,08,DEM,Will the Democratic Party win the VA-08 House seat?,2026-11-03
+2026-VA-HOUSE-08-REP,2026-VA-HOUSE-08,2026,VA,HOUSE,08,REP,Will the Republican Party win the VA-08 House seat?,2026-11-03
+2026-VA-HOUSE-09-DEM,2026-VA-HOUSE-09,2026,VA,HOUSE,09,DEM,Will the Democratic Party win the VA-09 House seat?,2026-11-03
+2026-VA-HOUSE-09-REP,2026-VA-HOUSE-09,2026,VA,HOUSE,09,REP,Will the Republican Party win the VA-09 House seat?,2026-11-03
+2026-VA-HOUSE-10-DEM,2026-VA-HOUSE-10,2026,VA,HOUSE,10,DEM,Will the Democratic Party win the VA-10 House seat?,2026-11-03
+2026-VA-HOUSE-10-REP,2026-VA-HOUSE-10,2026,VA,HOUSE,10,REP,Will the Republican Party win the VA-10 House seat?,2026-11-03
+2026-VA-HOUSE-11-DEM,2026-VA-HOUSE-11,2026,VA,HOUSE,11,DEM,Will the Democratic Party win the VA-11 House seat?,2026-11-03
+2026-VA-HOUSE-11-REP,2026-VA-HOUSE-11,2026,VA,HOUSE,11,REP,Will the Republican Party win the VA-11 House seat?,2026-11-03
+2026-VA-SEN-DEM,2026-VA-SEN,2026,VA,SENATE,,DEM,Will the Democratic Party win the Virginia Senate?,2026-11-03
+2026-VA-SEN-REP,2026-VA-SEN,2026,VA,SENATE,,REP,Will the Republican Party win the Virginia Senate?,2026-11-03
+2026-VT-GOV-DEM,2026-VT-GOV,2026,VT,GOVERNOR,,DEM,Will the Democratic Party win the Vermont Governor?,2026-11-03
+2026-VT-GOV-REP,2026-VT-GOV,2026,VT,GOVERNOR,,REP,Will the Republican Party win the Vermont Governor?,2026-11-03
+2026-VT-HOUSE-AL-DEM,2026-VT-HOUSE-AL,2026,VT,HOUSE,AL,DEM,Will the Democratic Party win the VT-AL House seat?,2026-11-03
+2026-VT-HOUSE-AL-REP,2026-VT-HOUSE-AL,2026,VT,HOUSE,AL,REP,Will the Republican Party win the VT-AL House seat?,2026-11-03
+2026-VT-LTGOV-DEM,2026-VT-LTGOV,2026,VT,LIEUTENANT_GOVERNOR,,DEM,Will the Democratic Party win the Vermont Lieutenant Governor?,2026-11-03
+2026-VT-LTGOV-REP,2026-VT-LTGOV,2026,VT,LIEUTENANT_GOVERNOR,,REP,Will the Republican Party win the Vermont Lieutenant Governor?,2026-11-03
+2026-WA-HOUSE-01-DEM,2026-WA-HOUSE-01,2026,WA,HOUSE,01,DEM,Will the Democratic Party win the WA-01 House seat?,2026-11-03
+2026-WA-HOUSE-01-REP,2026-WA-HOUSE-01,2026,WA,HOUSE,01,REP,Will the Republican Party win the WA-01 House seat?,2026-11-03
+2026-WA-HOUSE-02-DEM,2026-WA-HOUSE-02,2026,WA,HOUSE,02,DEM,Will the Democratic Party win the WA-02 House seat?,2026-11-03
+2026-WA-HOUSE-02-REP,2026-WA-HOUSE-02,2026,WA,HOUSE,02,REP,Will the Republican Party win the WA-02 House seat?,2026-11-03
+2026-WA-HOUSE-03-DEM,2026-WA-HOUSE-03,2026,WA,HOUSE,03,DEM,Will the Democratic Party win the WA-03 House seat?,2026-11-03
+2026-WA-HOUSE-03-REP,2026-WA-HOUSE-03,2026,WA,HOUSE,03,REP,Will the Republican Party win the WA-03 House seat?,2026-11-03
+2026-WA-HOUSE-04-DEM,2026-WA-HOUSE-04,2026,WA,HOUSE,04,DEM,Will the Democratic Party win the WA-04 House seat?,2026-11-03
+2026-WA-HOUSE-04-REP,2026-WA-HOUSE-04,2026,WA,HOUSE,04,REP,Will the Republican Party win the WA-04 House seat?,2026-11-03
+2026-WA-HOUSE-05-DEM,2026-WA-HOUSE-05,2026,WA,HOUSE,05,DEM,Will the Democratic Party win the WA-05 House seat?,2026-11-03
+2026-WA-HOUSE-05-REP,2026-WA-HOUSE-05,2026,WA,HOUSE,05,REP,Will the Republican Party win the WA-05 House seat?,2026-11-03
+2026-WA-HOUSE-06-DEM,2026-WA-HOUSE-06,2026,WA,HOUSE,06,DEM,Will the Democratic Party win the WA-06 House seat?,2026-11-03
+2026-WA-HOUSE-06-REP,2026-WA-HOUSE-06,2026,WA,HOUSE,06,REP,Will the Republican Party win the WA-06 House seat?,2026-11-03
+2026-WA-HOUSE-07-DEM,2026-WA-HOUSE-07,2026,WA,HOUSE,07,DEM,Will the Democratic Party win the WA-07 House seat?,2026-11-03
+2026-WA-HOUSE-07-REP,2026-WA-HOUSE-07,2026,WA,HOUSE,07,REP,Will the Republican Party win the WA-07 House seat?,2026-11-03
+2026-WA-HOUSE-08-DEM,2026-WA-HOUSE-08,2026,WA,HOUSE,08,DEM,Will the Democratic Party win the WA-08 House seat?,2026-11-03
+2026-WA-HOUSE-08-REP,2026-WA-HOUSE-08,2026,WA,HOUSE,08,REP,Will the Republican Party win the WA-08 House seat?,2026-11-03
+2026-WA-HOUSE-09-DEM,2026-WA-HOUSE-09,2026,WA,HOUSE,09,DEM,Will the Democratic Party win the WA-09 House seat?,2026-11-03
+2026-WA-HOUSE-09-REP,2026-WA-HOUSE-09,2026,WA,HOUSE,09,REP,Will the Republican Party win the WA-09 House seat?,2026-11-03
+2026-WA-HOUSE-10-DEM,2026-WA-HOUSE-10,2026,WA,HOUSE,10,DEM,Will the Democratic Party win the WA-10 House seat?,2026-11-03
+2026-WA-HOUSE-10-REP,2026-WA-HOUSE-10,2026,WA,HOUSE,10,REP,Will the Republican Party win the WA-10 House seat?,2026-11-03
+2026-WI-AG-DEM,2026-WI-AG,2026,WI,ATTORNEY_GENERAL,,DEM,Will the Democratic Party win the Wisconsin Attorney General?,2026-11-03
+2026-WI-AG-REP,2026-WI-AG,2026,WI,ATTORNEY_GENERAL,,REP,Will the Republican Party win the Wisconsin Attorney General?,2026-11-03
+2026-WI-GOV-DEM,2026-WI-GOV,2026,WI,GOVERNOR,,DEM,Will the Democratic Party win the Wisconsin Governor?,2026-11-03
+2026-WI-GOV-REP,2026-WI-GOV,2026,WI,GOVERNOR,,REP,Will the Republican Party win the Wisconsin Governor?,2026-11-03
+2026-WI-HOUSE-01-DEM,2026-WI-HOUSE-01,2026,WI,HOUSE,01,DEM,Will the Democratic Party win the WI-01 House seat?,2026-11-03
+2026-WI-HOUSE-01-REP,2026-WI-HOUSE-01,2026,WI,HOUSE,01,REP,Will the Republican Party win the WI-01 House seat?,2026-11-03
+2026-WI-HOUSE-02-DEM,2026-WI-HOUSE-02,2026,WI,HOUSE,02,DEM,Will the Democratic Party win the WI-02 House seat?,2026-11-03
+2026-WI-HOUSE-02-REP,2026-WI-HOUSE-02,2026,WI,HOUSE,02,REP,Will the Republican Party win the WI-02 House seat?,2026-11-03
+2026-WI-HOUSE-03-DEM,2026-WI-HOUSE-03,2026,WI,HOUSE,03,DEM,Will the Democratic Party win the WI-03 House seat?,2026-11-03
+2026-WI-HOUSE-03-REP,2026-WI-HOUSE-03,2026,WI,HOUSE,03,REP,Will the Republican Party win the WI-03 House seat?,2026-11-03
+2026-WI-HOUSE-04-DEM,2026-WI-HOUSE-04,2026,WI,HOUSE,04,DEM,Will the Democratic Party win the WI-04 House seat?,2026-11-03
+2026-WI-HOUSE-04-REP,2026-WI-HOUSE-04,2026,WI,HOUSE,04,REP,Will the Republican Party win the WI-04 House seat?,2026-11-03
+2026-WI-HOUSE-05-DEM,2026-WI-HOUSE-05,2026,WI,HOUSE,05,DEM,Will the Democratic Party win the WI-05 House seat?,2026-11-03
+2026-WI-HOUSE-05-REP,2026-WI-HOUSE-05,2026,WI,HOUSE,05,REP,Will the Republican Party win the WI-05 House seat?,2026-11-03
+2026-WI-HOUSE-06-DEM,2026-WI-HOUSE-06,2026,WI,HOUSE,06,DEM,Will the Democratic Party win the WI-06 House seat?,2026-11-03
+2026-WI-HOUSE-06-REP,2026-WI-HOUSE-06,2026,WI,HOUSE,06,REP,Will the Republican Party win the WI-06 House seat?,2026-11-03
+2026-WI-HOUSE-07-DEM,2026-WI-HOUSE-07,2026,WI,HOUSE,07,DEM,Will the Democratic Party win the WI-07 House seat?,2026-11-03
+2026-WI-HOUSE-07-REP,2026-WI-HOUSE-07,2026,WI,HOUSE,07,REP,Will the Republican Party win the WI-07 House seat?,2026-11-03
+2026-WI-HOUSE-08-DEM,2026-WI-HOUSE-08,2026,WI,HOUSE,08,DEM,Will the Democratic Party win the WI-08 House seat?,2026-11-03
+2026-WI-HOUSE-08-REP,2026-WI-HOUSE-08,2026,WI,HOUSE,08,REP,Will the Republican Party win the WI-08 House seat?,2026-11-03
+2026-WI-SOS-DEM,2026-WI-SOS,2026,WI,SECRETARY_OF_STATE,,DEM,Will the Democratic Party win the Wisconsin Secretary of State?,2026-11-03
+2026-WI-SOS-REP,2026-WI-SOS,2026,WI,SECRETARY_OF_STATE,,REP,Will the Republican Party win the Wisconsin Secretary of State?,2026-11-03
+2026-WV-HOUSE-01-DEM,2026-WV-HOUSE-01,2026,WV,HOUSE,01,DEM,Will the Democratic Party win the WV-01 House seat?,2026-11-03
+2026-WV-HOUSE-01-REP,2026-WV-HOUSE-01,2026,WV,HOUSE,01,REP,Will the Republican Party win the WV-01 House seat?,2026-11-03
+2026-WV-HOUSE-02-DEM,2026-WV-HOUSE-02,2026,WV,HOUSE,02,DEM,Will the Democratic Party win the WV-02 House seat?,2026-11-03
+2026-WV-HOUSE-02-REP,2026-WV-HOUSE-02,2026,WV,HOUSE,02,REP,Will the Republican Party win the WV-02 House seat?,2026-11-03
+2026-WV-SEN-DEM,2026-WV-SEN,2026,WV,SENATE,,DEM,Will the Democratic Party win the West Virginia Senate?,2026-11-03
+2026-WV-SEN-REP,2026-WV-SEN,2026,WV,SENATE,,REP,Will the Republican Party win the West Virginia Senate?,2026-11-03
+2026-WY-GOV-DEM,2026-WY-GOV,2026,WY,GOVERNOR,,DEM,Will the Democratic Party win the Wyoming Governor?,2026-11-03
+2026-WY-GOV-REP,2026-WY-GOV,2026,WY,GOVERNOR,,REP,Will the Republican Party win the Wyoming Governor?,2026-11-03
+2026-WY-HOUSE-AL-DEM,2026-WY-HOUSE-AL,2026,WY,HOUSE,AL,DEM,Will the Democratic Party win the WY-AL House seat?,2026-11-03
+2026-WY-HOUSE-AL-REP,2026-WY-HOUSE-AL,2026,WY,HOUSE,AL,REP,Will the Republican Party win the WY-AL House seat?,2026-11-03
+2026-WY-SEN-DEM,2026-WY-SEN,2026,WY,SENATE,,DEM,Will the Democratic Party win the Wyoming Senate?,2026-11-03
+2026-WY-SEN-REP,2026-WY-SEN,2026,WY,SENATE,,REP,Will the Republican Party win the Wyoming Senate?,2026-11-03
