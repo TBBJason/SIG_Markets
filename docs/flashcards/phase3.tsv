@@ -1,0 +1,21 @@
+#separator:tab
+#html:false
+#notetype:Basic
+#deck:SIG Prediction Markets::Phase 3
+#columns:Front	Back	Tags
+#tags column:3
+Why is there no vig on one Polymarket/Kalshi contract but there is across a race?	YES and NO are one book (they sum to 1); a race's outcomes are separate books whose midpoints needn't sum to 1.	phase3::devig
+Race-level de-vig formula?	p_i = raw_i / sum of raw over all outcomes in the race	phase3::devig
+When is a source NOT de-vigged within a race?	When it doesn't price every outcome of the race (the true total is unknown).	phase3::devig
+Weight given to each source in the blend?	1 / spread (spread floored at 0.005)	phase3::blend
+When is a source's quote dropped from the blend?	When its spread is wider than $0.10 and another source has a tight book.	phase3::blend
+DEM de-vigs to 0.408 (Poly) and 0.480 (Kalshi), equal spreads. Fair value?	0.444	phase3::blend phase3::worked-example
+Why re-normalize a race after blending?	Each outcome can use different sources or weights, so blended outcomes may no longer sum to 1.	phase3::blend
+IA-AG blended to 0.457 + 0.580 before re-normalizing. Why?	DEM used only Kalshi (Polymarket's DEM book was wide), REP used both.	phase3::blend phase3::worked-example
+Formula for the fair value's uncertainty band?	max(half the gap between sources used, weighted half-spread)	phase3::band
+Median fair-value band across ~1,100 questions (2026-10-01)?	About 0.0085 (90% under 0.016).	phase3::band
+Formula: net edge on SIG?	best of (fair − SIG ask, SIG bid − fair), minus the band	phase3::edge
+What does net edge > 0 mean?	SIG is off by more than the fair value's own uncertainty.	phase3::edge
+Fair 0.372 ± 0.005, SIG bid 0.45 / ask 0.59: side and net edge?	Buy NO; edge 0.078, net 0.073.	phase3::edge phase3::worked-example
+Three things fair value does NOT account for?	Resolution-rule differences on SIG, correlation between races, and SIG liquidity.	phase3::limits
+Why is fair_values append-only?	So past fair values can be scored against outcomes later (Phase 5) and compared with SIG at any moment.	phase3::storage

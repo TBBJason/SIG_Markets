@@ -5,17 +5,18 @@
     python -m pipeline.compare --top 40 --min-gap 0.03
 
 Two tables:
-  1. SIG vs consensus, for every SIG contract mapped to a question. Uses the
+  1. SIG vs fair value, for every SIG contract mapped to a question. Uses the
      prices you can actually TRADE at, not the midpoint:
-         buy YES edge = consensus - SIG ask     (positive = YES looks cheap)
-         buy NO  edge = SIG bid  - consensus    (positive = YES looks rich)
+         buy YES edge = fair - SIG ask     (positive = YES looks cheap)
+         buy NO  edge = SIG bid - fair     (positive = YES looks rich)
+     net = edge - band: what's left after the fair value's own uncertainty.
+     Only net > 0 is a real signal; sorted by net.
   2. Polymarket vs Kalshi: where the two outside markets disagree most.
      Big gaps here mean the "consensus" itself is uncertain: be careful
      trading SIG against it.
 
-consensus = plain average of the outside markets' implied_prob. This is a
-deliberately simple placeholder for the Phase 3 fair value (liquidity-
-weighted, de-noised); don't over-trust it on thin or wide-spread books.
+fair value and band come from pipeline.fairvalue (race-level de-vig,
+spread-weighted blend). Read its docstring before trusting a number.
 """
 
 from __future__ import annotations
@@ -23,7 +24,7 @@ from __future__ import annotations
 import argparse
 from collections import defaultdict
 from decimal import Decimal
-from typing import Dict, Optional
+from typing import Dict
 
 from pipeline.pricing import WIDE_SPREAD
 
@@ -53,7 +54,7 @@ def latest_from_db(max_age_hours: int) -> Dict[str, Dict[str, dict]]:
         return out
 
 
-def latest_live() -> Dict[str, Dict[str, dict]]:
+def latest_live(include_sig: bool = True) -> Dict[str, Dict[str, dict]]:
     from pipeline import ingest
     from pipeline.seed import load_mappings_from_csv
 
@@ -64,6 +65,8 @@ def latest_live() -> Dict[str, Dict[str, dict]]:
             out[m["question_key"]][src] = {"prob": q.implied_prob, "bid": q.best_bid, "ask": q.best_ask}
         if errors:
             print(f"({src}: {len(errors)} markets could not be fetched)")
+    if not include_sig:
+        return out
     try:
         from config import SIG_TOURNAMENT
         from pipeline import ingest_sig
@@ -86,19 +89,6 @@ def _tight(q: dict) -> bool:
     return q["bid"] is not None and q["ask"] is not None and q["ask"] - q["bid"] <= WIDE_SPREAD
 
 
-def consensus(by_src: Dict[str, dict]) -> Optional[Decimal]:
-    """Average of outside probabilities, using only tight books if any exist.
-
-    A wide-spread book falls back to its last trade (the display rule), which
-    can be days stale: e.g. Kalshi TX-LTGOV-DEM showed 0.73 on a 0.05/0.36
-    book while Polymarket's tight book said 0.245. Never average that in.
-    """
-    quotes = [by_src[s] for s in OUTSIDE if s in by_src and by_src[s]["prob"] is not None]
-    tight = [q for q in quotes if _tight(q)]
-    use = tight or quotes
-    return sum(q["prob"] for q in use) / len(use) if use else None
-
-
 def _f(x) -> str:
     return "  -   " if x is None else f"{x:6.3f}"
 
@@ -107,30 +97,39 @@ def main(argv=None) -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--live", action="store_true", help="fetch now instead of reading the DB")
     parser.add_argument("--top", type=int, default=25)
-    parser.add_argument("--min-gap", type=float, default=0.0, help="hide gaps smaller than this")
+    parser.add_argument("--min-gap", type=float, default=None,
+                        help="hide rows whose net edge / gap is below this (default: show all)")
     parser.add_argument("--max-age-hours", type=int, default=MAX_AGE_HOURS)
     args = parser.parse_args(argv)
     data = latest_live() if args.live else latest_from_db(args.max_age_hours)
-    min_gap = Decimal(str(args.min_gap))
+    min_gap = Decimal(str(args.min_gap)) if args.min_gap is not None else None
 
-    # 1. SIG vs consensus ------------------------------------------------------
+    # 1. SIG vs fair value -------------------------------------------------------
+    from pipeline import fairvalue
+
+    race_of = fairvalue.race_of_from_seeds() if args.live else fairvalue.race_of_from_db()
+    fvs = fairvalue.compute(data, race_of)
     sig_rows = []
     for key, by_src in data.items():
-        s, c = by_src.get("sig"), consensus(by_src)
-        if not s or c is None:
+        s, fv = by_src.get("sig"), fvs.get(key)
+        if not s or fv is None:
             continue
-        buy_yes = c - s["ask"] if s["ask"] is not None else None
-        buy_no = s["bid"] - c if s["bid"] is not None else None
-        best = max((e for e in (buy_yes, buy_no) if e is not None), default=None)
-        sig_rows.append((best, key, s, c, buy_yes, buy_no))
-    print(f"\nSIG vs consensus ({len(sig_rows)} mapped SIG contracts with outside prices)")
+        buy_yes = fv.fair - s["ask"] if s["ask"] is not None else None
+        buy_no = s["bid"] - fv.fair if s["bid"] is not None else None
+        options = [(e, side) for e, side in ((buy_yes, "YES"), (buy_no, "NO")) if e is not None]
+        best, side = max(options, default=(None, "-"), key=lambda o: o[0])
+        net = best - fv.band if best is not None else None
+        sig_rows.append((net, key, s, fv, buy_yes, buy_no, side))
+    print(f"\nSIG vs fair value ({len(sig_rows)} mapped SIG contracts with outside prices)")
     if sig_rows:
-        print(f"{'question':30} {'SIGbid':>6} {'SIGask':>6} {'cons':>6} {'buyYES':>7} {'buyNO':>7}")
+        print(f"{'question':30} {'SIGbid':>6} {'SIGask':>6} {'fair':>6} {'±band':>6} "
+              f"{'buyYES':>7} {'buyNO':>7} {'net':>6}  side  n_src")
         sig_rows.sort(key=lambda r: (r[0] is None, -(r[0] or 0)))
-        for best, key, s, c, by, bn in sig_rows[:args.top]:
-            if best is not None and best < min_gap:
+        for net, key, s, fv, by, bn, side in sig_rows[:args.top]:
+            if min_gap is not None and (net is None or net < min_gap):
                 continue
-            print(f"{key:30} {_f(s['bid'])} {_f(s['ask'])} {_f(c)} {_f(by):>7} {_f(bn):>7}")
+            print(f"{key:30} {_f(s['bid'])} {_f(s['ask'])} {_f(fv.fair)} {_f(fv.band)} "
+                  f"{_f(by):>7} {_f(bn):>7} {_f(net)}  {side if (net or 0) > 0 else '-':4}  {fv.n_sources}")
     else:
         print("  none yet: map SIG exchanges in seeds/mappings/sig.manual.csv (see pipeline.ingest_sig)")
 
@@ -145,7 +144,7 @@ def main(argv=None) -> None:
     print(f"\nPolymarket vs Kalshi: {both} questions priced by both; largest disagreements:")
     print(f"{'question':30} {'poly':>6} {'kalshi':>6} {'gap':>6}  {'poly spr':>8} {'kal spr':>8}")
     for gap, key, p, k in gaps[:args.top]:
-        if gap < min_gap:
+        if min_gap is not None and gap < min_gap:
             break
         ps = p["ask"] - p["bid"] if p["ask"] is not None and p["bid"] is not None else None
         ks = k["ask"] - k["bid"] if k["ask"] is not None and k["bid"] is not None else None

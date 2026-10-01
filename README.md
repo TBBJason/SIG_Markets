@@ -19,6 +19,7 @@ db/
     002_order_book_fields.sql  # best_bid / best_ask / last_trade + prob range CHECK
     003_question_district.sql  # questions.district for House seats
     004_sig_contracts.sql      # SIG contract catalogue; snapshots may be unmapped (question_key NULL)
+    005_fair_values.sql        # append-only fair value + uncertainty band per question
 seeds/                    # reference data (the source of truth)
   sources.csv
   questions/
@@ -46,7 +47,8 @@ pipeline/
   seed.py                 # upsert seeds/ into the DB       -> python -m pipeline.seed
   ingest.py               # append a snapshot per question  -> python -m pipeline.ingest --source all
   ingest_sig.py           # snapshot EVERY SIG contract     -> python -m pipeline.ingest_sig
-  compare.py              # SIG vs consensus, Polymarket vs Kalshi -> python -m pipeline.compare
+  fairvalue.py            # de-vig races, blend sources, uncertainty band -> python -m pipeline.fairvalue
+  compare.py              # SIG vs fair value (net of band), Polymarket vs Kalshi -> python -m pipeline.compare
   discover.py             # find candidate markets to map   -> python -m pipeline.discover "..."
 docs/
   concepts/phaseN.md      # the deep "why" for each phase
@@ -80,7 +82,9 @@ python -m pipeline.catalog_kalshi       # same for Kalshi (review the diff too)
 python -m pipeline.ingest --dry-run     # fetch + summarize, writes nothing, needs no DB
 python -m pipeline.ingest --source all  # Polymarket (~1,060) + Kalshi (~1,080) snapshots
 python -m pipeline.ingest_sig --loop 60 # every SIG contract, every minute (leave running)
-python -m pipeline.compare              # SIG vs consensus + Polymarket vs Kalshi gaps
+python -m pipeline.fairvalue            # fair value per question from latest snapshots; stores history
+python -m pipeline.compare              # SIG vs fair value + Polymarket vs Kalshi gaps
+python -m pipeline.compare --min-gap 0.03   # only SIG contracts with net edge >= 3 points
 python -m pipeline.compare --live       # same, fetched right now, no DB needed
 python -m pipeline.ingest --verbose     # ... and print every quote
 python -m pipeline.discover "Alaska Senate" --show-rules   # inspect a race by hand
@@ -109,8 +113,8 @@ contracts are still recorded, so nothing is lost while you map.
   Polymarket) + SIG ingestion (pulled forward from Phase 4 for the competition) +
   a first comparison report. ✅ A forecaster model is **not** added yet: it still
   needs a model with a machine-readable feed (candidates not yet evaluated).
-- **Phase 3:** de-vig, aggregate into fair value, rank races by cross-source disagreement.
-- **Phase 4:** rank SIG edges against the Phase 3 fair value (SIG ingestion already done).
+- **Phase 3:** de-vig, aggregate into fair value, rank races by cross-source disagreement. ✅
+- **Phase 4:** rank SIG edges against the Phase 3 fair value. ✅ (`compare`; needs SIG mappings)
 - **Phase 5:** calibration (Brier/log loss) and Kelly-based sizing.
 
 ## Learning materials
