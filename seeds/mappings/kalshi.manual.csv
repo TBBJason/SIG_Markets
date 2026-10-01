@@ -1,0 +1,9 @@
+external_id,question_key,yes_means_yes,notes
+CONTROLS-2026-D,2026-US-SENATE_CONTROL-DEM,true,event CONTROLS-2026; party that has won control of the Senate in 2026
+CONTROLS-2026-R,2026-US-SENATE_CONTROL-REP,true,event CONTROLS-2026; party that has won control of the Senate in 2026
+CONTROLH-2026-D,2026-US-HOUSE_CONTROL-DEM,true,event CONTROLH-2026; party that has won control of the House in 2026
+CONTROLH-2026-R,2026-US-HOUSE_CONTROL-REP,true,event CONTROLH-2026; party that has won control of the House in 2026
+KXGOVPARTYAK-26-D,2026-AK-GOV-DEM,true,event KXGOVPARTYAK-26 '(Party)'; Democratic representative inaugurated governor pursuant to 2026 election
+KXGOVPARTYAK-26-R,2026-AK-GOV-REP,true,event KXGOVPARTYAK-26 '(Party)'; Republican representative inaugurated governor pursuant to 2026 election
+HOUSEAKAL-26-D,2026-AK-HOUSE-AL-DEM,true,event HOUSEAKAL-26; a member of the Democratic party sworn in for AK-AL, term beginning 2027
+HOUSEAKAL-26-R,2026-AK-HOUSE-AL-REP,true,event HOUSEAKAL-26; a member of the Republican party sworn in for AK-AL, term beginning 2027

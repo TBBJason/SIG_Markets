@@ -21,8 +21,6 @@ Two API behaviours that silently lose data if you don't know them
 from __future__ import annotations
 
 import json
-from dataclasses import dataclass, field
-from decimal import Decimal
 from typing import Dict, Iterator, List, Optional
 
 import requests
@@ -30,6 +28,7 @@ from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
 from pipeline.pricing import complement, displayed_price, flip_side, to_decimal
+from pipeline.quote import Quote  # re-exported: pipeline.ingest imports it from here
 
 GAMMA_URL = "https://gamma-api.polymarket.com"
 TIMEOUT_SECONDS = 30
@@ -63,21 +62,6 @@ def _get(path: str, params) -> object:
     resp = _http.get(f"{GAMMA_URL}{path}", params=params, timeout=TIMEOUT_SECONDS)
     resp.raise_for_status()  # fail loudly on 4xx/5xx; never store an error page
     return resp.json()
-
-
-@dataclass
-class Quote:
-    """One normalized observation, oriented to OUR question's YES side."""
-
-    raw_yes: Optional[Decimal]
-    raw_no: Optional[Decimal]
-    implied_prob: Optional[Decimal]
-    best_bid: Optional[Decimal]
-    best_ask: Optional[Decimal]
-    last_trade: Optional[Decimal]
-    volume: Optional[Decimal]
-    liquidity: Optional[Decimal]
-    extra: Dict = field(default_factory=dict)
 
 
 # ---------------------------------------------------------------------------

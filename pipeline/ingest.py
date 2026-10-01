@@ -1,8 +1,13 @@
-"""Pull current Polymarket prices for every mapped question and append snapshots.
+"""Pull current prices for every mapped question from one source and append snapshots.
 
-    python -m pipeline.ingest              # fetch + write to the database
-    python -m pipeline.ingest --dry-run    # fetch + print only; reads mappings
-                                           # from seeds/ CSVs, needs no database
+    python -m pipeline.ingest                    # Polymarket (default)
+    python -m pipeline.ingest --source kalshi    # Kalshi
+    python -m pipeline.ingest --source all       # every mapped source, one run each
+    python -m pipeline.ingest --dry-run          # fetch + print only; reads mappings
+                                                 # from seeds/ CSVs, needs no database
+
+SIG is different (we snapshot every contract, mapped or not), so it has its
+own command: python -m pipeline.ingest_sig
 
 Every run shares ONE captured_at timestamp, so all quotes from a run describe
 the same instant and can be compared (or summed across a race) fairly.
@@ -18,13 +23,15 @@ from datetime import datetime, timezone
 from decimal import Decimal
 from typing import Dict, List, Tuple
 
-from pipeline.sources import polymarket
-from pipeline.sources.polymarket import Quote
+from pipeline.quote import Quote
+from pipeline.sources import kalshi, polymarket
 
-SOURCE_ID = "polymarket"
+# Every source ingested from a mapping table. Each module provides
+# fetch_markets(ids) -> {id: raw} and normalize(raw, yes_means_yes) -> Quote.
+SOURCES = {"polymarket": polymarket, "kalshi": kalshi}
 
 
-def load_mappings_from_db(cur) -> List[Dict]:
+def load_mappings_from_db(cur, source_id: str) -> List[Dict]:
     cur.execute(
         """
         SELECT m.external_id, m.question_key, q.race_key, m.yes_means_yes
@@ -33,15 +40,16 @@ def load_mappings_from_db(cur) -> List[Dict]:
          WHERE m.source_id = %s
          ORDER BY q.race_key, m.question_key
         """,
-        (SOURCE_ID,),
+        (source_id,),
     )
     cols = ["external_id", "question_key", "race_key", "yes_means_yes"]
     return [dict(zip(cols, row)) for row in cur.fetchall()]
 
 
-def collect(mappings: List[Dict]) -> Tuple[List[Tuple[Dict, Quote]], List[str]]:
+def collect(source_id: str, mappings: List[Dict]) -> Tuple[List[Tuple[Dict, Quote]], List[str]]:
     """Fetch + normalize. One bad market is reported, not fatal to the run."""
-    raw_by_id = polymarket.fetch_markets([m["external_id"] for m in mappings])
+    source = SOURCES[source_id]
+    raw_by_id = source.fetch_markets([m["external_id"] for m in mappings])
     good, errors = [], []
     for m in mappings:
         raw = raw_by_id.get(m["external_id"])
@@ -49,23 +57,23 @@ def collect(mappings: List[Dict]) -> Tuple[List[Tuple[Dict, Quote]], List[str]]:
             errors.append(f"{m['question_key']}: market {m['external_id']} not returned by API")
             continue
         try:
-            good.append((m, polymarket.normalize(raw, m["yes_means_yes"])))
+            good.append((m, source.normalize(raw, m["yes_means_yes"])))
         except ValueError as exc:
             errors.append(f"{m['question_key']}: {exc}")
     return good, errors
 
 
-def insert_snapshots(cur, rows: List[Tuple[Dict, Quote]], captured_at: datetime) -> None:
+def insert_snapshots(cur, source_id: str, rows: List[Tuple[Dict, Quote]], captured_at: datetime) -> None:
     cur.executemany(
         """
         INSERT INTO quote_snapshots
-            (source_id, question_key, captured_at, raw_yes, raw_no, implied_prob,
+            (source_id, external_id, question_key, captured_at, raw_yes, raw_no, implied_prob,
              best_bid, best_ask, last_trade, volume, liquidity, extra_json)
-        VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s::jsonb)
+        VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s::jsonb)
         """,
         [
             (
-                SOURCE_ID, m["question_key"], captured_at,
+                source_id, m.get("external_id"), m["question_key"], captured_at,
                 q.raw_yes, q.raw_no, q.implied_prob,
                 q.best_bid, q.best_ask, q.last_trade,
                 q.volume, q.liquidity, json.dumps(q.extra),
@@ -121,37 +129,54 @@ def report(rows: List[Tuple[Dict, Quote]], verbose: bool = False, top: int = 10)
         print(f"{race:26} {counts[race]:>8} {sums[race]:>7.4f} {sums[race] - 1:>+10.4f}")
 
 
-def main(argv=None) -> int:
-    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--dry-run", action="store_true", help="print only; no DB needed")
-    parser.add_argument("--verbose", action="store_true", help="print every quote, not just the summary")
-    args = parser.parse_args(argv)
-
+def run_source(source_id: str, dry_run: bool, verbose: bool) -> int:
     captured_at = datetime.now(timezone.utc)
+    print(f"\n=== {source_id} ===")
 
-    if args.dry_run:
+    if dry_run:
         from pipeline.seed import load_mappings_from_csv
 
-        rows, errors = collect(load_mappings_from_csv(SOURCE_ID))
-        report(rows, verbose=args.verbose)
+        rows, errors = collect(source_id, load_mappings_from_csv(source_id))
+        report(rows, verbose=verbose)
         print(f"\nDRY RUN at {captured_at.isoformat()}: {len(rows)} quotes, nothing written.")
     else:
         from db.connection import get_connection
 
         with get_connection() as conn, conn.cursor() as cur:
-            mappings = load_mappings_from_db(cur)
+            mappings = load_mappings_from_db(cur, source_id)
             if not mappings:
-                print("No polymarket mappings in the DB. Run `python -m pipeline.seed` first.")
+                print(f"No {source_id} mappings in the DB. Run `python -m pipeline.seed` first.")
                 return 1
-            rows, errors = collect(mappings)
-            insert_snapshots(cur, rows, captured_at)
+            rows, errors = collect(source_id, mappings)
+            insert_snapshots(cur, source_id, rows, captured_at)
             conn.commit()  # all rows from this run land together, or none do
-        report(rows, verbose=args.verbose)
-        print(f"\nWrote {len(rows)} snapshots at {captured_at.isoformat()}.")
+        report(rows, verbose=verbose)
+        print(f"\nWrote {len(rows)} {source_id} snapshots at {captured_at.isoformat()}.")
 
     for e in errors:
         print(f"  ERROR {e}", file=sys.stderr)
     return 1 if errors else 0
+
+
+def main(argv=None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--source", default="polymarket", choices=[*SOURCES, "all"])
+    parser.add_argument("--dry-run", action="store_true", help="print only; no DB needed")
+    parser.add_argument("--verbose", action="store_true", help="print every quote, not just the summary")
+    args = parser.parse_args(argv)
+
+    sources = list(SOURCES) if args.source == "all" else [args.source]
+    # One source failing (API down) must not stop the others from being recorded.
+    status = 0
+    for source_id in sources:
+        try:
+            status = max(status, run_source(source_id, args.dry_run, args.verbose))
+        except Exception as exc:
+            if len(sources) == 1:
+                raise
+            print(f"  ERROR {source_id} run failed: {exc}", file=sys.stderr)
+            status = 1
+    return status
 
 
 if __name__ == "__main__":

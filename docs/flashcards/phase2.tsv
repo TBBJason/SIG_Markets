@@ -1,0 +1,28 @@
+#separator:tab
+#html:false
+#notetype:Basic
+#deck:SIG Prediction Markets::Phase 2
+#columns:Front	Back	Tags
+#tags column:3
+How does a Kalshi quote get compared to a Polymarket quote for the same race?	Both contracts are mapped onto the same canonical question_key; the comparison is a join on that key.	phase2::mapping
+What text does pipeline.catalog_kalshi match against templates?	The market's resolution rules (rules_primary), not its title.	phase2::mapping
+Kalshi auto-mapping: which three things must agree?	The rules' place/office, the event title's place/office, and the rules' party vs the ticker suffix.	phase2::mapping
+Polymarket vs Kalshi resolution trigger for party-winner races?	Polymarket: who wins the election. Kalshi: who is sworn in / inaugurated.	phase2::rules
+When do "wins" and "sworn in" resolutions differ?	Only if the winner never takes office (death, contested result, party switch before swearing-in).	phase2::rules
+Why did MN-SEN map only one side at first?	Kalshi writes "Democratic (DFL)"; the strict template didn't allow the "(DFL)" suffix.	phase2::mapping phase2::worked-example
+Which report caught the MN-SEN half-mapping?	The race-sum check: one mapped outcome summed to 0.13 instead of ~1.	phase2::data-quality
+How does Kalshi report an empty book?	yes_bid = 0 and yes_ask = 1.	phase2::microstructure
+Why must Kalshi's 0/1 empty book be turned into None?	Taken literally it gives a 0.50 midpoint for a market nobody quotes.	phase2::microstructure
+How does SIG report a tournament exchange that has never traded?	latestPrice is null (it never falls back to the public price).	phase2::sig
+Why can a wide spread produce a stale probability?	The display rule falls back to the last trade above a $0.10 spread, and on thin books that trade can be old.	phase2::microstructure
+Kalshi TX-LTGOV-DEM: bid 0.05, ask 0.36, last 0.73. What does the display rule show?	0.73 (last trade, since the spread 0.31 > 0.10), which was stale.	phase2::microstructure phase2::worked-example
+How does pipeline.compare build consensus?	Average of outside implied_probs, using only tight-spread books when any exist.	phase2::edge
+Median Polymarket–Kalshi gap across ~1,028 shared questions (2026-10-01)?	About 0.01.	phase2::edge
+Formula: edge for buying YES on SIG?	consensus − SIG ask	phase2::edge
+Formula: edge for buying NO on SIG?	SIG bid − consensus	phase2::edge
+Why measure edge against bid/ask instead of the SIG midpoint?	The midpoint isn't tradeable; using it overstates edge by half the spread.	phase2::edge
+Consensus 0.375, SIG bid 0.45 / ask 0.59: buy-NO edge?	0.075 per share (0.45 − 0.375).	phase2::edge phase2::worked-example
+Why are SIG contracts snapshotted even when unmapped?	Their history from the first minute can't be fetched later; mapping can be added any time.	phase2::sig
+In migration 004, what does question_key NULL on a snapshot mean?	The contract (identified by source_id + external_id) isn't mapped to a question yet.	phase2::sig
+What does SIG call a tradable contract?	An exchange; every price, order and position refers to an exchange id.	phase2::sig
+Why pass tournamentId on every SIG price read?	Tournament order books are isolated; without it you'd read a different context's book.	phase2::sig
