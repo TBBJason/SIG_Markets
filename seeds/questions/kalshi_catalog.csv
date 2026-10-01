@@ -1,0 +1,48 @@
+question_key,race_key,cycle,state,office,district,party,title,resolves_on
+2026-AK-SEN-DEM,2026-AK-SEN,2026,AK,SENATE,,DEM,Will the Democratic Party win the Alaska Senate?,2026-11-03
+2026-AK-SEN-REP,2026-AK-SEN,2026,AK,SENATE,,REP,Will the Republican Party win the Alaska Senate?,2026-11-03
+2026-AL-AG-DEM,2026-AL-AG,2026,AL,ATTORNEY_GENERAL,,DEM,Will the Democratic Party win the Alabama Attorney General?,2026-11-03
+2026-AL-AG-REP,2026-AL-AG,2026,AL,ATTORNEY_GENERAL,,REP,Will the Republican Party win the Alabama Attorney General?,2026-11-03
+2026-AL-LTGOV-DEM,2026-AL-LTGOV,2026,AL,LIEUTENANT_GOVERNOR,,DEM,Will the Democratic Party win the Alabama Lieutenant Governor?,2026-11-03
+2026-AL-LTGOV-REP,2026-AL-LTGOV,2026,AL,LIEUTENANT_GOVERNOR,,REP,Will the Republican Party win the Alabama Lieutenant Governor?,2026-11-03
+2026-AR-AG-DEM,2026-AR-AG,2026,AR,ATTORNEY_GENERAL,,DEM,Will the Democratic Party win the Arkansas Attorney General?,2026-11-03
+2026-AR-AG-REP,2026-AR-AG,2026,AR,ATTORNEY_GENERAL,,REP,Will the Republican Party win the Arkansas Attorney General?,2026-11-03
+2026-AR-LTGOV-REP,2026-AR-LTGOV,2026,AR,LIEUTENANT_GOVERNOR,,REP,Will the Republican Party win the Arkansas Lieutenant Governor?,2026-11-03
+2026-CA-GOV-DEM,2026-CA-GOV,2026,CA,GOVERNOR,,DEM,Will the Democratic Party win the California Governor?,2026-11-03
+2026-CA-GOV-REP,2026-CA-GOV,2026,CA,GOVERNOR,,REP,Will the Republican Party win the California Governor?,2026-11-03
+2026-CO-AG-DEM,2026-CO-AG,2026,CO,ATTORNEY_GENERAL,,DEM,Will the Democratic Party win the Colorado Attorney General?,2026-11-03
+2026-CO-AG-REP,2026-CO-AG,2026,CO,ATTORNEY_GENERAL,,REP,Will the Republican Party win the Colorado Attorney General?,2026-11-03
+2026-CO-SOS-DEM,2026-CO-SOS,2026,CO,SECRETARY_OF_STATE,,DEM,Will the Democratic Party win the Colorado Secretary of State?,2026-11-03
+2026-CO-SOS-REP,2026-CO-SOS,2026,CO,SECRETARY_OF_STATE,,REP,Will the Republican Party win the Colorado Secretary of State?,2026-11-03
+2026-CT-AG-DEM,2026-CT-AG,2026,CT,ATTORNEY_GENERAL,,DEM,Will the Democratic Party win the Connecticut Attorney General?,2026-11-03
+2026-CT-AG-REP,2026-CT-AG,2026,CT,ATTORNEY_GENERAL,,REP,Will the Republican Party win the Connecticut Attorney General?,2026-11-03
+2026-DE-AG-DEM,2026-DE-AG,2026,DE,ATTORNEY_GENERAL,,DEM,Will the Democratic Party win the Delaware Attorney General?,2026-11-03
+2026-DE-AG-REP,2026-DE-AG,2026,DE,ATTORNEY_GENERAL,,REP,Will the Republican Party win the Delaware Attorney General?,2026-11-03
+2026-ID-AG-DEM,2026-ID-AG,2026,ID,ATTORNEY_GENERAL,,DEM,Will the Democratic Party win the Idaho Attorney General?,2026-11-03
+2026-ID-AG-REP,2026-ID-AG,2026,ID,ATTORNEY_GENERAL,,REP,Will the Republican Party win the Idaho Attorney General?,2026-11-03
+2026-ID-LTGOV-DEM,2026-ID-LTGOV,2026,ID,LIEUTENANT_GOVERNOR,,DEM,Will the Democratic Party win the Idaho Lieutenant Governor?,2026-11-03
+2026-ID-LTGOV-REP,2026-ID-LTGOV,2026,ID,LIEUTENANT_GOVERNOR,,REP,Will the Republican Party win the Idaho Lieutenant Governor?,2026-11-03
+2026-IL-AG-DEM,2026-IL-AG,2026,IL,ATTORNEY_GENERAL,,DEM,Will the Democratic Party win the Illinois Attorney General?,2026-11-03
+2026-IL-AG-REP,2026-IL-AG,2026,IL,ATTORNEY_GENERAL,,REP,Will the Republican Party win the Illinois Attorney General?,2026-11-03
+2026-MA-AG-DEM,2026-MA-AG,2026,MA,ATTORNEY_GENERAL,,DEM,Will the Democratic Party win the Massachusetts Attorney General?,2026-11-03
+2026-MA-AG-REP,2026-MA-AG,2026,MA,ATTORNEY_GENERAL,,REP,Will the Republican Party win the Massachusetts Attorney General?,2026-11-03
+2026-MD-AG-DEM,2026-MD-AG,2026,MD,ATTORNEY_GENERAL,,DEM,Will the Democratic Party win the Maryland Attorney General?,2026-11-03
+2026-MD-AG-REP,2026-MD-AG,2026,MD,ATTORNEY_GENERAL,,REP,Will the Republican Party win the Maryland Attorney General?,2026-11-03
+2026-NE-AG-DEM,2026-NE-AG,2026,NE,ATTORNEY_GENERAL,,DEM,Will the Democratic Party win the Nebraska Attorney General?,2026-11-03
+2026-NE-AG-REP,2026-NE-AG,2026,NE,ATTORNEY_GENERAL,,REP,Will the Republican Party win the Nebraska Attorney General?,2026-11-03
+2026-NM-AG-DEM,2026-NM-AG,2026,NM,ATTORNEY_GENERAL,,DEM,Will the Democratic Party win the New Mexico Attorney General?,2026-11-03
+2026-NM-AG-REP,2026-NM-AG,2026,NM,ATTORNEY_GENERAL,,REP,Will the Republican Party win the New Mexico Attorney General?,2026-11-03
+2026-OK-AG-DEM,2026-OK-AG,2026,OK,ATTORNEY_GENERAL,,DEM,Will the Democratic Party win the Oklahoma Attorney General?,2026-11-03
+2026-OK-AG-REP,2026-OK-AG,2026,OK,ATTORNEY_GENERAL,,REP,Will the Republican Party win the Oklahoma Attorney General?,2026-11-03
+2026-OK-LTGOV-DEM,2026-OK-LTGOV,2026,OK,LIEUTENANT_GOVERNOR,,DEM,Will the Democratic Party win the Oklahoma Lieutenant Governor?,2026-11-03
+2026-OK-LTGOV-REP,2026-OK-LTGOV,2026,OK,LIEUTENANT_GOVERNOR,,REP,Will the Republican Party win the Oklahoma Lieutenant Governor?,2026-11-03
+2026-RI-AG-DEM,2026-RI-AG,2026,RI,ATTORNEY_GENERAL,,DEM,Will the Democratic Party win the Rhode Island Attorney General?,2026-11-03
+2026-RI-AG-REP,2026-RI-AG,2026,RI,ATTORNEY_GENERAL,,REP,Will the Republican Party win the Rhode Island Attorney General?,2026-11-03
+2026-RI-LTGOV-DEM,2026-RI-LTGOV,2026,RI,LIEUTENANT_GOVERNOR,,DEM,Will the Democratic Party win the Rhode Island Lieutenant Governor?,2026-11-03
+2026-RI-LTGOV-REP,2026-RI-LTGOV,2026,RI,LIEUTENANT_GOVERNOR,,REP,Will the Republican Party win the Rhode Island Lieutenant Governor?,2026-11-03
+2026-SC-AG-DEM,2026-SC-AG,2026,SC,ATTORNEY_GENERAL,,DEM,Will the Democratic Party win the South Carolina Attorney General?,2026-11-03
+2026-SC-AG-REP,2026-SC-AG,2026,SC,ATTORNEY_GENERAL,,REP,Will the Republican Party win the South Carolina Attorney General?,2026-11-03
+2026-SD-AG-DEM,2026-SD-AG,2026,SD,ATTORNEY_GENERAL,,DEM,Will the Democratic Party win the South Dakota Attorney General?,2026-11-03
+2026-SD-AG-REP,2026-SD-AG,2026,SD,ATTORNEY_GENERAL,,REP,Will the Republican Party win the South Dakota Attorney General?,2026-11-03
+2026-VT-AG-DEM,2026-VT-AG,2026,VT,ATTORNEY_GENERAL,,DEM,Will the Democratic Party win the Vermont Attorney General?,2026-11-03
+2026-VT-AG-REP,2026-VT-AG,2026,VT,ATTORNEY_GENERAL,,REP,Will the Republican Party win the Vermont Attorney General?,2026-11-03

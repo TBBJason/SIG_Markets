@@ -8,7 +8,7 @@ later, nothing else changes.
 from contextlib import contextmanager
 import psycopg
 
-from config import DATABASE_URL
+from config import require_database_url
 
 
 @contextmanager
@@ -23,7 +23,7 @@ def get_connection():
     psycopg commits automatically when the `with` block exits cleanly, and
     rolls back if an exception escapes — so a half-finished write never lands.
     """
-    conn = psycopg.connect(DATABASE_URL)
+    conn = psycopg.connect(require_database_url())
     try:
         yield conn
     finally:

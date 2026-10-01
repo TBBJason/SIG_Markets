@@ -3,3 +3,5 @@ question_key,race_key,cycle,state,office,district,party,title,resolves_on
 2026-US-SENATE_CONTROL-REP,2026-US-SENATE_CONTROL,2026,US,SENATE_CONTROL,,REP,Will the Republican Party control the Senate after the 2026 midterms?,2026-11-03
 2026-US-HOUSE_CONTROL-DEM,2026-US-HOUSE_CONTROL,2026,US,HOUSE_CONTROL,,DEM,Will the Democratic Party control the House after the 2026 midterms?,2026-11-03
 2026-US-HOUSE_CONTROL-REP,2026-US-HOUSE_CONTROL,2026,US,HOUSE_CONTROL,,REP,Will the Republican Party control the House after the 2026 midterms?,2026-11-03
+2026-AK-GOV-DEM,2026-AK-GOV,2026,AK,GOVERNOR,,DEM,Will the Democratic Party win the Alaska Governor?,2026-11-03
+2026-AK-GOV-REP,2026-AK-GOV,2026,AK,GOVERNOR,,REP,Will the Republican Party win the Alaska Governor?,2026-11-03
