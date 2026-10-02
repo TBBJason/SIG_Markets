@@ -28,3 +28,9 @@ What does the sig-contracts score measure?	SIG's own prices vs SIG's own settlem
 SIG's 10–20% contracts come true 5% of the time. What edge?	SIG overprices longshots: sell them (buy NO), regardless of fair value.	phase5::scoring
 When does pipeline.resolve record a question outcome?	Only when every mapped source's settlement agrees (or it's in seeds/outcomes.csv).	phase5::resolution
 What usually causes a resolution CONFLICT?	Different resolution rules between sources (e.g. "wins" vs "sworn in").	phase5::resolution
+In a two-party race, which two orders are the same bet?	Buy YES on party A and buy NO on party B.	phase5::risk
+When is "NO on REP" NOT the same as "YES on DEM"?	When the race isn't exhaustive (a live independent), so the mapped fair values don't sum to ~1.	phase5::risk
+What does --band-floor represent?	Irreducible model risk: wrong mapping, different resolution rule, stale fair value (default 0.01).	phase5::risk
+Why are near-certain contracts dangerous for Kelly?	At an ask of 0.955 you risk 0.955 to win 0.045, so a 2-point fair-value error flips the trade.	phase5::risk
+What does pipeline.catalog_sig match on?	SIG's market title, which matches our canonical question titles almost word for word.	phase5::mapping
+Why is a wrong SIG mapping worse than a wrong Polymarket one?	SIG is the market we trade: the edge and a real order are computed from it.	phase5::mapping
