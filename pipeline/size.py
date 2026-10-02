@@ -26,8 +26,17 @@ Three layers of caution, because the fair value is an estimate, not the truth:
 Depth: the plan walks SIG's order book and only takes levels that still have
 net edge >= --min-net, so the size is what's actually fillable at a good price.
 
+Equivalent bets are collapsed. In a two-party race whose fair values sum to
+~1, "buy YES on DEM" and "buy NO on REP" are the SAME bet; sizing both would
+double the exposure. The plan keeps whichever side executes cheaper.
+
 Existing positions are netted: if you already hold the shares, the plan only
 tops up. If you hold the OPPOSITE side, it's flagged for review instead.
+
+--band-floor adds irreducible model risk (wrong mapping, different resolution
+rule, stale fair value) to the band. It matters most on near-certain
+contracts: at an ask of 0.955 you risk 0.955 to win 0.045, so a 2-point error
+in the fair value flips the trade. The default is 0.01.
 
 Tournament note: Kelly maximizes expected log wealth. A competition ranks
 players, which can reward more risk (if you're behind) or less (if you're
@@ -61,9 +70,10 @@ class Order:
     shares: Decimal
     limit_cost: Decimal    # worst cost per share we accept (NO: 1 - YES bid)
     best_cost: Decimal
-    q: Decimal             # conservative win probability
+    q: Decimal             # conservative win probability (band-shaded)
     kelly_full: Decimal    # f* at the best level
     held: Decimal          # existing shares on this side
+    n_sources: int = 0
     note: str = ""
 
     @property
@@ -115,6 +125,48 @@ def side_levels(book: dict, side: str) -> List[Tuple[Decimal, Decimal]]:
     else:  # buying NO lifts YES bids: cost = 1 - bid
         lv = [(ONE - to_decimal(b["price"]), to_decimal(b["quantity"])) for b in book.get("bids", [])]
     return sorted((c, q) for c, q in lv if c is not None and q and 0 < c < 1)
+
+
+EXHAUSTIVE_TOL = Decimal("0.03")
+
+
+def dedupe_equivalent(orders: List[Order], fair_by_key: Dict[str, Decimal],
+                      race_keys: Dict[str, List[str]]) -> Tuple[List[Order], List[str]]:
+    """Collapse bets that are economically the same within one race.
+
+    Only applied to a race whose MAPPED questions are two parties whose fair
+    values sum to ~1 (so "not A" really does mean "B"; a race with a live
+    independent isn't exhaustive and is left alone).
+    """
+    keep, dropped = [], []
+    by_race: Dict[str, List[Order]] = defaultdict(list)
+    for o in orders:
+        by_race[o.race_key].append(o)
+    for race, os_ in by_race.items():
+        members = [k for k in race_keys.get(race, []) if k in fair_by_key]
+        parties = {k.rsplit("-", 1)[-1] for k in members}
+        total = sum((fair_by_key[k] for k in members), ZERO)
+        exhaustive = len(parties) == 2 and abs(total - ONE) <= EXHAUSTIVE_TOL
+        if not exhaustive:
+            keep.extend(os_)
+            continue
+        best: Dict[str, Order] = {}
+        for o in os_:
+            party = o.question_key.rsplit("-", 1)[-1]
+            other = (parties - {party}).pop()
+            # Canonical bet: which party has to WIN for this to pay.
+            bet = party if o.side == "yes" else other
+            cur = best.get(bet)
+            if cur is None or o.limit_cost < cur.limit_cost:
+                if cur is not None:
+                    dropped.append(f"{cur.question_key} {cur.side.upper()}: same bet as "
+                                   f"{o.question_key} {o.side.upper()} at a better price")
+                best[bet] = o
+            else:
+                dropped.append(f"{o.question_key} {o.side.upper()}: same bet as "
+                               f"{cur.question_key} {cur.side.upper()} at a better price")
+        keep.extend(best.values())
+    return keep, dropped
 
 
 def apply_caps(orders: List[Order], bankroll: Decimal, cash: Decimal,
@@ -180,6 +232,7 @@ def build_plan(args) -> Tuple[List[Order], List[str], Decimal, Decimal]:
     titles = {c["external_id"]: c["title"] for c in sig.contracts(markets, slug)}
 
     kelly, min_net = Decimal(str(args.kelly)), Decimal(str(args.min_net))
+    band_floor = Decimal(str(args.band_floor))
     orders, skipped = [], []
     for xid, m in sorted(mappings.items()):
         fv = fvs.get(m["question_key"])
@@ -191,10 +244,11 @@ def build_plan(args) -> Tuple[List[Order], List[str], Decimal, Decimal]:
             continue
         # Fair value is for OUR question; orient it to the SIG contract's YES.
         p_yes = fv.fair if m["yes_means_yes"] else ONE - fv.fair
+        band = max(fv.band, band_floor)
         book = client.orderbook(xid, tid, depth=args.depth)
         h = held.get(xid, ZERO)
         best: Optional[Order] = None
-        for side, q in (("yes", p_yes - fv.band), ("no", ONE - p_yes - fv.band)):
+        for side, q in (("yes", p_yes - band), ("no", ONE - p_yes - band)):
             levels = side_levels(book, side)
             if not levels:
                 continue
@@ -203,7 +257,8 @@ def build_plan(args) -> Tuple[List[Order], List[str], Decimal, Decimal]:
                 continue
             o = Order(m["question_key"], fv.race_key, xid, titles[xid], side, shares, limit,
                       levels[0][0], q, kelly_fraction(q, levels[0][0]),
-                      held=(h if side == "yes" else -h) if h else ZERO)
+                      held=(h if side == "yes" else -h) if h else ZERO,
+                      n_sources=fv.n_sources)
             if best is None or o.kelly_full > best.kelly_full:
                 best = o
         if best is None:
@@ -211,6 +266,9 @@ def build_plan(args) -> Tuple[List[Order], List[str], Decimal, Decimal]:
         if best.held < 0:
             skipped.append(f"{xid} ({best.question_key}): edge says buy {best.side.upper()} but you "
                            f"hold {-best.held} of the other side; review by hand")
+            continue
+        if args.min_sources and best.n_sources < args.min_sources:
+            skipped.append(f"{xid} ({best.question_key}): only {best.n_sources} outside source(s)")
             continue
         if best.held > 0:
             best.shares -= best.held
@@ -220,6 +278,11 @@ def build_plan(args) -> Tuple[List[Order], List[str], Decimal, Decimal]:
                 continue
         orders.append(best)
 
+    members: Dict[str, List[str]] = defaultdict(list)
+    for k, r in race_of.items():
+        members[r].append(k)
+    orders, dropped = dedupe_equivalent(orders, {k: f.fair for k, f in fvs.items()}, members)
+    skipped.extend(dropped)
     orders = apply_caps(orders, bankroll, cash, Decimal(str(args.max_position)),
                         Decimal(str(args.max_race)), Decimal(str(args.max_total)))
     return orders, skipped, bankroll, cash
@@ -231,11 +294,11 @@ def report(orders: List[Order], skipped: List[str], bankroll: Decimal, cash: Dec
         print("No trades: no mapped SIG contract has net edge above --min-net after the band.")
     else:
         print(f"{'question':28} {'exch':>6} {'side':4} {'shares':>7} {'limit':>6} {'YESpx':>6} "
-              f"{'max cost':>9} {'q':>6} {'f*':>6}  note")
+              f"{'max cost':>9} {'q':>6} {'f*':>6} {'src':>3}  note")
         for o in sorted(orders, key=lambda o: -o.max_cost):
             print(f"{o.question_key:28} {o.exchange_id:>6} {o.side.upper():4} {o.shares:>7.0f} "
                   f"{o.limit_cost:6.3f} {o.yes_price:6.3f} {o.max_cost:9.2f} {o.q:6.3f} "
-                  f"{o.kelly_full:6.3f}  {o.note}")
+                  f"{o.kelly_full:6.3f} {o.n_sources:>3}  {o.note}")
         total = sum((o.max_cost for o in orders), ZERO)
         print(f"\n{len(orders)} orders, at most {total:.2f} deployed ({total / bankroll:.1%} of bankroll)")
         print("limit = worst cost per share; YESpx = the same limit as a YES price. Nothing was placed.")
@@ -245,14 +308,14 @@ def report(orders: List[Order], skipped: List[str], bankroll: Decimal, cash: Dec
 
 def write_csv(path: str, orders: List[Order]) -> None:
     cols = ["question_key", "exchange_id", "side", "shares", "limit_cost", "yes_price", "max_cost",
-            "q", "kelly_full", "held", "note", "title"]
+            "q", "kelly_full", "n_sources", "held", "note", "title"]
     with open(path, "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(cols)
         for o in orders:
             w.writerow([o.question_key, o.exchange_id, o.side, o.shares, f"{o.limit_cost:.4f}",
                         f"{o.yes_price:.4f}", f"{o.max_cost:.2f}", f"{o.q:.4f}", f"{o.kelly_full:.4f}",
-                        o.held, o.note, o.title])
+                        o.n_sources, o.held, o.note, o.title])
 
 
 def main(argv=None) -> int:
@@ -261,6 +324,10 @@ def main(argv=None) -> int:
     p.add_argument("--live", action="store_true", help="fetch outside prices now (no DB)")
     p.add_argument("--kelly", type=float, default=0.25, help="fraction of full Kelly (default 0.25)")
     p.add_argument("--min-net", type=float, default=0.01, help="min edge after band, per share (default 0.01)")
+    p.add_argument("--band-floor", type=float, default=0.01,
+                   help="minimum uncertainty to assume, for model/resolution risk (default 0.01)")
+    p.add_argument("--min-sources", type=int, default=1,
+                   help="require this many outside sources behind the fair value (default 1)")
     p.add_argument("--max-position", type=float, default=0.05, help="max bankroll share per contract")
     p.add_argument("--max-race", type=float, default=0.10, help="max bankroll share per race")
     p.add_argument("--max-total", type=float, default=0.50, help="max bankroll share deployed in this plan")
