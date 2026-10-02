@@ -1,0 +1,284 @@
+"""Turn SIG edges into position sizes with fractional Kelly. Prints a plan; places NOTHING.
+
+    python -m pipeline.size                      # fair values from the latest DB snapshots
+    python -m pipeline.size --live               # outside prices fetched now (no DB)
+    python -m pipeline.size --kelly 0.25 --max-position 0.05 --max-race 0.10 --max-total 0.5
+    python -m pipeline.size --csv plan.csv       # also save the plan
+
+Kelly for a binary contract
+---------------------------
+Buying at cost c a contract that pays 1 with probability q, the bankroll
+fraction that maximizes long-run log growth is
+
+    f* = (q - c) / (1 - c)
+
+  buy YES:  c = SIG ask,      q = P(YES)
+  buy NO:   c = 1 - SIG bid,  q = P(NO) = 1 - P(YES)
+
+Three layers of caution, because the fair value is an estimate, not the truth:
+  1. q is shaded by the fair value's band (fair - band for YES, 1 - fair - band
+     for NO), so an edge that disappears inside our own uncertainty sizes to 0.
+  2. Fractional Kelly (default 1/4). Full Kelly on a wrong probability
+     overbets badly; 1/4 Kelly gives up little growth and most of the risk.
+  3. Caps: per contract, per race (outcomes of one race are correlated, and so
+     are races in a wave year), and total deployed (never more than your cash).
+
+Depth: the plan walks SIG's order book and only takes levels that still have
+net edge >= --min-net, so the size is what's actually fillable at a good price.
+
+Existing positions are netted: if you already hold the shares, the plan only
+tops up. If you hold the OPPOSITE side, it's flagged for review instead.
+
+Tournament note: Kelly maximizes expected log wealth. A competition ranks
+players, which can reward more risk (if you're behind) or less (if you're
+ahead near the end). Treat these sizes as a disciplined starting point.
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import math
+import sys
+from collections import defaultdict
+from dataclasses import dataclass
+from decimal import Decimal
+from typing import Dict, List, Optional, Sequence, Tuple
+
+from config import SIG_TOURNAMENT
+from pipeline.pricing import to_decimal
+
+ONE, ZERO = Decimal(1), Decimal(0)
+
+
+@dataclass
+class Order:
+    question_key: str
+    race_key: str
+    exchange_id: str
+    title: str
+    side: str              # "yes" / "no" (on the SIG contract)
+    shares: Decimal
+    limit_cost: Decimal    # worst cost per share we accept (NO: 1 - YES bid)
+    best_cost: Decimal
+    q: Decimal             # conservative win probability
+    kelly_full: Decimal    # f* at the best level
+    held: Decimal          # existing shares on this side
+    note: str = ""
+
+    @property
+    def yes_price(self) -> Decimal:
+        """The limit as a YES-normalized price (SIG quotes everything in YES terms)."""
+        return self.limit_cost if self.side == "yes" else ONE - self.limit_cost
+
+    @property
+    def max_cost(self) -> Decimal:
+        return self.shares * self.limit_cost
+
+
+# ---------------------------------------------------------------------------
+# pure functions
+# ---------------------------------------------------------------------------
+
+def kelly_fraction(q: Decimal, cost: Decimal) -> Decimal:
+    """f* = (q - c) / (1 - c); 0 if there's no edge."""
+    if cost <= 0 or cost >= 1 or q <= cost:
+        return ZERO
+    return (q - cost) / (ONE - cost)
+
+
+def walk_book(q: Decimal, levels: Sequence[Tuple[Decimal, Decimal]], bankroll: Decimal,
+              kelly: Decimal, min_net: Decimal) -> Tuple[Decimal, Optional[Decimal]]:
+    """(shares, limit_cost) to buy, walking levels [(cost, qty)] from cheapest.
+
+    At each level, the Kelly target (in shares) is recomputed at THAT level's
+    cost; we stop when the edge falls below min_net or the target is reached.
+    """
+    shares, limit, cum = ZERO, None, ZERO
+    for cost, qty in levels:
+        if q - cost < min_net:
+            break
+        target = kelly * kelly_fraction(q, cost) * bankroll / cost
+        if target <= cum:
+            break
+        take = min(target, cum + qty)
+        shares, limit, cum = take, cost, cum + qty
+        if take < cum:
+            break
+    return shares, limit
+
+
+def side_levels(book: dict, side: str) -> List[Tuple[Decimal, Decimal]]:
+    """Order-book levels as (cost per share, qty) for buying `side`, cheapest first."""
+    if side == "yes":
+        lv = [(to_decimal(a["price"]), to_decimal(a["quantity"])) for a in book.get("asks", [])]
+    else:  # buying NO lifts YES bids: cost = 1 - bid
+        lv = [(ONE - to_decimal(b["price"]), to_decimal(b["quantity"])) for b in book.get("bids", [])]
+    return sorted((c, q) for c, q in lv if c is not None and q and 0 < c < 1)
+
+
+def apply_caps(orders: List[Order], bankroll: Decimal, cash: Decimal,
+               max_position: Decimal, max_race: Decimal, max_total: Decimal) -> List[Order]:
+    """Scale shares down to respect the per-contract, per-race and total limits."""
+    for o in orders:
+        # The cap is on the whole position, so shares already held count against it.
+        cap = max(ZERO, max_position * bankroll - o.held * o.limit_cost)
+        if o.max_cost > cap:
+            o.shares = cap / o.limit_cost
+            o.note = (o.note + " position-capped").strip()
+    by_race: Dict[str, List[Order]] = defaultdict(list)
+    for o in orders:
+        by_race[o.race_key].append(o)
+    for race, os_ in by_race.items():
+        held_cost = sum((o.held * o.limit_cost for o in os_), ZERO)
+        new = sum((o.max_cost for o in os_), ZERO)
+        room = max(ZERO, max_race * bankroll - held_cost)
+        if new > room:
+            k = room / new if new else ZERO
+            for o in os_:
+                o.shares *= k
+                o.note = (o.note + " race-capped").strip()
+    total = sum((o.max_cost for o in orders), ZERO)
+    limit = min(max_total * bankroll, cash)
+    if total > limit > 0:
+        k = limit / total
+        for o in orders:
+            o.shares *= k
+            o.note = (o.note + " total-capped").strip()
+    for o in orders:
+        o.shares = Decimal(math.floor(o.shares))
+    return [o for o in orders if o.shares > 0]
+
+
+# ---------------------------------------------------------------------------
+# assembly (I/O)
+# ---------------------------------------------------------------------------
+
+def build_plan(args) -> Tuple[List[Order], List[str], Decimal, Decimal]:
+    from pipeline import compare, fairvalue, ingest_sig
+    from pipeline.sources import sig
+
+    slug = args.tournament
+    client = sig.SigClient()
+    t = client.tournament(slug)
+    tid = t["id"]
+    cash = to_decimal(t.get("myBalance")) or ZERO
+    pos = client.positions(slug)
+    held = {str(p["exchangeId"]): to_decimal(p["quantity"]) or ZERO
+            for p in pos.get("positions", []) if not p.get("settled")}
+    mv = to_decimal((pos.get("summary") or {}).get("totalMarketValue")) or ZERO
+    bankroll = Decimal(str(args.bankroll)) if args.bankroll else cash + mv
+
+    if args.live:
+        data, race_of = compare.latest_live(include_sig=False), fairvalue.race_of_from_seeds()
+    else:
+        data, race_of = compare.latest_from_db(args.max_age_hours), fairvalue.race_of_from_db()
+    fvs = fairvalue.compute(data, race_of)
+
+    mappings = ingest_sig.load_sig_mappings(use_db=not args.live)
+    markets = client.tournament_markets(slug, status="open")
+    titles = {c["external_id"]: c["title"] for c in sig.contracts(markets, slug)}
+
+    kelly, min_net = Decimal(str(args.kelly)), Decimal(str(args.min_net))
+    orders, skipped = [], []
+    for xid, m in sorted(mappings.items()):
+        fv = fvs.get(m["question_key"])
+        if xid not in titles:
+            skipped.append(f"{xid}: not an open contract in {slug}")
+            continue
+        if fv is None:
+            skipped.append(f"{xid} ({m['question_key']}): no fair value (no recent outside prices)")
+            continue
+        # Fair value is for OUR question; orient it to the SIG contract's YES.
+        p_yes = fv.fair if m["yes_means_yes"] else ONE - fv.fair
+        book = client.orderbook(xid, tid, depth=args.depth)
+        h = held.get(xid, ZERO)
+        best: Optional[Order] = None
+        for side, q in (("yes", p_yes - fv.band), ("no", ONE - p_yes - fv.band)):
+            levels = side_levels(book, side)
+            if not levels:
+                continue
+            shares, limit = walk_book(q, levels, bankroll, kelly, min_net)
+            if not shares or limit is None:
+                continue
+            o = Order(m["question_key"], fv.race_key, xid, titles[xid], side, shares, limit,
+                      levels[0][0], q, kelly_fraction(q, levels[0][0]),
+                      held=(h if side == "yes" else -h) if h else ZERO)
+            if best is None or o.kelly_full > best.kelly_full:
+                best = o
+        if best is None:
+            continue
+        if best.held < 0:
+            skipped.append(f"{xid} ({best.question_key}): edge says buy {best.side.upper()} but you "
+                           f"hold {-best.held} of the other side; review by hand")
+            continue
+        if best.held > 0:
+            best.shares -= best.held
+            best.note = f"tops up {best.held} held"
+            if best.shares <= 0:
+                skipped.append(f"{xid} ({best.question_key}): already at or above target")
+                continue
+        orders.append(best)
+
+    orders = apply_caps(orders, bankroll, cash, Decimal(str(args.max_position)),
+                        Decimal(str(args.max_race)), Decimal(str(args.max_total)))
+    return orders, skipped, bankroll, cash
+
+
+def report(orders: List[Order], skipped: List[str], bankroll: Decimal, cash: Decimal) -> None:
+    print(f"bankroll {bankroll:.2f} (cash {cash:.2f} + open positions)\n")
+    if not orders:
+        print("No trades: no mapped SIG contract has net edge above --min-net after the band.")
+    else:
+        print(f"{'question':28} {'exch':>6} {'side':4} {'shares':>7} {'limit':>6} {'YESpx':>6} "
+              f"{'max cost':>9} {'q':>6} {'f*':>6}  note")
+        for o in sorted(orders, key=lambda o: -o.max_cost):
+            print(f"{o.question_key:28} {o.exchange_id:>6} {o.side.upper():4} {o.shares:>7.0f} "
+                  f"{o.limit_cost:6.3f} {o.yes_price:6.3f} {o.max_cost:9.2f} {o.q:6.3f} "
+                  f"{o.kelly_full:6.3f}  {o.note}")
+        total = sum((o.max_cost for o in orders), ZERO)
+        print(f"\n{len(orders)} orders, at most {total:.2f} deployed ({total / bankroll:.1%} of bankroll)")
+        print("limit = worst cost per share; YESpx = the same limit as a YES price. Nothing was placed.")
+    for s in skipped:
+        print(f"  skipped {s}")
+
+
+def write_csv(path: str, orders: List[Order]) -> None:
+    cols = ["question_key", "exchange_id", "side", "shares", "limit_cost", "yes_price", "max_cost",
+            "q", "kelly_full", "held", "note", "title"]
+    with open(path, "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(cols)
+        for o in orders:
+            w.writerow([o.question_key, o.exchange_id, o.side, o.shares, f"{o.limit_cost:.4f}",
+                        f"{o.yes_price:.4f}", f"{o.max_cost:.2f}", f"{o.q:.4f}", f"{o.kelly_full:.4f}",
+                        o.held, o.note, o.title])
+
+
+def main(argv=None) -> int:
+    p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    p.add_argument("--tournament", default=SIG_TOURNAMENT, metavar="SLUG")
+    p.add_argument("--live", action="store_true", help="fetch outside prices now (no DB)")
+    p.add_argument("--kelly", type=float, default=0.25, help="fraction of full Kelly (default 0.25)")
+    p.add_argument("--min-net", type=float, default=0.01, help="min edge after band, per share (default 0.01)")
+    p.add_argument("--max-position", type=float, default=0.05, help="max bankroll share per contract")
+    p.add_argument("--max-race", type=float, default=0.10, help="max bankroll share per race")
+    p.add_argument("--max-total", type=float, default=0.50, help="max bankroll share deployed in this plan")
+    p.add_argument("--bankroll", type=float, help="override (default: SIG cash + position value)")
+    p.add_argument("--depth", type=int, default=20, help="order-book levels to read")
+    p.add_argument("--max-age-hours", type=int, default=6)
+    p.add_argument("--csv", metavar="PATH", help="also write the plan to a CSV")
+    args = p.parse_args(argv)
+    if not args.tournament:
+        print("No tournament: pass --tournament SLUG or set SIG_TOURNAMENT.", file=sys.stderr)
+        return 1
+    orders, skipped, bankroll, cash = build_plan(args)
+    report(orders, skipped, bankroll, cash)
+    if args.csv:
+        write_csv(args.csv, orders)
+        print(f"plan written to {args.csv}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
