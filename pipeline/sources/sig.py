@@ -94,6 +94,14 @@ class SigClient:
             if not pag.get("hasMore") or not cursor:
                 return out
 
+    def positions(self, slug: str) -> dict:
+        """{"positions": [...], "summary": {...}}; quantity > 0 = YES shares, < 0 = NO."""
+        return self._get(f"/tournaments/{slug}/portfolio/positions")
+
+    def orderbook(self, exchange_id: str, tournament_id: str, depth: int = 20) -> dict:
+        """{"bids": [{price, quantity}], "asks": [...]}; YES prices, bids desc, asks asc."""
+        return self._get(f"/exchanges/{exchange_id}/orderbook", tournamentId=tournament_id, depth=depth)
+
     # --- prices ---------------------------------------------------------------
     def prices(self, exchange_ids: List[str], tournament_id: str) -> Dict[str, dict]:
         """{exchange_id: {bestBid, bestAsk, latestPrice, ...}} from the tournament book."""

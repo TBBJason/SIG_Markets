@@ -1,0 +1,30 @@
+#separator:tab
+#html:false
+#notetype:Basic
+#deck:SIG Prediction Markets::Phase 5
+#columns:Front	Back	Tags
+#tags column:3
+Kelly fraction for buying a binary contract at cost c with win probability q?	f* = (q − c) / (1 − c)	phase5::kelly
+For buying NO on SIG, what are c and q?	c = 1 − SIG bid; q = 1 − P(YES)	phase5::kelly
+q = 0.60, ask 0.50: full Kelly fraction?	20% of bankroll (0.10 / 0.50)	phase5::kelly phase5::worked-example
+q = 0.60, ask 0.55: full Kelly fraction?	About 11% (0.05 / 0.45)	phase5::kelly phase5::worked-example
+Expected log growth at 2× Kelly?	Zero: overbetting by 2× wipes out the growth.	phase5::kelly
+Growth kept at half Kelly?	About 75%, with much less variance.	phase5::kelly
+Default Kelly multiplier in pipeline.size?	1/4 (--kelly 0.25)	phase5::kelly
+How does pipeline.size shade q before sizing?	By the fair value's band: fair − band for YES, 1 − fair − band for NO.	phase5::kelly
+Default caps in pipeline.size?	5% of bankroll per contract, 10% per race, 50% total (never more than cash).	phase5::risk
+Why cap per race?	A race's outcomes are mutually exclusive/correlated, so separate Kelly bets on them double-count.	phase5::risk
+Why are ten 5% bets on Democratic House seats risky?	They're correlated through the national swing: effectively one large bet.	phase5::risk
+How does the plan account for order-book depth?	Walks levels, recomputing Kelly at each price, and stops when net edge < --min-net.	phase5::kelly
+Why can Kelly be suboptimal in a competition?	Rankings at a deadline can reward more variance when behind and less when ahead.	phase5::kelly
+Which forecast is scored for a resolved question?	The last one at least --horizon hours (default 24) before resolution.	phase5::scoring
+Brier score formula?	mean (p − outcome)²	phase5::scoring
+Brier of an always-50% forecaster?	0.25	phase5::scoring
+Log loss of an always-50% forecaster?	ln 2 ≈ 0.693	phase5::scoring
+Forecasts 0.9 (yes), 0.2 (no), 0.7 (no): Brier?	0.18 = (0.01 + 0.04 + 0.49) / 3	phase5::scoring phase5::worked-example
+Why does log loss punish confident misses more than Brier?	−ln(1 − p) grows without bound as p → 1; (p − o)² is at most 1.	phase5::scoring
+What does a calibration table compare per bin?	Mean forecast vs the fraction of events that actually happened.	phase5::scoring
+What does the sig-contracts score measure?	SIG's own prices vs SIG's own settlements, on every settled SIG contract.	phase5::scoring
+SIG's 10–20% contracts come true 5% of the time. What edge?	SIG overprices longshots: sell them (buy NO), regardless of fair value.	phase5::scoring
+When does pipeline.resolve record a question outcome?	Only when every mapped source's settlement agrees (or it's in seeds/outcomes.csv).	phase5::resolution
+What usually causes a resolution CONFLICT?	Different resolution rules between sources (e.g. "wins" vs "sworn in").	phase5::resolution
