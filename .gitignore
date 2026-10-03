@@ -8,6 +8,10 @@ __pycache__/
 venv/
 *.egg-info/
 
+# Local trading artifacts — your own order history and plans, not shared code
+orders_sent.csv
+plan*.csv
+
 # Notebooks / analysis scratch
 .ipynb_checkpoints/
 
