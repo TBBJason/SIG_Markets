@@ -19,3 +19,7 @@ What does net edge > 0 mean?	SIG is off by more than the fair value's own uncert
 Fair 0.372 ± 0.005, SIG bid 0.45 / ask 0.59: side and net edge?	Buy NO; edge 0.078, net 0.073.	phase3::edge phase3::worked-example
 Three things fair value does NOT account for?	Resolution-rule differences on SIG, correlation between races, and SIG liquidity.	phase3::limits
 Why is fair_values append-only?	So past fair values can be scored against outcomes later (Phase 5) and compared with SIG at any moment.	phase3::storage
+Three conditions before de-vigging a race?	Every outcome priced, every quote from a tight book, and the sum already within 0.05 of 1.	phase3::devig
+A race's outcomes sum to 0.87 on one source. Why not de-vig?	That's too far from 1 to be margin: an outcome is probably unmapped, and normalizing would delete its probability.	phase3::devig
+Kalshi's NE-SEN DEM+REP summed to 0.733. Why?	Kalshi has no contract for the independent, so a real outcome is missing.	phase3::devig phase3::worked-example
+Why must the near-1 guard also apply to race re-normalization?	Otherwise step 3 reintroduces the error that step 1's guard avoided.	phase3::devig
