@@ -37,14 +37,15 @@ SOURCE_ID = "sig"
 
 
 def load_sig_mappings(use_db: bool) -> Dict[str, Dict]:
-    """{exchange_id: {question_key, yes_means_yes}} from the DB or the seed CSVs."""
+    """{exchange_id: {question_key, yes_means_yes, notes}} from the DB or the seed CSVs."""
     if use_db:
         from db.connection import get_connection
 
         with get_connection() as conn, conn.cursor() as cur:
-            cur.execute("SELECT external_id, question_key, yes_means_yes FROM source_mappings "
-                        "WHERE source_id = %s", (SOURCE_ID,))
-            return {r[0]: {"question_key": r[1], "yes_means_yes": r[2]} for r in cur.fetchall()}
+            cur.execute("SELECT external_id, question_key, yes_means_yes, COALESCE(notes, '') "
+                        "FROM source_mappings WHERE source_id = %s", (SOURCE_ID,))
+            return {r[0]: {"question_key": r[1], "yes_means_yes": r[2], "notes": r[3]}
+                    for r in cur.fetchall()}
     from pipeline.seed import load_mappings_from_csv
 
     return {m["external_id"]: m for m in load_mappings_from_csv(SOURCE_ID)}

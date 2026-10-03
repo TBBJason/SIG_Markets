@@ -28,6 +28,12 @@ from typing import Dict, List
 
 SEEDS_DIR = Path(__file__).resolve().parent.parent / "seeds"
 
+# Put this in a mapping's `notes` when the source settles the contract on a
+# materially DIFFERENT event from our question (see docs/concepts/phase2.md §2).
+# The contract stays mapped, so it's still snapshotted and still shows up in
+# `compare` for monitoring, but `size` refuses to put money on it.
+RULES_DIFFER = "RULES-DIFFER"
+
 
 def read_csv(path: Path) -> List[Dict[str, str]]:
     with path.open(newline="") as f:
@@ -87,6 +93,7 @@ def load_mappings_from_csv(source_id: str) -> List[Dict]:
             "question_key": m["question_key"],
             "race_key": race_of[m["question_key"]],
             "yes_means_yes": _truthy(m["yes_means_yes"]),
+            "notes": m.get("notes") or "",
         }
         for m in load_mappings().get(source_id, [])
     ]

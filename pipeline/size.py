@@ -33,6 +33,10 @@ double the exposure. The plan keeps whichever side executes cheaper.
 Existing positions are netted: if you already hold the shares, the plan only
 tops up. If you hold the OPPOSITE side, it's flagged for review instead.
 
+A mapping whose `notes` contain RULES-DIFFER is never sized: SIG settles it on
+a materially different event, so an "edge" against our question is not real.
+It still appears in `compare`, flagged, so you can watch it.
+
 --band-floor adds irreducible model risk (wrong mapping, different resolution
 rule, stale fair value) to the band. It matters most on near-certain
 contracts: at an ask of 0.955 you risk 0.955 to win 0.045, so a 2-point error
@@ -56,6 +60,7 @@ from typing import Dict, List, Optional, Sequence, Tuple
 
 from config import SIG_TOURNAMENT
 from pipeline.pricing import to_decimal
+from pipeline.seed import RULES_DIFFER
 
 ONE, ZERO = Decimal(1), Decimal(0)
 
@@ -240,6 +245,10 @@ def build_plan(args) -> Tuple[List[Order], List[str], Decimal, Decimal]:
     band_floor = Decimal(str(args.band_floor))
     orders, skipped = [], []
     for xid, m in sorted(mappings.items()):
+        if RULES_DIFFER in (m.get("notes") or ""):
+            skipped.append(f"{xid} ({m['question_key']}): mapping marked {RULES_DIFFER} — SIG settles "
+                           f"this on a different event; decide by hand, never sized automatically")
+            continue
         fv = fvs.get(m["question_key"])
         if xid not in titles:
             skipped.append(f"{xid}: not an open contract in {slug}")

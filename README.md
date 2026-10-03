@@ -118,6 +118,11 @@ adopt one by adding a row to `seeds/mappings/sig.manual.csv`
 (`yes_means_yes=false` if SIG's YES is our NO), then `seed`. Unmapped SIG
 contracts are still snapshotted, so nothing is lost while you map.
 
+If a contract turns out to settle on a materially different event, put
+`RULES-DIFFER` in its mapping's `notes`: it stays mapped and visible in
+`compare` (flagged), but `size` will never stake it. The Senate-control pair
+(842/843) is marked this way — see `docs/concepts/phase2.md` §2.
+
 SIG's resolution rules are **not** in the API. The mapping assumes SIG settles
 "party X wins office Y in 2026" the way we mean it. Read a contract's rules in
 the SIG UI before trading it.
