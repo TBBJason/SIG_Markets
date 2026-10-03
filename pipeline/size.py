@@ -23,6 +23,30 @@ Three layers of caution, because the fair value is an estimate, not the truth:
   3. Caps: per contract, per race (outcomes of one race are correlated, and so
      are races in a wave year), and total deployed (never more than your cash).
 
+Choosing WHICH edges to fund (--max-orders, --rank)
+---------------------------------------------------
+When Kelly demand exceeds --max-total, the budget binds and every order is
+scaled by the same factor. That spreads money evenly but throws the ranking
+away: a 0.86 Kelly fraction gets the same stake as a 0.06 one.
+
+--max-orders N keeps only the best N edges (then still scales proportionally
+within them). --rank picks the measure:
+
+  net-per-band  (default)  net edge divided by the fair value's band
+  net                      net edge per share, in absolute terms
+  kelly                    the full Kelly fraction f*
+
+net-per-band is the default because it prefers edges we have MEASURED well.
+Ranking by raw size instead selects for estimation error — the biggest
+apparent edges are disproportionately the ones where the fair value is wrong
+(one source, a wide spread, a resolution rule nobody has read). Ranking by
+`kelly` is worse still: f* is largest when 1-cost is tiny, so it loads up on
+near-certainties where you risk a lot to win a little.
+
+Concentration is a bet on your own calibration. Until `pipeline.calibrate`
+has settled contracts to score, the even spread is the safer default, which
+is why --max-orders is off unless you ask for it.
+
 Depth: the plan walks SIG's order book and only takes levels that still have
 net edge >= --min-net, so the size is what's actually fillable at a good price.
 
@@ -76,6 +100,7 @@ class Order:
     limit_cost: Decimal    # worst cost per share we accept (NO: 1 - YES bid)
     best_cost: Decimal
     q: Decimal             # conservative win probability (band-shaded)
+    band: Decimal          # the fair value's uncertainty used for that shading
     kelly_full: Decimal    # f* at the best level
     held: Decimal          # existing shares on this side
     n_sources: int = 0
@@ -179,6 +204,27 @@ def dedupe_equivalent(orders: List[Order], fair_by_key: Dict[str, Decimal],
     return keep, dropped
 
 
+def rank_score(o: Order, metric: str) -> Decimal:
+    """Higher is better. `net` is already net of the band, since q is shaded."""
+    net = o.q - o.best_cost
+    if metric == "kelly":
+        return o.kelly_full
+    if metric == "net":
+        return net
+    return net / o.band if o.band > 0 else net   # net-per-band
+
+
+def select_best(orders: List[Order], metric: str, max_orders: Optional[int]
+                ) -> Tuple[List[Order], List[str]]:
+    if not max_orders or len(orders) <= max_orders:
+        return orders, []
+    ranked = sorted(orders, key=lambda o: -rank_score(o, metric))
+    kept, dropped = ranked[:max_orders], ranked[max_orders:]
+    msgs = [f"{o.question_key} {o.side.upper()}: outside the top {max_orders} by {metric} "
+            f"(score {rank_score(o, metric):.2f})" for o in dropped]
+    return kept, msgs
+
+
 def apply_caps(orders: List[Order], bankroll: Decimal, cash: Decimal,
                max_position: Decimal, max_race: Decimal, max_total: Decimal) -> List[Order]:
     """Scale shares down to respect the per-contract, per-race and total limits."""
@@ -270,7 +316,7 @@ def build_plan(args) -> Tuple[List[Order], List[str], Decimal, Decimal]:
             if not shares or limit is None:
                 continue
             o = Order(m["question_key"], fv.race_key, xid, titles[xid], side, shares, limit,
-                      levels[0][0], q, kelly_fraction(q, levels[0][0]),
+                      levels[0][0], q, band, kelly_fraction(q, levels[0][0]),
                       held=(h if side == "yes" else -h) if h else ZERO,
                       n_sources=fv.n_sources)
             if best is None or o.kelly_full > best.kelly_full:
@@ -297,6 +343,8 @@ def build_plan(args) -> Tuple[List[Order], List[str], Decimal, Decimal]:
         members[r].append(k)
     orders, dropped = dedupe_equivalent(orders, {k: f.fair for k, f in fvs.items()}, members)
     skipped.extend(dropped)
+    orders, cut = select_best(orders, args.rank, args.max_orders)
+    skipped.extend(cut)
     orders = apply_caps(orders, bankroll, cash, Decimal(str(args.max_position)),
                         Decimal(str(args.max_race)), Decimal(str(args.max_total)))
     return orders, skipped, bankroll, cash
@@ -308,11 +356,11 @@ def report(orders: List[Order], skipped: List[str], bankroll: Decimal, cash: Dec
         print("No trades: no mapped SIG contract has net edge above --min-net after the band.")
     else:
         print(f"{'question':28} {'exch':>6} {'side':4} {'shares':>7} {'limit':>6} {'YESpx':>6} "
-              f"{'max cost':>9} {'q':>6} {'f*':>6} {'src':>3}  note")
+              f"{'max cost':>9} {'q':>6} {'f*':>6} {'n/b':>5} {'src':>3}  note")
         for o in sorted(orders, key=lambda o: -o.max_cost):
             print(f"{o.question_key:28} {o.exchange_id:>6} {o.side.upper():4} {o.shares:>7.0f} "
                   f"{o.limit_cost:6.3f} {o.yes_price:6.3f} {o.max_cost:9.2f} {o.q:6.3f} "
-                  f"{o.kelly_full:6.3f} {o.n_sources:>3}  {o.note}")
+                  f"{o.kelly_full:6.3f} {rank_score(o, 'net-per-band'):5.1f} {o.n_sources:>3}  {o.note}")
         total = sum((o.max_cost for o in orders), ZERO)
         print(f"\n{len(orders)} orders, at most {total:.2f} deployed ({total / bankroll:.1%} of bankroll)")
         print("limit = worst cost per share; YESpx = the same limit as a YES price. Nothing was placed.")
@@ -357,13 +405,14 @@ def exposure_summary(orders: List[Order], total: Decimal) -> None:
 
 def write_csv(path: str, orders: List[Order]) -> None:
     cols = ["question_key", "exchange_id", "side", "shares", "limit_cost", "yes_price", "max_cost",
-            "q", "kelly_full", "n_sources", "bet_on", "held", "note", "title"]
+            "q", "band", "kelly_full", "net_per_band", "n_sources", "bet_on", "held", "note", "title"]
     with open(path, "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(cols)
         for o in orders:
             w.writerow([o.question_key, o.exchange_id, o.side, o.shares, f"{o.limit_cost:.4f}",
-                        f"{o.yes_price:.4f}", f"{o.max_cost:.2f}", f"{o.q:.4f}", f"{o.kelly_full:.4f}",
+                        f"{o.yes_price:.4f}", f"{o.max_cost:.2f}", f"{o.q:.4f}", f"{o.band:.4f}",
+                        f"{o.kelly_full:.4f}", f"{rank_score(o, 'net-per-band'):.3f}",
                         o.n_sources, o.bet_on, o.held, o.note, o.title])
 
 
@@ -375,6 +424,10 @@ def main(argv=None) -> int:
     p.add_argument("--min-net", type=float, default=0.01, help="min edge after band, per share (default 0.01)")
     p.add_argument("--band-floor", type=float, default=0.01,
                    help="minimum uncertainty to assume, for model/resolution risk (default 0.01)")
+    p.add_argument("--max-orders", type=int, metavar="N",
+                   help="fund only the best N edges (default: all of them)")
+    p.add_argument("--rank", default="net-per-band", choices=["net-per-band", "net", "kelly"],
+                   help="how --max-orders picks the best edges (default net-per-band)")
     p.add_argument("--min-sources", type=int, default=1,
                    help="require this many outside sources behind the fair value (default 1)")
     p.add_argument("--max-position", type=float, default=0.05, help="max bankroll share per contract")

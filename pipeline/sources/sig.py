@@ -20,6 +20,8 @@ Requests per snapshot: 1 + ceil(markets/100) + ceil(exchanges/100).
 
 from __future__ import annotations
 
+import random
+import time
 from decimal import Decimal
 from typing import Dict, List, Optional
 
@@ -93,6 +95,64 @@ class SigClient:
             cursor = pag.get("nextCursor")
             if not pag.get("hasMore") or not cursor:
                 return out
+
+    # --- writes (need a key with the `trade` scope) -------------------------
+    def _send(self, method: str, path: str, body: Optional[dict] = None, retries: int = 4):
+        """POST/DELETE with bounded retry. Only ever called with an
+        idempotencyKey (or an idempotent DELETE), which is what makes a retry
+        of the identical payload safe per the API docs:
+          429 RATE_LIMITED, 503 TX_CONFLICT/SERVICE_UNAVAILABLE -> back off
+          502 ORDER_STATUS_UNKNOWN -> the engine MAY have accepted it; retrying
+              the same key replays the stored result instead of double-placing
+          409 REQUEST_IN_FLIGHT -> the same key is still executing; wait
+        """
+        delay = 0.5
+        for attempt in range(retries + 1):
+            resp = self.http.request(method, f"{self.base}{path}", json=body, timeout=TIMEOUT_SECONDS)
+            if resp.status_code < 400:
+                return resp.json()
+            try:
+                err = resp.json()["error"]
+                code, msg = err.get("code", "?"), err.get("message", "")
+            except (ValueError, KeyError, TypeError):
+                code, msg = "?", resp.text[:200]
+            retryable = code in ("RATE_LIMITED", "TX_CONFLICT", "SERVICE_UNAVAILABLE",
+                                 "ORDER_STATUS_UNKNOWN", "REQUEST_IN_FLIGHT")
+            if not retryable or attempt == retries:
+                raise SigError(resp.status_code, code, msg)
+            time.sleep(delay + random.uniform(0, delay / 2))
+            delay = min(delay * 2, 8)
+
+    def place_order(self, *, idempotency_key: str, exchange_id: str, side: str, action: str,
+                    quantity: int, price: float, tournament_id: str) -> dict:
+        """One limit order. `price` is SIDE-RELATIVE: for side='no' it is the
+        cost per NO share, not a YES price. Must be on the 0.005 tick."""
+        return self._send("POST", "/orders", {
+            "idempotencyKey": idempotency_key, "exchangeId": str(exchange_id),
+            "side": side, "action": action, "quantity": int(quantity),
+            "price": float(price), "tournamentId": tournament_id,
+        })
+
+    def list_orders(self, tournament_id: str, status: str = "open",
+                    exchange_id: Optional[str] = None) -> List[dict]:
+        out, cursor = [], None
+        while True:
+            page = self._get("/orders", status=status, tournamentId=tournament_id,
+                             exchangeId=exchange_id, limit=100, cursor=cursor)
+            out.extend(page["data"])
+            pag = page.get("pagination") or {}
+            cursor = pag.get("nextCursor")
+            if not pag.get("hasMore") or not cursor:
+                return out
+
+    def cancel_order(self, order_id) -> dict:
+        return self._send("DELETE", f"/orders/{order_id}")
+
+    def cancel_all(self, tournament_id: str, exchange_id: Optional[str] = None) -> dict:
+        body = {"tournamentId": tournament_id}
+        if exchange_id:
+            body["exchangeId"] = str(exchange_id)
+        return self._send("POST", "/orders/cancel-all", body)
 
     def positions(self, slug: str) -> dict:
         """{"positions": [...], "summary": {...}}; quantity > 0 = YES shares, < 0 = NO."""

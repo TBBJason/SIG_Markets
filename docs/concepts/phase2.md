@@ -30,6 +30,25 @@ Polymarket resolves on who **wins** the election. Kalshi resolves on who is
 compare, not identical. Before trading SIG against either one, read SIG's rule
 for that contract: SIG may resolve on yet another event (AP call, certification).
 
+**Worked example, a plain SIG race (exchange 1077, RI Senate REP).** SIG
+resolves on "which party wins", YES if the winning candidate is affiliated
+with that party, from final *certified* results, and may be delayed by a
+recount or legal challenge. That matches our question in the normal case, so
+the 230 template-mapped contracts are comparable. Two things it tells us:
+
+* **Fusion tickets.** SIG states that a candidate on a fusion ticket counts
+  for *every* party on that ticket, so more than one party's market can
+  resolve YES for the same race. Our de-vig and the sizer's duplicate
+  detection both assume a race's outcomes are mutually exclusive and sum to 1.
+  In a fusion state (NY, CT, SC, VT, MS) that assumption can break, and
+  P(DEM) + P(REP) may legitimately exceed 1. Polymarket and Kalshi word their
+  party-winner markets the same way, so this is a shared property rather than
+  a divergence — but the near-1 guard in the de-vig (phase3.md §1) is what
+  stops a fusion race from being silently normalized.
+* **Timing.** SIG settles on certification, Polymarket on the call, Kalshi on
+  swearing-in. Same answer, different clocks — which is why calibration
+  anchors its cutoff to the event date (phase5.md §8), not to settlement.
+
 **Worked example, SIG Senate control (exchange 843).** SIG: "the party holding
 the majority of seats when the new Congress is seated", settled manually once
 major news organizations call it. Polymarket: "majority of voting seats; a
