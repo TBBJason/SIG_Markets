@@ -37,3 +37,6 @@ Why is a wrong SIG mapping worse than a wrong Polymarket one?	SIG is the market 
 What does the exposure summary in pipeline.size show?	How much of the plan needs the same party to win, and how much is in near-certain contracts.	phase5::risk
 Why does compare resolve question_key at query time?	question_key is stamped at insert, so snapshots taken before a contract was mapped (the normal case for SIG) would be invisible.	phase5::storage
 Which stored snapshots can't be remapped at query time?	Ones whose mapping is flipped (yes_means_yes = false): the stored prob is in the contract's orientation.	phase5::storage
+Formula for the calibration cutoff?	min(event date, settlement date) - horizon	phase5::scoring
+Why not measure the horizon back from settlement alone?	SIG settles on certified results, possibly weeks later, so the chosen forecast could post-date the known result.	phase5::scoring
+A contract certifies 14 days after election day. Which forecast gets scored?	The last one before election day minus the horizon, not the post-election price.	phase5::scoring phase5::worked-example
