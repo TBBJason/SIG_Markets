@@ -56,6 +56,7 @@ pipeline/
   fairvalue.py            # de-vig races, blend sources, uncertainty band -> python -m pipeline.fairvalue
   compare.py              # SIG vs fair value (net of band), Polymarket vs Kalshi -> python -m pipeline.compare
   size.py                 # fractional-Kelly order plan for SIG (prints only) -> python -m pipeline.size
+  trade.py                # place / list / cancel real orders  -> python -m pipeline.trade
   resolve.py              # record settlements + question outcomes -> python -m pipeline.resolve
   calibrate.py            # Brier / log loss / calibration per predictor -> python -m pipeline.calibrate
   discover.py             # find candidate markets to map   -> python -m pipeline.discover "..."
@@ -96,6 +97,13 @@ python -m pipeline.fairvalue            # fair value per question from latest sn
 python -m pipeline.compare              # SIG vs fair value + Polymarket vs Kalshi gaps
 python -m pipeline.compare --min-gap 0.03   # only SIG contracts with net edge >= 3 points
 python -m pipeline.size                 # how much to buy on each edge (1/4 Kelly, capped); places nothing
+python -m pipeline.size --max-orders 10 --csv plan.csv   # fund only the 10 best-measured edges
+python -m pipeline.trade plan --file plan.csv            # show the exact orders; sends NOTHING
+python -m pipeline.trade plan --file plan.csv --confirm  # place them as limit orders
+python -m pipeline.trade orders                         # what's resting
+python -m pipeline.trade positions                      # holdings + P&L
+python -m pipeline.trade cancel-all --exchange 1076 --confirm
+python -m pipeline.trade close --exchange 1076 --confirm # sell out of a position
 python -m pipeline.resolve              # after markets settle: record results
 python -m pipeline.calibrate            # score fair value, Polymarket, Kalshi and SIG
 python -m pipeline.compare --live       # same, fetched right now, no DB needed
@@ -138,8 +146,10 @@ the SIG UI before trading it.
   needs a model with a machine-readable feed (candidates not yet evaluated).
 - **Phase 3:** de-vig, aggregate into fair value, rank races by cross-source disagreement. ✅
 - **Phase 4:** rank SIG edges against the Phase 3 fair value. ✅ (`compare`; needs SIG mappings)
-- **Phase 5:** calibration (Brier/log loss) and Kelly-based sizing. ✅ Sizing prints a plan;
-  order placement is deliberately not automated.
+- **Phase 5:** calibration (Brier/log loss) and Kelly-based sizing. ✅
+- **Phase 6:** edge selection (`--max-orders`, ranked by net/band) and order execution
+  (`pipeline.trade`). ✅ Deciding and sending are separate on purpose: `trade` only ever
+  sends the plan CSV you reviewed, and nothing leaves the machine without `--confirm`.
 
 ## Learning materials
 
