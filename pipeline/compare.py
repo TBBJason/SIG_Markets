@@ -33,18 +33,37 @@ MAX_AGE_HOURS = 6   # ignore snapshots older than this in DB mode
 
 
 def latest_from_db(max_age_hours: int) -> Dict[str, Dict[str, dict]]:
-    """{question_key: {source_id: {prob, bid, ask, at}}} from the newest snapshot of each."""
+    """{question_key: {source_id: {prob, bid, ask, at}}} from the newest snapshot of each.
+
+    question_key is stamped on a snapshot at INSERT time, so rows captured
+    before a contract was mapped have NULL and would be invisible here — which
+    is the normal case for SIG, where we snapshot from minute one and map
+    later. So the mapping is resolved again at query time.
+
+    A row whose mapping is flipped (yes_means_yes = false) is skipped unless it
+    was stamped, because the stored implied_prob is then in the CONTRACT's
+    orientation, not our question's, and silently flipping it here would be a
+    lie. Those rows become usable on the next ingest of that source.
+    """
     from db.connection import get_connection
 
     with get_connection() as conn, conn.cursor() as cur:
         cur.execute(
             """
-            SELECT DISTINCT ON (source_id, question_key)
-                   question_key, source_id, implied_prob, best_bid, best_ask, captured_at
-              FROM quote_snapshots
-             WHERE question_key IS NOT NULL
-               AND captured_at > now() - make_interval(hours => %s)
-             ORDER BY source_id, question_key, captured_at DESC
+            SELECT DISTINCT ON (source_id, resolved_key)
+                   resolved_key, source_id, implied_prob, best_bid, best_ask, captured_at
+              FROM (
+                SELECT q.source_id, q.implied_prob, q.best_bid, q.best_ask, q.captured_at,
+                       COALESCE(q.question_key, m.question_key) AS resolved_key
+                  FROM quote_snapshots q
+                  LEFT JOIN source_mappings m
+                         ON m.source_id = q.source_id AND m.external_id = q.external_id
+                 WHERE q.captured_at > now() - make_interval(hours => %s)
+                   AND (q.question_key IS NOT NULL
+                        OR (m.question_key IS NOT NULL AND m.yes_means_yes))
+              ) r
+             WHERE resolved_key IS NOT NULL
+             ORDER BY source_id, resolved_key, captured_at DESC
             """,
             (max_age_hours,),
         )
