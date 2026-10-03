@@ -65,6 +65,11 @@ mutually exclusive. The race cap handles the second directly. The first is
 handled only crudely, by the total cap. Ten "independent" 5% bets on Democratic
 House seats are really one large bet on the national environment.
 
+That's why `size` prints an **exposure summary**: how much of the plan needs
+the same party to win, and how much sits in near-certain contracts. If one
+party's share is above 70%, the plan is closer to a single wave bet than to N
+independent ones, and it says so.
+
 ## 6. Depth
 
 The best ask may be only 40 shares. The plan walks the book level by level,

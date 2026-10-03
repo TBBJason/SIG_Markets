@@ -74,6 +74,7 @@ class Order:
     kelly_full: Decimal    # f* at the best level
     held: Decimal          # existing shares on this side
     n_sources: int = 0
+    bet_on: str = ""       # what must happen for this to pay (for the exposure summary)
     note: str = ""
 
     @property
@@ -148,6 +149,9 @@ def dedupe_equivalent(orders: List[Order], fair_by_key: Dict[str, Decimal],
         total = sum((fair_by_key[k] for k in members), ZERO)
         exhaustive = len(parties) == 2 and abs(total - ONE) <= EXHAUSTIVE_TOL
         if not exhaustive:
+            for o in os_:
+                party = o.question_key.rsplit("-", 1)[-1]
+                o.bet_on = party if o.side == "yes" else f"not-{party}"
             keep.extend(os_)
             continue
         best: Dict[str, Order] = {}
@@ -156,6 +160,7 @@ def dedupe_equivalent(orders: List[Order], fair_by_key: Dict[str, Decimal],
             other = (parties - {party}).pop()
             # Canonical bet: which party has to WIN for this to pay.
             bet = party if o.side == "yes" else other
+            o.bet_on = bet
             cur = best.get(bet)
             if cur is None or o.limit_cost < cur.limit_cost:
                 if cur is not None:
@@ -302,20 +307,55 @@ def report(orders: List[Order], skipped: List[str], bankroll: Decimal, cash: Dec
         total = sum((o.max_cost for o in orders), ZERO)
         print(f"\n{len(orders)} orders, at most {total:.2f} deployed ({total / bankroll:.1%} of bankroll)")
         print("limit = worst cost per share; YESpx = the same limit as a YES price. Nothing was placed.")
+        exposure_summary(orders, total)
     for s in skipped:
         print(f"  skipped {s}")
 
 
+def exposure_summary(orders: List[Order], total: Decimal) -> None:
+    """Where the risk actually is. Kelly sizes each bet as if it were
+    independent; these groupings show how much is really ONE bet."""
+    by_conf: Dict[str, Decimal] = defaultdict(Decimal)
+    for o in orders:
+        label = ("near-certain (q>=0.95)" if o.q >= Decimal("0.95") else
+                 "likely (0.85-0.95)" if o.q >= Decimal("0.85") else
+                 "leaning (0.70-0.85)" if o.q >= Decimal("0.70") else "close (<0.70)")
+        by_conf[label] += o.max_cost
+    print("\nexposure by confidence (Kelly's edge is largest where a small error flips the trade):")
+    for label in ("near-certain (q>=0.95)", "likely (0.85-0.95)", "leaning (0.70-0.85)", "close (<0.70)"):
+        if by_conf.get(label):
+            print(f"  {label:24} {by_conf[label]:9.2f}  ({by_conf[label] / total:5.1%})")
+
+    by_party: Dict[str, Decimal] = defaultdict(Decimal)
+    for o in orders:
+        by_party[o.bet_on or "?"] += o.max_cost
+    named = {k: v for k, v in by_party.items() if not k.startswith("not-")}
+    if named:
+        print("exposure by party that must win:")
+        for party, cost in sorted(named.items(), key=lambda kv: -kv[1]):
+            print(f"  {party:24} {cost:9.2f}  ({cost / total:5.1%})")
+        top = max(named.values()) / total
+        if top > Decimal("0.7"):
+            print("  WARNING: most of the plan needs the SAME party to win. A national swing "
+                  "moves all of these together, so this is closer to one bet than to "
+                  f"{len(orders)} independent ones.")
+    near = by_conf.get("near-certain (q>=0.95)", ZERO)
+    if total and near / total > Decimal("0.5"):
+        print("  WARNING: over half the plan is in near-certain contracts, where you risk a lot "
+              "to win a little and a wrong mapping or resolution rule costs far more than the edge. "
+              "Consider a larger --band-floor or a smaller --max-total.")
+
+
 def write_csv(path: str, orders: List[Order]) -> None:
     cols = ["question_key", "exchange_id", "side", "shares", "limit_cost", "yes_price", "max_cost",
-            "q", "kelly_full", "n_sources", "held", "note", "title"]
+            "q", "kelly_full", "n_sources", "bet_on", "held", "note", "title"]
     with open(path, "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(cols)
         for o in orders:
             w.writerow([o.question_key, o.exchange_id, o.side, o.shares, f"{o.limit_cost:.4f}",
                         f"{o.yes_price:.4f}", f"{o.max_cost:.2f}", f"{o.q:.4f}", f"{o.kelly_full:.4f}",
-                        o.n_sources, o.held, o.note, o.title])
+                        o.n_sources, o.bet_on, o.held, o.note, o.title])
 
 
 def main(argv=None) -> int:
