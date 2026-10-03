@@ -85,9 +85,20 @@ disciplined default, not the competition-optimal answer.
 
 ## 8. Scoring forecasts
 
-For each resolved question, take each predictor's **last forecast at least
-`--horizon` hours before resolution** (default 24h), so nobody gets credit for
-watching the result come in.
+For each resolved question, take each predictor's **last forecast at or before
+the cutoff**, so nobody gets credit for watching the result come in:
+
+```
+cutoff = min(event date, settlement date) - horizon      (default horizon 24h)
+```
+
+The minimum matters because sources settle on different clocks. SIG settles on
+*final certified* results and says resolution "may be delayed until final
+results are certified" — weeks, after a recount. Anchoring only to settlement
+would pick a forecast made days **after** the winner was public: in a test
+where a contract certified 14 days post-election, that scored a 0.99
+"forecast" (Brier 0.0001) instead of the honest pre-election 0.55 (0.2025).
+Every predictor looks brilliant and the number is meaningless.
 
 | metric | formula | always-50% | perfect |
 |---|---|---|---|

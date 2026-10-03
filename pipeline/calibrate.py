@@ -6,8 +6,19 @@
 
 Run `python -m pipeline.resolve` first; it records the outcomes.
 
-Predictors scored, each with the LAST forecast at or before
-(resolved_at - horizon), so nobody gets credit for seeing the result:
+Predictors scored, each with the LAST forecast at or before the CUTOFF, so
+nobody gets credit for seeing the result:
+
+    cutoff = min(event date, settlement date) - horizon
+
+Why the minimum, and not just the settlement date: sources settle at very
+different times. SIG settles on *final, certified* results, "delayed until
+final results are certified" after a recount or legal challenge — which can
+be weeks after election night. Measuring back from settlement would then
+select a forecast made days AFTER the winner was publicly known, and every
+predictor would look brilliant. The event date (questions.resolves_on for a
+question, source_contracts.closes_at for a SIG contract) anchors the cutoff
+to before the election regardless of settlement lag.
   fair           our Phase 3 fair value (fair_values)
   polymarket     Polymarket implied_prob
   kalshi         Kalshi implied_prob
@@ -69,11 +80,14 @@ def _question_pairs(cur, source_id: str, horizon_h: int) -> List[Pair]:
         """
         SELECT s.implied_prob, o.outcome
           FROM outcomes o
+          LEFT JOIN questions qq ON qq.question_key = o.question_key
+          CROSS JOIN LATERAL (
+                SELECT LEAST(qq.resolves_on::timestamptz, o.resolved_at) AS at) cut
           JOIN LATERAL (
                 SELECT q.implied_prob FROM quote_snapshots q
                  WHERE q.source_id = %s AND q.question_key = o.question_key
                    AND q.implied_prob IS NOT NULL
-                   AND (o.resolved_at IS NULL OR q.captured_at <= o.resolved_at - make_interval(hours => %s))
+                   AND (cut.at IS NULL OR q.captured_at <= cut.at - make_interval(hours => %s))
                  ORDER BY q.captured_at DESC LIMIT 1) s ON TRUE
         """,
         (source_id, horizon_h),
@@ -86,10 +100,13 @@ def _fair_pairs(cur, horizon_h: int) -> List[Pair]:
         """
         SELECT f.fair_prob, o.outcome
           FROM outcomes o
+          LEFT JOIN questions qq ON qq.question_key = o.question_key
+          CROSS JOIN LATERAL (
+                SELECT LEAST(qq.resolves_on::timestamptz, o.resolved_at) AS at) cut
           JOIN LATERAL (
                 SELECT fv.fair_prob FROM fair_values fv
                  WHERE fv.question_key = o.question_key
-                   AND (o.resolved_at IS NULL OR fv.computed_at <= o.resolved_at - make_interval(hours => %s))
+                   AND (cut.at IS NULL OR fv.computed_at <= cut.at - make_interval(hours => %s))
                  ORDER BY fv.computed_at DESC LIMIT 1) f ON TRUE
         """,
         (horizon_h,),
@@ -104,11 +121,15 @@ def _sig_contract_pairs(cur, horizon_h: int) -> List[Pair]:
         """
         SELECT s.implied_prob, s.rule, r.resolved_yes
           FROM contract_resolutions r
+          LEFT JOIN source_contracts c
+                 ON c.source_id = r.source_id AND c.external_id = r.external_id
+          CROSS JOIN LATERAL (
+                SELECT LEAST(c.closes_at, r.resolved_at) AS at) cut
           JOIN LATERAL (
                 SELECT q.implied_prob, q.extra_json->>'price_rule' AS rule FROM quote_snapshots q
                  WHERE q.source_id = 'sig' AND q.external_id = r.external_id
                    AND q.implied_prob IS NOT NULL
-                   AND (r.resolved_at IS NULL OR q.captured_at <= r.resolved_at - make_interval(hours => %s))
+                   AND (cut.at IS NULL OR q.captured_at <= cut.at - make_interval(hours => %s))
                  ORDER BY q.captured_at DESC LIMIT 1) s ON TRUE
          WHERE r.source_id = 'sig' AND r.resolved_yes IS NOT NULL
         """,
@@ -154,7 +175,8 @@ def report(scored: Dict[str, List[Pair]], bins: int) -> None:
 
 def main(argv=None) -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--horizon", type=int, default=24, help="hours before resolution (default 24)")
+    parser.add_argument("--horizon", type=int, default=24,
+                        help="hours before min(event date, settlement) (default 24)")
     parser.add_argument("--bins", type=int, default=10)
     args = parser.parse_args(argv)
     scored = load_all(args.horizon)
@@ -162,7 +184,7 @@ def main(argv=None) -> None:
         print("Nothing to score yet: no resolved questions or settled SIG contracts with forecasts "
               "before them. Run `python -m pipeline.resolve` after markets settle.")
         return
-    print(f"forecasts as of {args.horizon}h before resolution\n")
+    print(f"forecasts as of {args.horizon}h before min(event date, settlement)\n")
     report(scored, args.bins)
 
 

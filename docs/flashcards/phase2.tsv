@@ -30,3 +30,7 @@ How does SIG define Senate control (exchange 843)?	The party holding a majority 
 How does Polymarket define Senate control?	Majority of voting seats, with a 50-50 tie going to the Vice President's party.	phase2::rules
 Why isn't SIG's Senate control contract comparable to ours?	At 50-50 Polymarket names a winner (the VP's party) and SIG's wording names neither, so part of any edge is a rules disagreement.	phase2::rules
 What does the RULES-DIFFER marker in a mapping's notes do?	Keeps the contract mapped and visible in compare, but size never stakes it.	phase2::rules
+How does SIG settle a plain party-winner race?	On final certified results from election authorities, possibly delayed by a recount or legal challenge.	phase2::rules
+What does SIG's fusion-ticket clause allow?	A candidate on a fusion ticket counts for every party on it, so more than one party's market can resolve YES.	phase2::rules
+Which internal assumption does fusion voting break?	That a race's outcomes are mutually exclusive and sum to 1 (used by de-vig and the sizer's duplicate detection).	phase2::rules
+Which states have fusion voting worth watching?	NY, CT, SC, VT, MS.	phase2::rules
