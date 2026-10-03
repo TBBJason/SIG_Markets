@@ -7,6 +7,7 @@ SIG words its markets almost exactly like our canonical questions:
 
     "Will the Republican Party win the Rhode Island Senate?"   -> 2026-RI-SEN-REP
     "Will the Democratic Party win the NH-01 House race?"      -> 2026-NH-HOUSE-01-DEM
+    "Will the Independent Party win the Montana Senate?"       -> 2026-MT-SEN-IND
 
 (our own House title says "House seat"; SIG says "House race" — that's the only
 difference, and the templates below allow both.)
@@ -20,6 +21,11 @@ against the wrong question and size a real order from it.
 
 Each SIG market in this tournament is binary and carries the party in its own
 title, so `yes_means_yes` is always true — there's no side to flip.
+
+Chamber control ("Will the Democratic Party win the U.S. Senate?") is NOT
+auto-mapped: "U.S." is not a state, and winning the chamber is a different
+claim from winning a seat. Those four contracts are mapped by hand in
+seeds/mappings/sig.manual.csv.
 
 IMPORTANT, read once: SIG's resolution rules are NOT checked here (the API
 exposes no rules text). The mapping assumes SIG settles "party X wins office Y
@@ -59,7 +65,8 @@ EXCLUDE_IN = SEEDS_DIR / "catalog" / "sig_exclude.csv"
 MANUAL_MAPPINGS_IN = SEEDS_DIR / "mappings" / "sig.manual.csv"
 REVIEW_COLS = ["reason", "exchange_id", "market_id", "title", "option"]
 
-PARTY = r"(?P<party>Democratic|Republican)"
+# SIG writes "the Independent Party" where we say "an independent".
+PARTY = r"(?P<party>Democratic|Republican|Independent)"
 OFFICE = r"(?P<office>Senate|Governor|Lieutenant Governor|Attorney General|Secretary of State)"
 TITLE_TEMPLATES = (
     # statewide: "Will the Republican Party win the Rhode Island Senate?"
@@ -68,7 +75,7 @@ TITLE_TEMPLATES = (
     re.compile(rf"^Will the {PARTY} Party win the (?P<where>[A-Z]{{2}}-(?:\d{{2}}|AL)) "
                r"(?P<office>House) (?:race|seat)\?$"),
 )
-PARTY_CODE = {"Democratic": "DEM", "Republican": "REP"}
+PARTY_CODE = {"Democratic": "DEM", "Republican": "REP", "Independent": "IND"}
 
 
 def classify(contract: dict) -> Union[Tuple[str, dict], str]:

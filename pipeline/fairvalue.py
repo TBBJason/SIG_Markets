@@ -11,8 +11,18 @@ Three steps, each simple enough to check by hand (the functions below are pure):
    midpoint carries noise). Divide each by the race sum. This is the Phase 0
    formula p / sum(p), applied across a race's outcomes rather than YES/NO of
    one contract (which already sum to 1 on these exchanges; see phase1.md §2).
-   If a source misses an outcome (e.g. an independent), we can't know the
-   true sum, so its numbers are left as they are.
+
+   Three guards, because dividing by a bad sum spreads the error everywhere:
+     * every outcome of the race must be priced by that source;
+     * every one of those quotes must come from a TIGHT book. A wide book
+       falls back to a possibly stale last trade, and normalizing to it would
+       launder that staleness into the other outcomes;
+     * the sum must already be NEAR 1 (within DEVIG_TOL). A sum of 0.87 is
+       not 13% of margin — it almost always means an outcome we haven't
+       mapped (a third candidate). Forcing the mapped outcomes to sum to 1
+       would silently delete that candidate's probability. Live example:
+       Polymarket's AK-AL House DEM+REP summed to 0.868, and Kalshi's
+       NE-SEN to 0.733 because it has no contract for the independent.
 
 2. BLEND (per question). Weighted average across sources, weight = 1 / spread.
    A tight book is a confident, cheap-to-correct price; a wide one isn't.
@@ -23,7 +33,10 @@ Three steps, each simple enough to check by hand (the functions below are pure):
 3. RACE CONSISTENCY. Step 2 can weight a race's outcomes differently (one
    side's book is tight on Polymarket, the other's isn't), so the blended
    outcomes may no longer sum to 1 (seen live: IA-AG came out 0.457 + 0.580).
-   If every outcome of a race has a fair value, divide by their sum again.
+   If every outcome of a race has a fair value AND they already sum close to
+   1, divide by their sum. The same near-1 guard as step 1 applies: a race
+   summing to 0.87 is missing an outcome, and forcing it to 1 would delete
+   that candidate's probability.
 
 4. UNCERTAINTY BAND (per question). How far the fair value could reasonably
    be off: the larger of (a) half the gap between sources and (b) the
@@ -43,6 +56,9 @@ from pipeline.pricing import WIDE_SPREAD
 
 OUTSIDE = ("polymarket", "kalshi")
 SPREAD_FLOOR = Decimal("0.005")
+# How far a race's priced outcomes may sum from 1 and still be treated as
+# margin rather than a missing outcome.
+DEVIG_TOL = Decimal("0.05")
 ONE, ZERO = Decimal(1), Decimal(0)
 
 
@@ -70,22 +86,38 @@ def is_tight(q: dict) -> bool:
     return s is not None and s <= WIDE_SPREAD
 
 
-def devig_races(data: Dict[str, Dict[str, dict]], race_members: Dict[str, List[str]]
+def devig_races(data: Dict[str, Dict[str, dict]], race_members: Dict[str, List[str]],
+                stats: Optional[Dict[str, int]] = None
                 ) -> Dict[str, Dict[str, Optional[Decimal]]]:
     """{question_key: {source: de-vigged prob}} (step 1).
 
-    Only normalizes a source within a race when it prices every member
-    question of that race; otherwise the raw prob passes through unchanged.
+    A source's quotes within a race are normalized only when all three guards
+    in the module docstring hold; otherwise the raw prob passes through.
     """
     out: Dict[str, Dict[str, Optional[Decimal]]] = defaultdict(dict)
+    counts: Dict[str, int] = defaultdict(int)
     for race, members in race_members.items():
         for src in OUTSIDE:
-            probs = {k: data.get(k, {}).get(src, {}).get("prob") for k in members}
-            priced = {k: p for k, p in probs.items() if p is not None}
-            total = sum(priced.values(), ZERO)
-            complete = len(priced) == len(members) and len(members) > 1 and total > 0
-            for k, p in priced.items():
-                out[k][src] = p / total if complete else p
+            quotes = {k: data.get(k, {}).get(src, {}) for k in members}
+            priced = {k: q for k, q in quotes.items() if q.get("prob") is not None}
+            total = sum((q["prob"] for q in priced.values()), ZERO)
+            if len(members) < 2 or not priced:
+                reason = None
+            elif len(priced) != len(members):
+                reason = "missing an outcome"
+            elif not all(is_tight(q) for q in priced.values()):
+                reason = "a wide/stale book in the race"
+            elif abs(total - ONE) > DEVIG_TOL:
+                reason = "sum too far from 1 (likely an unmapped outcome)"
+            else:
+                reason = None
+            devig = reason is None and len(members) > 1 and len(priced) == len(members) and total > 0
+            if reason:
+                counts[f"{src}: {reason}"] += 1
+            for k, q in priced.items():
+                out[k][src] = q["prob"] / total if devig else q["prob"]
+    if stats is not None:
+        stats.update(counts)
     return out
 
 
@@ -114,12 +146,13 @@ def blend(question_key: str, race_key: str, quotes: Dict[str, dict],
     return FairValue(question_key, race_key, fair, band, inputs)
 
 
-def compute(data: Dict[str, Dict[str, dict]], race_of: Dict[str, str]) -> Dict[str, FairValue]:
+def compute(data: Dict[str, Dict[str, dict]], race_of: Dict[str, str],
+            stats: Optional[Dict[str, int]] = None) -> Dict[str, FairValue]:
     """{question_key: FairValue} for every question an outside market prices."""
     members: Dict[str, List[str]] = defaultdict(list)
     for k, r in race_of.items():
         members[r].append(k)
-    devigged = devig_races(data, members)
+    devigged = devig_races(data, members, stats)
     out = {}
     for k, quotes in data.items():
         if k not in race_of:
@@ -127,13 +160,21 @@ def compute(data: Dict[str, Dict[str, dict]], race_of: Dict[str, str]) -> Dict[s
         fv = blend(k, race_of[k], quotes, devigged.get(k, {}))
         if fv:
             out[k] = fv
-    # Step 3: make each fully covered race sum to 1.
+    # Step 3: make each fully covered race sum to 1 — but only if it nearly
+    # does already (see the module docstring).
+    renorm_skipped = 0
     for race, keys in members.items():
         if len(keys) > 1 and all(k in out for k in keys):
             total = sum((out[k].fair for k in keys), ZERO)
-            if total > 0:
-                for k in keys:
-                    out[k].fair = out[k].fair / total
+            if total <= 0:
+                continue
+            if abs(total - ONE) > DEVIG_TOL:
+                renorm_skipped += 1
+                continue
+            for k in keys:
+                out[k].fair = out[k].fair / total
+    if stats is not None and renorm_skipped:
+        stats["blend: race sum too far from 1, left un-normalized"] = renorm_skipped
     return out
 
 
@@ -177,12 +218,16 @@ def _f(x) -> str:
     return "  -   " if x is None else f"{x:6.3f}"
 
 
-def report(fvs: Dict[str, FairValue], top: int) -> None:
+def report(fvs: Dict[str, FairValue], top: int, stats: Optional[Dict[str, int]] = None) -> None:
     n2 = sum(1 for f in fvs.values() if f.n_sources >= 2)
     print(f"{len(fvs)} fair values ({n2} from 2 sources, {len(fvs) - n2} from 1).")
     bands = sorted(f.band for f in fvs.values())
     if bands:
         print(f"band: median {bands[len(bands) // 2]:.4f} | p90 {bands[int(len(bands) * 0.9)]:.4f}")
+    if stats:
+        print("\nraces left un-de-vigged (raw prices used instead):")
+        for reason, n in sorted(stats.items(), key=lambda kv: -kv[1]):
+            print(f"  {n:4}  {reason}")
 
     # Roadmap item: rank races by cross-source disagreement.
     races: Dict[str, Decimal] = defaultdict(Decimal)
@@ -221,8 +266,9 @@ def main(argv=None) -> None:
         data, race_of = compare.latest_live(include_sig=False), race_of_from_seeds()
     else:
         data, race_of = compare.latest_from_db(args.max_age_hours), race_of_from_db()
-    fvs = compute(data, race_of)
-    report(fvs, args.top)
+    stats: Dict[str, int] = {}
+    fvs = compute(data, race_of, stats)
+    report(fvs, args.top, stats)
     if args.live or args.dry_run:
         print("\n(dry run: nothing stored)")
     else:

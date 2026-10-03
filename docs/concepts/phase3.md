@@ -18,9 +18,24 @@ REP 0.605 = 0.995. The Phase 0 formula still works, applied across outcomes:
 p_i = raw_i / sum(raw over all outcomes in the race)
 ```
 
-Only when the source prices **every** outcome of the race. If it skips one
-(an independent, say), the true total is unknown and dividing would be wrong,
-so those numbers pass through unchanged.
+Three guards, because dividing by a bad sum spreads the error into every
+outcome of the race:
+
+1. The source must price **every** outcome. If it skips one (an independent),
+   the true total is unknown.
+2. Every one of those quotes must come from a **tight book**. A wide book
+   falls back to a possibly stale last trade (Phase 2 §4), and normalizing to
+   it launders that staleness into the other outcomes.
+3. The sum must **already be near 1** (within 0.05). A sum of 0.87 is not 13%
+   of margin — it almost always means an outcome nobody mapped. Live
+   examples: Polymarket's AK-AL House DEM+REP summed to 0.868, and Kalshi's
+   NE-SEN to 0.733 because Kalshi has no contract for the independent.
+   Forcing those to 1 would silently delete that candidate's probability.
+
+Guard 3 applies to step 3 as well. Without it, the race re-normalization just
+puts the error back. Checking this removed IA-AG from the "biggest
+disagreement" list entirely — the gap was an artifact of de-vigging a race
+with a wide book — and cut GA-SOS from 0.056 to 0.038.
 
 ## 2. Blend by spread
 
