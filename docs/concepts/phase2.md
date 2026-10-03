@@ -30,6 +30,15 @@ Polymarket resolves on who **wins** the election. Kalshi resolves on who is
 compare, not identical. Before trading SIG against either one, read SIG's rule
 for that contract: SIG may resolve on yet another event (AP call, certification).
 
+**Worked example, SIG Senate control (exchange 843).** SIG: "the party holding
+the majority of seats when the new Congress is seated", settled manually once
+major news organizations call it. Polymarket: "majority of voting seats; a
+50-50 tie goes to the VP's party". At 50-50, Polymarket names a winner and
+SIG's wording names nobody. A 50-50 Senate is not a remote scenario, so an
+"edge" on this contract is partly a disagreement about the rule, not the
+probability. Its mapping carries the `RULES-DIFFER` marker: the contract stays
+mapped and visible in `compare`, but `size` never stakes it.
+
 Minnesota is a trap worth remembering: Kalshi writes "Democratic (DFL)", and a
 strict template that didn't allow it silently mapped only the Republican side
 of MN-SEN and MN-02. The race-sum report caught it (one outcome summing to 0.13).

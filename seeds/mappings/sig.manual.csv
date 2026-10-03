@@ -1,5 +1,5 @@
 external_id,question_key,yes_means_yes,notes
-842,2026-US-SENATE_CONTROL-DEM,true,"SIG market 153 ""Will the Democratic Party win the U.S. Senate?"" = chamber control; verify tie-break (VP) rule in the SIG UI"
-843,2026-US-SENATE_CONTROL-REP,true,"SIG market 154 ""Will the Republican Party win the U.S. Senate?"" = chamber control; verify tie-break (VP) rule in the SIG UI"
-840,2026-US-HOUSE_CONTROL-DEM,true,"SIG market 151 ""Will the Democratic Party win the U.S. House?"" = chamber control"
-841,2026-US-HOUSE_CONTROL-REP,true,"SIG market 152 ""Will the Republican Party win the U.S. House?"" = chamber control"
+842,2026-US-SENATE_CONTROL-DEM,true,"RULES-DIFFER: SIG requires a MAJORITY OF SEATS when the new Congress is seated, settled manually after major news orgs call control. Polymarket gives a 50-50 Senate to the VP's party; SIG's wording covers neither party at 50-50. Not comparable in a tie, so never sized."
+843,2026-US-SENATE_CONTROL-REP,true,"RULES-DIFFER: SIG requires a MAJORITY OF SEATS when the new Congress is seated, settled manually after major news orgs call control. Polymarket gives a 50-50 Senate to the VP's party; SIG's wording covers neither party at 50-50. Not comparable in a tie, so never sized."
+840,2026-US-HOUSE_CONTROL-DEM,true,"SIG market 151: wins the U.S. House. Rules text not yet read - the House has 435 seats so a tie needs vacancies, but verify before staking."
+841,2026-US-HOUSE_CONTROL-REP,true,"SIG market 152: wins the U.S. House. Rules text not yet read - the House has 435 seats so a tie needs vacancies, but verify before staking."

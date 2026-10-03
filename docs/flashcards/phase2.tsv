@@ -26,3 +26,7 @@ Why are SIG contracts snapshotted even when unmapped?	Their history from the fir
 In migration 004, what does question_key NULL on a snapshot mean?	The contract (identified by source_id + external_id) isn't mapped to a question yet.	phase2::sig
 What does SIG call a tradable contract?	An exchange; every price, order and position refers to an exchange id.	phase2::sig
 Why pass tournamentId on every SIG price read?	Tournament order books are isolated; without it you'd read a different context's book.	phase2::sig
+How does SIG define Senate control (exchange 843)?	The party holding a majority of SEATS when the new Congress is seated, settled manually after news orgs call it.	phase2::rules
+How does Polymarket define Senate control?	Majority of voting seats, with a 50-50 tie going to the Vice President's party.	phase2::rules
+Why isn't SIG's Senate control contract comparable to ours?	At 50-50 Polymarket names a winner (the VP's party) and SIG's wording names neither, so part of any edge is a rules disagreement.	phase2::rules
+What does the RULES-DIFFER marker in a mapping's notes do?	Keeps the contract mapped and visible in compare, but size never stakes it.	phase2::rules

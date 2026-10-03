@@ -125,8 +125,15 @@ def main(argv=None) -> None:
 
     # 1. SIG vs fair value -------------------------------------------------------
     from pipeline import fairvalue
+    from pipeline.ingest_sig import load_sig_mappings
+    from pipeline.seed import RULES_DIFFER
 
     race_of = fairvalue.race_of_from_seeds() if args.live else fairvalue.race_of_from_db()
+    try:
+        flagged = {m["question_key"] for m in load_sig_mappings(use_db=not args.live).values()
+                   if RULES_DIFFER in (m.get("notes") or "")}
+    except Exception:
+        flagged = set()
     fvs = fairvalue.compute(data, race_of)
     sig_rows = []
     for key, by_src in data.items():
@@ -147,8 +154,10 @@ def main(argv=None) -> None:
         for net, key, s, fv, by, bn, side in sig_rows[:args.top]:
             if min_gap is not None and (net is None or net < min_gap):
                 continue
+            mark = f"  {RULES_DIFFER}: not comparable, never sized" if key in flagged else ""
             print(f"{key:30} {_f(s['bid'])} {_f(s['ask'])} {_f(fv.fair)} {_f(fv.band)} "
-                  f"{_f(by):>7} {_f(bn):>7} {_f(net)}  {side if (net or 0) > 0 else '-':4}  {fv.n_sources}")
+                  f"{_f(by):>7} {_f(bn):>7} {_f(net)}  {side if (net or 0) > 0 else '-':4}  "
+                  f"{fv.n_sources}{mark}")
     else:
         print("  none yet: map SIG exchanges in seeds/mappings/sig.manual.csv (see pipeline.ingest_sig)")
 
