@@ -1,0 +1,2 @@
+question_key,exchange_id,side,shares,limit_cost,yes_price,max_cost,q,band,kelly_full,net_per_band,n_sources,bet_on,held,note,title
+2026-RI-SEN-REP,1077,no,5881,0.8500,0.1500,4998.85,0.9817,0.0100,0.8778,13.166,2,DEM,0,position-capped,Will the Republican Party win the Rhode Island Senate?

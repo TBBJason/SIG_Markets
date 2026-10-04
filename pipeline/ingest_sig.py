@@ -3,7 +3,7 @@
     python -m pipeline.ingest_sig --whoami        # check the key, list tournament slugs
     python -m pipeline.ingest_sig --dry-run       # fetch + print, needs no database
     python -m pipeline.ingest_sig                 # one snapshot of every open exchange
-    python -m pipeline.ingest_sig --loop 60       # ... every 60 s until Ctrl-C
+    python -m pipeline.ingest_sig --loop 300       # ... every 300 s until Ctrl-C
     python -m pipeline.ingest_sig --tournament <slug>   # instead of SIG_TOURNAMENT
 
 Unlike Polymarket/Kalshi, we don't start from a mapping table: SIG is the

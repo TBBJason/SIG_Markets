@@ -1,0 +1,231 @@
+external_id,question_key,yes_means_yes,notes
+1057,2026-AK-GOV-DEM,true,market=368; title=Will the Democratic Party win the Alaska Governor?
+1058,2026-AK-GOV-REP,true,market=369; title=Will the Republican Party win the Alaska Governor?
+1066,2026-AK-SEN-DEM,true,market=377; title=Will the Democratic Party win the Alaska Senate?
+1067,2026-AK-SEN-REP,true,market=378; title=Will the Republican Party win the Alaska Senate?
+844,2026-AL-GOV-DEM,true,market=155; title=Will the Democratic Party win the Alabama Governor?
+845,2026-AL-GOV-REP,true,market=156; title=Will the Republican Party win the Alabama Governor?
+1007,2026-AL-HOUSE-02-DEM,true,market=318; title=Will the Democratic Party win the AL-02 House race?
+1008,2026-AL-HOUSE-02-REP,true,market=319; title=Will the Republican Party win the AL-02 House race?
+941,2026-AL-SEN-DEM,true,market=252; title=Will the Democratic Party win the Alabama Senate?
+942,2026-AL-SEN-REP,true,market=253; title=Will the Republican Party win the Alabama Senate?
+846,2026-AR-GOV-DEM,true,market=157; title=Will the Democratic Party win the Arkansas Governor?
+847,2026-AR-GOV-REP,true,market=158; title=Will the Republican Party win the Arkansas Governor?
+943,2026-AR-SEN-DEM,true,market=254; title=Will the Democratic Party win the Arkansas Senate?
+944,2026-AR-SEN-REP,true,market=255; title=Will the Republican Party win the Arkansas Senate?
+848,2026-AZ-GOV-DEM,true,market=159; title=Will the Democratic Party win the Arizona Governor?
+849,2026-AZ-GOV-REP,true,market=160; title=Will the Republican Party win the Arizona Governor?
+886,2026-AZ-HOUSE-01-DEM,true,market=197; title=Will the Democratic Party win the AZ-01 House race?
+887,2026-AZ-HOUSE-01-REP,true,market=198; title=Will the Republican Party win the AZ-01 House race?
+888,2026-AZ-HOUSE-06-DEM,true,market=199; title=Will the Democratic Party win the AZ-06 House race?
+889,2026-AZ-HOUSE-06-REP,true,market=200; title=Will the Republican Party win the AZ-06 House race?
+850,2026-CA-GOV-DEM,true,market=161; title=Will the Democratic Party win the California Governor?
+851,2026-CA-GOV-REP,true,market=162; title=Will the Republican Party win the California Governor?
+890,2026-CA-HOUSE-22-DEM,true,market=201; title=Will the Democratic Party win the CA-22 House race?
+891,2026-CA-HOUSE-22-REP,true,market=202; title=Will the Republican Party win the CA-22 House race?
+892,2026-CA-HOUSE-48-DEM,true,market=203; title=Will the Democratic Party win the CA-48 House race?
+893,2026-CA-HOUSE-48-REP,true,market=204; title=Will the Republican Party win the CA-48 House race?
+852,2026-CO-GOV-DEM,true,market=163; title=Will the Democratic Party win the Colorado Governor?
+853,2026-CO-GOV-REP,true,market=164; title=Will the Republican Party win the Colorado Governor?
+894,2026-CO-HOUSE-03-DEM,true,market=205; title=Will the Democratic Party win the CO-03 House race?
+895,2026-CO-HOUSE-03-REP,true,market=206; title=Will the Republican Party win the CO-03 House race?
+896,2026-CO-HOUSE-04-DEM,true,market=207; title=Will the Democratic Party win the CO-04 House race?
+897,2026-CO-HOUSE-04-REP,true,market=208; title=Will the Republican Party win the CO-04 House race?
+898,2026-CO-HOUSE-08-DEM,true,market=209; title=Will the Democratic Party win the CO-08 House race?
+899,2026-CO-HOUSE-08-REP,true,market=210; title=Will the Republican Party win the CO-08 House race?
+945,2026-CO-SEN-DEM,true,market=256; title=Will the Democratic Party win the Colorado Senate?
+946,2026-CO-SEN-REP,true,market=257; title=Will the Republican Party win the Colorado Senate?
+987,2026-CT-GOV-DEM,true,market=298; title=Will the Democratic Party win the Connecticut Governor?
+854,2026-CT-GOV-REP,true,market=165; title=Will the Republican Party win the Connecticut Governor?
+1042,2026-DE-SEN-DEM,true,market=353; title=Will the Democratic Party win the Delaware Senate?
+1075,2026-DE-SEN-REP,true,market=386; title=Will the Republican Party win the Delaware Senate?
+988,2026-FL-GOV-DEM,true,market=299; title=Will the Democratic Party win the Florida Governor?
+989,2026-FL-GOV-REP,true,market=300; title=Will the Republican Party win the Florida Governor?
+1009,2026-FL-HOUSE-07-DEM,true,market=320; title=Will the Democratic Party win the FL-07 House race?
+1010,2026-FL-HOUSE-07-REP,true,market=321; title=Will the Republican Party win the FL-07 House race?
+900,2026-FL-HOUSE-09-DEM,true,market=211; title=Will the Democratic Party win the FL-09 House race?
+1011,2026-FL-HOUSE-09-REP,true,market=322; title=Will the Republican Party win the FL-09 House race?
+1012,2026-FL-HOUSE-13-DEM,true,market=323; title=Will the Democratic Party win the FL-13 House race?
+901,2026-FL-HOUSE-13-REP,true,market=212; title=Will the Republican Party win the FL-13 House race?
+1013,2026-FL-HOUSE-16-DEM,true,market=324; title=Will the Democratic Party win the FL-16 House race?
+1014,2026-FL-HOUSE-16-REP,true,market=325; title=Will the Republican Party win the FL-16 House race?
+1015,2026-FL-HOUSE-20-DEM,true,market=326; title=Will the Democratic Party win the FL-20 House race?
+1016,2026-FL-HOUSE-20-REP,true,market=327; title=Will the Republican Party win the FL-20 House race?
+1017,2026-FL-HOUSE-22-DEM,true,market=328; title=Will the Democratic Party win the FL-22 House race?
+1018,2026-FL-HOUSE-22-REP,true,market=329; title=Will the Republican Party win the FL-22 House race?
+1043,2026-FL-SEN-DEM,true,market=354; title=Will the Democratic Party win the Florida Senate?
+1044,2026-FL-SEN-REP,true,market=355; title=Will the Republican Party win the Florida Senate?
+855,2026-GA-GOV-DEM,true,market=166; title=Will the Democratic Party win the Georgia Governor?
+856,2026-GA-GOV-REP,true,market=167; title=Will the Republican Party win the Georgia Governor?
+947,2026-GA-SEN-DEM,true,market=258; title=Will the Democratic Party win the Georgia Senate?
+948,2026-GA-SEN-REP,true,market=259; title=Will the Republican Party win the Georgia Senate?
+990,2026-HI-GOV-DEM,true,market=301; title=Will the Democratic Party win the Hawaii Governor?
+991,2026-HI-GOV-REP,true,market=302; title=Will the Republican Party win the Hawaii Governor?
+857,2026-IA-GOV-DEM,true,market=168; title=Will the Democratic Party win the Iowa Governor?
+858,2026-IA-GOV-REP,true,market=169; title=Will the Republican Party win the Iowa Governor?
+902,2026-IA-HOUSE-01-DEM,true,market=213; title=Will the Democratic Party win the IA-01 House race?
+903,2026-IA-HOUSE-01-REP,true,market=214; title=Will the Republican Party win the IA-01 House race?
+904,2026-IA-HOUSE-02-DEM,true,market=215; title=Will the Democratic Party win the IA-02 House race?
+905,2026-IA-HOUSE-02-REP,true,market=216; title=Will the Republican Party win the IA-02 House race?
+906,2026-IA-HOUSE-03-DEM,true,market=217; title=Will the Democratic Party win the IA-03 House race?
+907,2026-IA-HOUSE-03-REP,true,market=218; title=Will the Republican Party win the IA-03 House race?
+949,2026-IA-SEN-DEM,true,market=260; title=Will the Democratic Party win the Iowa Senate?
+950,2026-IA-SEN-REP,true,market=261; title=Will the Republican Party win the Iowa Senate?
+859,2026-ID-GOV-DEM,true,market=170; title=Will the Democratic Party win the Idaho Governor?
+860,2026-ID-GOV-REP,true,market=171; title=Will the Republican Party win the Idaho Governor?
+951,2026-ID-SEN-DEM,true,market=262; title=Will the Democratic Party win the Idaho Senate?
+952,2026-ID-SEN-REP,true,market=263; title=Will the Republican Party win the Idaho Senate?
+861,2026-IL-GOV-DEM,true,market=172; title=Will the Democratic Party win the Illinois Governor?
+862,2026-IL-GOV-REP,true,market=173; title=Will the Republican Party win the Illinois Governor?
+953,2026-IL-SEN-DEM,true,market=264; title=Will the Democratic Party win the Illinois Senate?
+954,2026-IL-SEN-REP,true,market=265; title=Will the Republican Party win the Illinois Senate?
+992,2026-KS-GOV-DEM,true,market=303; title=Will the Democratic Party win the Kansas Governor?
+993,2026-KS-GOV-REP,true,market=304; title=Will the Republican Party win the Kansas Governor?
+1045,2026-KS-SEN-DEM,true,market=356; title=Will the Democratic Party win the Kansas Senate?
+1046,2026-KS-SEN-REP,true,market=357; title=Will the Republican Party win the Kansas Senate?
+908,2026-KY-HOUSE-04-DEM,true,market=219; title=Will the Democratic Party win the KY-04 House race?
+909,2026-KY-HOUSE-04-REP,true,market=220; title=Will the Republican Party win the KY-04 House race?
+955,2026-KY-SEN-DEM,true,market=266; title=Will the Democratic Party win the Kentucky Senate?
+956,2026-KY-SEN-REP,true,market=267; title=Will the Republican Party win the Kentucky Senate?
+957,2026-LA-SEN-DEM,true,market=268; title=Will the Democratic Party win the Louisiana Senate?
+958,2026-LA-SEN-REP,true,market=269; title=Will the Republican Party win the Louisiana Senate?
+1059,2026-MA-GOV-DEM,true,market=370; title=Will the Democratic Party win the Massachusetts Governor?
+1060,2026-MA-GOV-REP,true,market=371; title=Will the Republican Party win the Massachusetts Governor?
+1068,2026-MA-SEN-DEM,true,market=379; title=Will the Democratic Party win the Massachusetts Senate?
+1069,2026-MA-SEN-REP,true,market=380; title=Will the Republican Party win the Massachusetts Senate?
+863,2026-MD-GOV-DEM,true,market=174; title=Will the Democratic Party win the Maryland Governor?
+864,2026-MD-GOV-REP,true,market=175; title=Will the Republican Party win the Maryland Governor?
+865,2026-ME-GOV-DEM,true,market=176; title=Will the Democratic Party win the Maine Governor?
+866,2026-ME-GOV-REP,true,market=177; title=Will the Republican Party win the Maine Governor?
+910,2026-ME-HOUSE-02-DEM,true,market=221; title=Will the Democratic Party win the ME-02 House race?
+911,2026-ME-HOUSE-02-REP,true,market=222; title=Will the Republican Party win the ME-02 House race?
+959,2026-ME-SEN-DEM,true,market=270; title=Will the Democratic Party win the Maine Senate?
+960,2026-ME-SEN-REP,true,market=271; title=Will the Republican Party win the Maine Senate?
+994,2026-MI-GOV-DEM,true,market=305; title=Will the Democratic Party win the Michigan Governor?
+995,2026-MI-GOV-REP,true,market=306; title=Will the Republican Party win the Michigan Governor?
+1019,2026-MI-HOUSE-07-DEM,true,market=330; title=Will the Democratic Party win the MI-07 House race?
+1020,2026-MI-HOUSE-07-REP,true,market=331; title=Will the Republican Party win the MI-07 House race?
+1021,2026-MI-HOUSE-10-DEM,true,market=332; title=Will the Democratic Party win the MI-10 House race?
+1022,2026-MI-HOUSE-10-REP,true,market=333; title=Will the Republican Party win the MI-10 House race?
+1047,2026-MI-SEN-DEM,true,market=358; title=Will the Democratic Party win the Michigan Senate?
+1048,2026-MI-SEN-REP,true,market=359; title=Will the Republican Party win the Michigan Senate?
+996,2026-MN-GOV-DEM,true,market=307; title=Will the Democratic Party win the Minnesota Governor?
+997,2026-MN-GOV-REP,true,market=308; title=Will the Republican Party win the Minnesota Governor?
+1023,2026-MN-HOUSE-01-DEM,true,market=334; title=Will the Democratic Party win the MN-01 House race?
+1024,2026-MN-HOUSE-01-REP,true,market=335; title=Will the Republican Party win the MN-01 House race?
+1025,2026-MN-HOUSE-02-DEM,true,market=336; title=Will the Democratic Party win the MN-02 House race?
+1026,2026-MN-HOUSE-02-REP,true,market=337; title=Will the Republican Party win the MN-02 House race?
+1027,2026-MN-HOUSE-05-DEM,true,market=338; title=Will the Democratic Party win the MN-05 House race?
+1028,2026-MN-HOUSE-05-REP,true,market=339; title=Will the Republican Party win the MN-05 House race?
+1049,2026-MN-SEN-DEM,true,market=360; title=Will the Democratic Party win the Minnesota Senate?
+1050,2026-MN-SEN-REP,true,market=361; title=Will the Republican Party win the Minnesota Senate?
+961,2026-MS-SEN-DEM,true,market=272; title=Will the Democratic Party win the Mississippi Senate?
+962,2026-MS-SEN-REP,true,market=273; title=Will the Republican Party win the Mississippi Senate?
+912,2026-MT-HOUSE-01-DEM,true,market=223; title=Will the Democratic Party win the MT-01 House race?
+913,2026-MT-HOUSE-01-REP,true,market=224; title=Will the Republican Party win the MT-01 House race?
+963,2026-MT-SEN-DEM,true,market=274; title=Will the Democratic Party win the Montana Senate?
+964,2026-MT-SEN-REP,true,market=275; title=Will the Republican Party win the Montana Senate?
+966,2026-NC-SEN-DEM,true,market=277; title=Will the Democratic Party win the North Carolina Senate?
+967,2026-NC-SEN-REP,true,market=278; title=Will the Republican Party win the North Carolina Senate?
+867,2026-NE-GOV-DEM,true,market=178; title=Will the Democratic Party win the Nebraska Governor?
+868,2026-NE-GOV-REP,true,market=179; title=Will the Republican Party win the Nebraska Governor?
+914,2026-NE-HOUSE-02-DEM,true,market=225; title=Will the Democratic Party win the NE-02 House race?
+915,2026-NE-HOUSE-02-REP,true,market=226; title=Will the Republican Party win the NE-02 House race?
+968,2026-NE-SEN-DEM,true,market=279; title=Will the Democratic Party win the Nebraska Senate?
+970,2026-NE-SEN-REP,true,market=281; title=Will the Republican Party win the Nebraska Senate?
+1061,2026-NH-GOV-DEM,true,market=372; title=Will the Democratic Party win the New Hampshire Governor?
+1062,2026-NH-GOV-REP,true,market=373; title=Will the Republican Party win the New Hampshire Governor?
+1064,2026-NH-HOUSE-01-DEM,true,market=375; title=Will the Democratic Party win the NH-01 House race?
+1065,2026-NH-HOUSE-01-REP,true,market=376; title=Will the Republican Party win the NH-01 House race?
+1070,2026-NH-SEN-DEM,true,market=381; title=Will the Democratic Party win the New Hampshire Senate?
+1071,2026-NH-SEN-REP,true,market=382; title=Will the Republican Party win the New Hampshire Senate?
+916,2026-NJ-HOUSE-07-DEM,true,market=227; title=Will the Democratic Party win the NJ-07 House race?
+917,2026-NJ-HOUSE-07-REP,true,market=228; title=Will the Republican Party win the NJ-07 House race?
+971,2026-NJ-SEN-DEM,true,market=282; title=Will the Democratic Party win the New Jersey Senate?
+972,2026-NJ-SEN-REP,true,market=283; title=Will the Republican Party win the New Jersey Senate?
+869,2026-NM-GOV-DEM,true,market=180; title=Will the Democratic Party win the New Mexico Governor?
+870,2026-NM-GOV-REP,true,market=181; title=Will the Republican Party win the New Mexico Governor?
+973,2026-NM-SEN-DEM,true,market=284; title=Will the Democratic Party win the New Mexico Senate?
+974,2026-NM-SEN-REP,true,market=285; title=Will the Republican Party win the New Mexico Senate?
+871,2026-NV-GOV-DEM,true,market=182; title=Will the Democratic Party win the Nevada Governor?
+872,2026-NV-GOV-REP,true,market=183; title=Will the Republican Party win the Nevada Governor?
+873,2026-NY-GOV-DEM,true,market=184; title=Will the Democratic Party win the New York Governor?
+874,2026-NY-GOV-REP,true,market=185; title=Will the Republican Party win the New York Governor?
+918,2026-NY-HOUSE-13-DEM,true,market=229; title=Will the Democratic Party win the NY-13 House race?
+919,2026-NY-HOUSE-13-REP,true,market=230; title=Will the Republican Party win the NY-13 House race?
+920,2026-NY-HOUSE-17-DEM,true,market=231; title=Will the Democratic Party win the NY-17 House race?
+921,2026-NY-HOUSE-17-REP,true,market=232; title=Will the Republican Party win the NY-17 House race?
+875,2026-OK-GOV-DEM,true,market=186; title=Will the Democratic Party win the Oklahoma Governor?
+1063,2026-OK-GOV-REP,true,market=374; title=Will the Republican Party win the Oklahoma Governor?
+1072,2026-OK-SEN-DEM,true,market=383; title=Will the Democratic Party win the Oklahoma Senate?
+975,2026-OK-SEN-REP,true,market=286; title=Will the Republican Party win the Oklahoma Senate?
+876,2026-OR-GOV-DEM,true,market=187; title=Will the Democratic Party win the Oregon Governor?
+877,2026-OR-GOV-REP,true,market=188; title=Will the Republican Party win the Oregon Governor?
+976,2026-OR-SEN-DEM,true,market=287; title=Will the Democratic Party win the Oregon Senate?
+977,2026-OR-SEN-REP,true,market=288; title=Will the Republican Party win the Oregon Senate?
+878,2026-PA-GOV-DEM,true,market=189; title=Will the Democratic Party win the Pennsylvania Governor?
+879,2026-PA-GOV-REP,true,market=190; title=Will the Republican Party win the Pennsylvania Governor?
+922,2026-PA-HOUSE-01-DEM,true,market=233; title=Will the Democratic Party win the PA-01 House race?
+923,2026-PA-HOUSE-01-REP,true,market=234; title=Will the Republican Party win the PA-01 House race?
+924,2026-PA-HOUSE-07-DEM,true,market=235; title=Will the Democratic Party win the PA-07 House race?
+925,2026-PA-HOUSE-07-REP,true,market=236; title=Will the Republican Party win the PA-07 House race?
+926,2026-PA-HOUSE-08-DEM,true,market=237; title=Will the Democratic Party win the PA-08 House race?
+927,2026-PA-HOUSE-08-REP,true,market=238; title=Will the Republican Party win the PA-08 House race?
+928,2026-PA-HOUSE-10-DEM,true,market=239; title=Will the Democratic Party win the PA-10 House race?
+929,2026-PA-HOUSE-10-REP,true,market=240; title=Will the Republican Party win the PA-10 House race?
+1073,2026-RI-GOV-DEM,true,market=384; title=Will the Democratic Party win the Rhode Island Governor?
+1074,2026-RI-GOV-REP,true,market=385; title=Will the Republican Party win the Rhode Island Governor?
+1076,2026-RI-SEN-DEM,true,market=387; title=Will the Democratic Party win the Rhode Island Senate?
+1077,2026-RI-SEN-REP,true,market=388; title=Will the Republican Party win the Rhode Island Senate?
+881,2026-SC-GOV-DEM,true,market=192; title=Will the Democratic Party win the South Carolina Governor?
+882,2026-SC-GOV-REP,true,market=193; title=Will the Republican Party win the South Carolina Governor?
+930,2026-SC-HOUSE-01-DEM,true,market=241; title=Will the Democratic Party win the SC-01 House race?
+931,2026-SC-HOUSE-01-REP,true,market=242; title=Will the Republican Party win the SC-01 House race?
+978,2026-SC-SEN-DEM,true,market=289; title=Will the Democratic Party win the South Carolina Senate?
+979,2026-SC-SEN-REP,true,market=290; title=Will the Republican Party win the South Carolina Senate?
+883,2026-SD-GOV-DEM,true,market=194; title=Will the Democratic Party win the South Dakota Governor?
+998,2026-SD-GOV-REP,true,market=309; title=Will the Republican Party win the South Dakota Governor?
+980,2026-SD-SEN-DEM,true,market=291; title=Will the Democratic Party win the South Dakota Senate?
+981,2026-SD-SEN-REP,true,market=292; title=Will the Republican Party win the South Dakota Senate?
+999,2026-TN-GOV-DEM,true,market=310; title=Will the Democratic Party win the Tennessee Governor?
+1000,2026-TN-GOV-REP,true,market=311; title=Will the Republican Party win the Tennessee Governor?
+1029,2026-TN-HOUSE-05-DEM,true,market=340; title=Will the Democratic Party win the TN-05 House race?
+1030,2026-TN-HOUSE-05-REP,true,market=341; title=Will the Republican Party win the TN-05 House race?
+1051,2026-TN-SEN-DEM,true,market=362; title=Will the Democratic Party win the Tennessee Senate?
+1052,2026-TN-SEN-REP,true,market=363; title=Will the Republican Party win the Tennessee Senate?
+884,2026-TX-GOV-DEM,true,market=195; title=Will the Democratic Party win the Texas Governor?
+885,2026-TX-GOV-REP,true,market=196; title=Will the Republican Party win the Texas Governor?
+932,2026-TX-HOUSE-15-DEM,true,market=243; title=Will the Democratic Party win the TX-15 House race?
+933,2026-TX-HOUSE-15-REP,true,market=244; title=Will the Republican Party win the TX-15 House race?
+934,2026-TX-HOUSE-23-DEM,true,market=245; title=Will the Democratic Party win the TX-23 House race?
+935,2026-TX-HOUSE-23-REP,true,market=246; title=Will the Republican Party win the TX-23 House race?
+936,2026-TX-HOUSE-28-DEM,true,market=247; title=Will the Democratic Party win the TX-28 House race?
+937,2026-TX-HOUSE-28-REP,true,market=248; title=Will the Republican Party win the TX-28 House race?
+982,2026-TX-SEN-DEM,true,market=293; title=Will the Democratic Party win the Texas Senate?
+983,2026-TX-SEN-REP,true,market=294; title=Will the Republican Party win the Texas Senate?
+1031,2026-VA-HOUSE-01-DEM,true,market=342; title=Will the Democratic Party win the VA-01 House race?
+938,2026-VA-HOUSE-01-REP,true,market=249; title=Will the Republican Party win the VA-01 House race?
+1032,2026-VA-HOUSE-02-DEM,true,market=343; title=Will the Democratic Party win the VA-02 House race?
+939,2026-VA-HOUSE-02-REP,true,market=250; title=Will the Republican Party win the VA-02 House race?
+1033,2026-VA-HOUSE-05-DEM,true,market=344; title=Will the Democratic Party win the VA-05 House race?
+1034,2026-VA-HOUSE-05-REP,true,market=345; title=Will the Republican Party win the VA-05 House race?
+940,2026-VA-HOUSE-07-DEM,true,market=251; title=Will the Democratic Party win the VA-07 House race?
+1035,2026-VA-HOUSE-07-REP,true,market=346; title=Will the Republican Party win the VA-07 House race?
+984,2026-VA-SEN-DEM,true,market=295; title=Will the Democratic Party win the Virginia Senate?
+1053,2026-VA-SEN-REP,true,market=364; title=Will the Republican Party win the Virginia Senate?
+1001,2026-VT-GOV-DEM,true,market=312; title=Will the Democratic Party win the Vermont Governor?
+1002,2026-VT-GOV-REP,true,market=313; title=Will the Republican Party win the Vermont Governor?
+1036,2026-WA-HOUSE-03-DEM,true,market=347; title=Will the Democratic Party win the WA-03 House race?
+1037,2026-WA-HOUSE-03-REP,true,market=348; title=Will the Republican Party win the WA-03 House race?
+1003,2026-WI-GOV-DEM,true,market=314; title=Will the Democratic Party win the Wisconsin Governor?
+1004,2026-WI-GOV-REP,true,market=315; title=Will the Republican Party win the Wisconsin Governor?
+1038,2026-WI-HOUSE-01-DEM,true,market=349; title=Will the Democratic Party win the WI-01 House race?
+1039,2026-WI-HOUSE-01-REP,true,market=350; title=Will the Republican Party win the WI-01 House race?
+1040,2026-WI-HOUSE-03-DEM,true,market=351; title=Will the Democratic Party win the WI-03 House race?
+1041,2026-WI-HOUSE-03-REP,true,market=352; title=Will the Republican Party win the WI-03 House race?
+985,2026-WV-SEN-DEM,true,market=296; title=Will the Democratic Party win the West Virginia Senate?
+986,2026-WV-SEN-REP,true,market=297; title=Will the Republican Party win the West Virginia Senate?
+1005,2026-WY-GOV-DEM,true,market=316; title=Will the Democratic Party win the Wyoming Governor?
+1006,2026-WY-GOV-REP,true,market=317; title=Will the Republican Party win the Wyoming Governor?
+1054,2026-WY-SEN-DEM,true,market=365; title=Will the Democratic Party win the Wyoming Senate?
+1055,2026-WY-SEN-REP,true,market=366; title=Will the Republican Party win the Wyoming Senate?

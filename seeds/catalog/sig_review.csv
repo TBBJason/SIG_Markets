@@ -1,0 +1,8 @@
+reason,exchange_id,market_id,title,option
+'U.S.' is not a recognized state or district,842,153,Will the Democratic Party win the U.S. Senate?,YES
+'U.S.' is not a recognized state or district,843,154,Will the Republican Party win the U.S. Senate?,YES
+"title matches no template (chamber control, named candidate, non-election?)",840,151,Will the Democratic Party win the U.S. House?,YES
+"title matches no template (chamber control, named candidate, non-election?)",965,276,Will the Independent Party win the Montana Senate?,YES
+"title matches no template (chamber control, named candidate, non-election?)",969,280,Will the Independent Party win the Nebraska Senate?,YES
+"title matches no template (chamber control, named candidate, non-election?)",880,191,Will the Independent Party win the Rhode Island Governor?,YES
+"title matches no template (chamber control, named candidate, non-election?)",841,152,Will the Republican Party win the U.S. House?,YES
