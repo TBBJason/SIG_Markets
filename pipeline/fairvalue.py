@@ -47,11 +47,13 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from collections import defaultdict
 from dataclasses import dataclass, field
 from decimal import Decimal
 from typing import Dict, List, Optional
 
+from db.ledger import record
 from pipeline.pricing import WIDE_SPREAD
 
 OUTSIDE = ("polymarket", "kalshi")
@@ -262,18 +264,30 @@ def main(argv=None) -> None:
 
     from pipeline import compare
 
-    if args.live:
-        data, race_of = compare.latest_live(include_sig=False), race_of_from_seeds()
-    else:
-        data, race_of = compare.latest_from_db(args.max_age_hours), race_of_from_db()
-    stats: Dict[str, int] = {}
-    fvs = compute(data, race_of, stats)
-    report(fvs, args.top, stats)
-    if args.live or args.dry_run:
-        print("\n(dry run: nothing stored)")
-    else:
-        store(fvs)
-        print(f"\nstored {len(fvs)} rows in fair_values")
+    storing = not (args.live or args.dry_run)
+    with record("fairvalue", enabled=storing) as run:
+        if args.live:
+            data, race_of = compare.latest_live(include_sig=False), race_of_from_seeds()
+        else:
+            data, race_of = compare.latest_from_db(args.max_age_hours), race_of_from_db()
+        stats: Dict[str, int] = {}
+        fvs = compute(data, race_of, stats)
+        report(fvs, args.top, stats)
+        if not storing:
+            print("\n(dry run: nothing stored)")
+        else:
+            store(fvs)
+            run.rows = len(fvs)
+            print(f"\nstored {len(fvs)} rows in fair_values")
+            if not fvs:
+                # The quiet failure this whole module is most prone to: with no
+                # snapshot inside --max-age-hours, compute() returns nothing,
+                # we store nothing, and the exit code is still 0. Say so out
+                # loud and record it, rather than looking like a clean run.
+                msg = (f"computed 0 fair values — no snapshots within "
+                       f"{args.max_age_hours}h; run pipeline.ingest first")
+                run.partial(msg)
+                print(f"WARNING: {msg}", file=sys.stderr)
 
 
 if __name__ == "__main__":

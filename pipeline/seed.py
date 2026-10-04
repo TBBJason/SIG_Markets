@@ -100,6 +100,16 @@ def load_mappings_from_csv(source_id: str) -> List[Dict]:
 
 
 def run() -> None:
+    from db.ledger import record
+
+    # seed is reference data: one ledger row per run makes "when was the
+    # mapping set last applied, and how many rows did it carry?" answerable
+    # from SQL — useful precisely because seed can also DELETE mappings.
+    with record("seed") as run_row:
+        _seed(run_row)
+
+
+def _seed(run_row) -> None:
     from db.connection import get_connection  # imported here so --dry-run paths needn't a DB
 
     sources = read_csv(SEEDS_DIR / "sources.csv")
@@ -167,6 +177,8 @@ def run() -> None:
             total += len(rows)
         conn.commit()
 
+    run_row.rows = total
+    run_row.note(f"{len(sources)} sources, {len(questions)} questions, {total} mappings")
     print(f"Seeded {len(sources)} sources, {len(questions)} questions, "
           f"{total} mappings across {len(mappings)} source(s).")
 

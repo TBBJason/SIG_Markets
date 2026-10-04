@@ -23,6 +23,7 @@ from datetime import datetime, timezone
 from decimal import Decimal
 from typing import Dict, List, Tuple
 
+from db.ledger import record
 from pipeline.quote import Quote
 from pipeline.sources import kalshi, polymarket
 
@@ -133,25 +134,38 @@ def run_source(source_id: str, dry_run: bool, verbose: bool) -> int:
     captured_at = datetime.now(timezone.utc)
     print(f"\n=== {source_id} ===")
 
-    if dry_run:
-        from pipeline.seed import load_mappings_from_csv
+    # One ledger row per source per run, so "did Kalshi ingest succeed?" is a
+    # SQL question. --dry-run writes nothing and needs no DB, so it is not
+    # recorded: the ledger must only ever describe real writes.
+    with record(f"ingest:{source_id}", enabled=not dry_run) as run:
+        if dry_run:
+            from pipeline.seed import load_mappings_from_csv
 
-        rows, errors = collect(source_id, load_mappings_from_csv(source_id))
-        report(rows, verbose=verbose)
-        print(f"\nDRY RUN at {captured_at.isoformat()}: {len(rows)} quotes, nothing written.")
-    else:
-        from db.connection import get_connection
+            rows, errors = collect(source_id, load_mappings_from_csv(source_id))
+            report(rows, verbose=verbose)
+            print(f"\nDRY RUN at {captured_at.isoformat()}: {len(rows)} quotes, nothing written.")
+        else:
+            from db.connection import get_connection
 
-        with get_connection() as conn, conn.cursor() as cur:
-            mappings = load_mappings_from_db(cur, source_id)
-            if not mappings:
-                print(f"No {source_id} mappings in the DB. Run `python -m pipeline.seed` first.")
-                return 1
-            rows, errors = collect(source_id, mappings)
-            insert_snapshots(cur, source_id, rows, captured_at)
-            conn.commit()  # all rows from this run land together, or none do
-        report(rows, verbose=verbose)
-        print(f"\nWrote {len(rows)} {source_id} snapshots at {captured_at.isoformat()}.")
+            with get_connection() as conn, conn.cursor() as cur:
+                mappings = load_mappings_from_db(cur, source_id)
+                if not mappings:
+                    print(f"No {source_id} mappings in the DB. Run `python -m pipeline.seed` first.")
+                    run.rows = 0
+                    run.partial("no mappings in the DB; run pipeline.seed")
+                    return 1
+                rows, errors = collect(source_id, mappings)
+                insert_snapshots(cur, source_id, rows, captured_at)
+                conn.commit()  # all rows from this run land together, or none do
+            report(rows, verbose=verbose)
+            print(f"\nWrote {len(rows)} {source_id} snapshots at {captured_at.isoformat()}.")
+
+        run.rows = len(rows)
+        if errors:
+            # 'partial' exists for exactly this case: the good rows are already
+            # committed, so the snapshot is fresh AND incomplete. Recording it
+            # as plain success would hide that from every freshness check.
+            run.partial(f"{len(rows)} quotes written, {len(errors)} markets errored")
 
     for e in errors:
         print(f"  ERROR {e}", file=sys.stderr)
