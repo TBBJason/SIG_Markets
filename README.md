@@ -11,8 +11,11 @@ builds a "fair value" per question so we can spot where SIG's price diverges.
 
 ```
 config.py                 # loads DATABASE_URL, SIG_API_KEY, SIG_TOURNAMENT from the environment
+Makefile                  # the stage order, enforced  ->  make help
+RUNBOOK.md                # how to run it: cadence, health checks, failure playbooks
 db/
   connection.py           # single place that opens a DB connection
+  ledger.py               # record every run; freshness + capacity checks -> python -m db.ledger
   migrate.py              # tiny, transparent migration runner  ->  python -m db.migrate
   migrations/
     001_init.sql          # canonical schema (questions, sources, mappings, snapshots)
@@ -21,6 +24,7 @@ db/
     004_sig_contracts.sql      # SIG contract catalogue; snapshots may be unmapped (question_key NULL)
     005_fair_values.sql        # append-only fair value + uncertainty band per question
     006_resolutions.sql        # contract_resolutions (how sources settled) + outcomes (our questions)
+    007_run_ledger.sql         # run_ledger: did each stage run, succeed, and write enough?
 seeds/                    # reference data (the source of truth)
   sources.csv
   outcomes.csv                   # hand-entered results; override market settlements
@@ -84,6 +88,23 @@ docs/
 
 ## Daily use
 
+`make help` lists every target, and **[RUNBOOK.md](RUNBOOK.md)** covers cadence,
+health checks and what to do when something breaks. The short version:
+
+```bash
+make health     # is the pipeline fresh and did it write enough? (5 seconds)
+make snapshot   # ingest outside markets + recompute fair value, under a lock
+make compare    # where SIG disagrees with fair value
+make storage    # days of headroom against the 0.5 GB quota
+make cron       # print a schedule to install
+```
+
+Two things not to automate: `seed` (it DELETEs mappings missing from the CSVs,
+so a truncated API response becomes data loss — review `git diff seeds/` first)
+and `trade --confirm` (it spends real tournament money).
+
+The underlying commands, in intended order:
+
 ```bash
 python -m pipeline.catalog --check      # what would change? (writes nothing)
 python -m pipeline.catalog              # regenerate mappings for every party-winner market
@@ -109,7 +130,16 @@ python -m pipeline.calibrate            # score fair value, Polymarket, Kalshi a
 python -m pipeline.compare --live       # same, fetched right now, no DB needed
 python -m pipeline.ingest --verbose     # ... and print every quote
 python -m pipeline.discover "Alaska Senate" --show-rules   # inspect a race by hand
+python -m db.ledger                     # per-stage freshness + recent runs
+python -m db.ledger --check             # exit 1 if anything is stale, stuck or thin
+python -m db.ledger --storage           # table sizes + days of headroom
 ```
+
+Note on `ingest_sig --loop 60`: that writes one row per open contract per
+minute, which on its own can exhaust Neon's free 0.5 GB in about nine days.
+Prefer `make sig-poll` from cron (default every 5 minutes), which also gives
+you a supervisor — `--loop` has no restart path if the collector dies. See
+RUNBOOK.md §3 and §6.
 
 Coverage is automatic for standard-wording races. Re-run `catalog` now and
 then (new markets appear) and **review the git diff** before seeding. Races

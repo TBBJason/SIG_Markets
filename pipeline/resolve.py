@@ -200,8 +200,9 @@ def main(argv=None) -> int:
         print("(dry run: nothing written)")
         return 0
     from db.connection import get_connection
+    from db.ledger import record
 
-    with get_connection() as conn, conn.cursor() as cur:
+    with record("resolve") as run_row, get_connection() as conn, conn.cursor() as cur:
         cur.executemany(
             """
             INSERT INTO contract_resolutions (source_id, external_id, resolved_yes, resolved_at, raw)
@@ -223,6 +224,10 @@ def main(argv=None) -> int:
             [(k, o["outcome"], o["resolved_at"], o["basis"]) for k, o in outcomes.items()],
         )
         conn.commit()
+        run_row.rows = len(resolutions)
+        run_row.note(f"{len(resolutions)} resolutions, {len(outcomes)} outcomes")
+        if conflicts:
+            run_row.partial(f"{len(conflicts)} conflicting settlement(s) need a manual outcome")
     print(f"wrote {len(resolutions)} contract resolutions, {len(outcomes)} outcomes")
     return 1 if conflicts else 0
 

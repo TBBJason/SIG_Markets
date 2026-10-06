@@ -30,6 +30,7 @@ from decimal import Decimal
 from typing import Dict, List, Tuple
 
 from config import SIG_TOURNAMENT
+from db.ledger import record
 from pipeline.quote import Quote
 from pipeline.sources import sig
 
@@ -169,15 +170,22 @@ def main(argv=None) -> int:
         started = time.monotonic()
         captured_at = datetime.now(timezone.utc)
         try:
-            mappings = load_sig_mappings(use_db=not args.dry_run)
-            rows = collect(client, args.tournament, t["id"], args.status, mappings)
-            if args.dry_run:
-                report(rows)
-                print(f"DRY RUN at {captured_at.isoformat()}: nothing written.")
-            else:
-                store(rows, captured_at)
-                mapped = sum(1 for c, _ in rows if c["question_key"])
-                print(f"{captured_at:%H:%M:%S} wrote {len(rows)} SIG snapshots ({mapped} mapped)")
+            # `record` sits INSIDE the try on purpose: a failed poll marks its
+            # own ledger row 'failed' and re-raises, and the except below then
+            # keeps the collector alive. Without the ledger row, a poll that
+            # fails every time for hours is invisible until you read stderr.
+            with record("ingest_sig", enabled=not args.dry_run) as run:
+                mappings = load_sig_mappings(use_db=not args.dry_run)
+                rows = collect(client, args.tournament, t["id"], args.status, mappings)
+                if args.dry_run:
+                    report(rows)
+                    print(f"DRY RUN at {captured_at.isoformat()}: nothing written.")
+                else:
+                    store(rows, captured_at)
+                    mapped = sum(1 for c, _ in rows if c["question_key"])
+                    run.rows = len(rows)
+                    run.note(f"{mapped} of {len(rows)} contracts mapped")
+                    print(f"{captured_at:%H:%M:%S} wrote {len(rows)} SIG snapshots ({mapped} mapped)")
         except Exception as exc:  # in --loop mode one bad poll must not kill the collector
             if not args.loop:
                 raise

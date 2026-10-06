@@ -12,6 +12,10 @@ venv/
 orders_sent.csv
 plan*.csv
 
+# Operational scratch — flock lock files and cron output are per-machine
+.locks/
+logs/
+
 # Notebooks / analysis scratch
 .ipynb_checkpoints/
 
