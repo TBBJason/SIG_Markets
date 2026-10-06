@@ -64,7 +64,7 @@ endef
 
 .PHONY: help install migrate seed catalog catalog-check catalog-kalshi catalog-sig \
         ingest ingest-dry ingest-sig fairvalue snapshot sig-poll sig-loop \
-        compare edges size plan trade-plan orders positions resolve calibrate \
+        compare edges size plan trade-plan orders positions close-all resolve calibrate \
         health ledger storage check-flock cron clean-locks
 
 help: ## show this help
@@ -162,6 +162,12 @@ orders: ## list resting orders
 
 positions: ## list holdings and P&L
 	$(PY) -m pipeline.trade positions
+
+close-all: ## DRY RUN: what selling every open position would raise; sends NOTHING
+	$(PY) -m pipeline.trade close --all
+	@echo
+	@echo ">>> To actually liquidate, run it BY HAND with --confirm."
+	@echo ">>> Not a make target: a full exit should never be one tab-completion away."
 
 # --- settlement --------------------------------------------------------------
 

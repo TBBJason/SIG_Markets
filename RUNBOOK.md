@@ -319,6 +319,63 @@ two. Always run it from the repo root.
 "party X wins office Y in 2026" the way we mean it. Read a contract's rules in
 the SIG UI before trading it.
 
+### `trade plan` aborts: costs more than the cash in the tournament
+
+`size` caps a plan at `min(--max-total x bankroll, cash)`, so a plan that
+exceeds cash was sized when you had more cash than you have now. **plan.csv is
+stale — it is a snapshot, not a live view.** Find where the cash went, in this
+order, because the options are not equally cheap:
+
+```bash
+make orders          # 1. resting BUY orders reserve collateral
+make positions       # 2. what is already held, and its market value
+tail -20 orders_sent.csv   # 3. did an earlier run of this plan already fill?
+```
+
+1. **Resting orders — cancel them.** Collateral held by an unfilled buy is
+   free to reclaim: `python -m pipeline.trade cancel-all --confirm`. No spread
+   crossed, nothing given up. Always check this first.
+2. **Re-size.** The cheapest real fix. Re-running `make plan` picks up current
+   cash and scales every order down proportionally.
+3. **Sell positions.** The expensive option — see below.
+
+Re-sizing to *exactly* cash leaves no buffer, and `trade plan` aborts on
+`total > cash`, so any fill between sizing and sending re-triggers the abort.
+Leave room:
+
+```bash
+python -m pipeline.size --max-orders 10 --max-total 0.42 --csv plan.csv
+```
+
+### Raising cash by closing positions
+
+Selling to fund a buy crosses the spread twice. At a 0.005 tick that is 0.01
+per share round trip, against a `--min-net` default of 0.01 — so funding a new
+trade by liquidating an old one can hand over the entire edge of the new trade.
+Prefer re-sizing unless you actively want out of the position.
+
+```bash
+make close-all                                      # DRY RUN: what it would raise
+python -m pipeline.trade close --all                # same thing
+python -m pipeline.trade close --all --min-value 100    # skip dust
+python -m pipeline.trade close --exchange 1077,987,1061 # just these
+python -m pipeline.trade close --exchange 1077,987 --confirm
+```
+
+The dry run walks each book and prints `fillable` next to `selling`. **That
+column is the point.** A limit at the best bid only trades against the shares
+resting *at that level*: 5,847 shares into a 200-share bid raises 200 shares'
+worth of cash and leaves 5,647 resting. `--slippage 0.02` lets each limit sit
+2 cents under its own best bid to reach deeper levels, at a worse average.
+
+`close` chooses nothing. There is no "raise N of cash" mode, because picking
+which edge to abandon is a sizing judgement and `trade.py` makes none — read
+the dry-run totals and pass the subset you want. `--quantity` and `--limit`
+are per-contract and refuse to run against several positions at once.
+
+Partial fills rest as open orders, so after a close run: `make orders`, then
+`make positions` to see real cash before re-sizing.
+
 ---
 
 ## 9. Election day and after
