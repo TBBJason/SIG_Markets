@@ -360,6 +360,8 @@ python -m pipeline.trade close --all                # same thing
 python -m pipeline.trade close --all --min-value 100    # skip dust
 python -m pipeline.trade close --exchange 1077,987,1061 # just these
 python -m pipeline.trade close --exchange 1077,987 --confirm
+make close-green                                    # DRY RUN: everything in the green
+python -m pipeline.trade close --profitable --min-profit 25 --confirm
 ```
 
 The dry run walks each book and prints `fillable` next to `selling`. **That
@@ -368,10 +370,42 @@ resting *at that level*: 5,847 shares into a 200-share bid raises 200 shares'
 worth of cash and leaves 5,647 resting. `--slippage 0.02` lets each limit sit
 2 cents under its own best bid to reach deeper levels, at a worse average.
 
-`close` chooses nothing. There is no "raise N of cash" mode, because picking
+`close` selects only on facts the exchange reports: the ids you named, or the
+sign of unrealized P&L. There is no "raise N of cash" mode, because picking
 which edge to abandon is a sizing judgement and `trade.py` makes none — read
 the dry-run totals and pass the subset you want. `--quantity` and `--limit`
 are per-contract and refuse to run against several positions at once.
+
+### Selling the winners (`--profitable`)
+
+`--profitable` closes every position with unrealized P&L above zero. It tests
+the P&L the exchange reports, **not** `currentPrice > avgCost`, and that
+distinction is not cosmetic. SIG quotes prices in YES terms, so a NO position
+bought at 0.855 sits in a market whose `currentPrice` reads 0.145; if YES
+drifts to 0.12 the position is up, while `0.12 > 0.855` says it is down. A
+price comparison would sell your losers and keep your winners — precisely
+inverted. Cost per share is recovered from
+`(marketValue - unrealizedPnl) / |quantity|`, which needs no price convention.
+
+The table prints two P&L columns and they routinely disagree:
+
+| column | means |
+| --- | --- |
+| `paper` | the exchange's mark on the whole position |
+| `realizable` | P&L on only the shares that would fill at these limits |
+
+A position marked `GREEN ON PAPER, NOT AT THE BID` is profitable at the mark
+and unprofitable once you cross the spread — the mark is mid-book, and selling
+is not. `--min-profit 25` filters on `realizable`, which is the number you can
+actually bank.
+
+**Be clear about what this is.** "Sell the winners" is a rule about your entry
+price, which the market has no memory of: a contract at 0.92 is worth 0.92
+whether you paid 0.80 or 0.96. Harvesting gains while holding losers is the
+disposition effect, and here it is usually backwards — a position that moved
+your way did so because the odds improved, which is often the one worth
+keeping. `make size` is what knows whether edge remains. Reach for
+`--profitable` when you want cash or want out, not as a strategy.
 
 Partial fills rest as open orders, so after a close run: `make orders`, then
 `make positions` to see real cash before re-sizing.

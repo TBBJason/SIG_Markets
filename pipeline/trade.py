@@ -9,6 +9,7 @@
     python -m pipeline.trade close --exchange 1076 [--quantity 50] [--limit 0.92] --confirm
     python -m pipeline.trade close --exchange 1076,1081,1090 --confirm   # several at once
     python -m pipeline.trade close --all [--min-value 100] [--slippage 0.02] --confirm
+    python -m pipeline.trade close --profitable [--min-profit 25] --confirm  # winners only
 
 This module does NOT decide anything. It reads a plan CSV written by
 `python -m pipeline.size --csv plan.csv`, so the numbers you review are
@@ -32,11 +33,20 @@ Safety rules, in order of importance
    it, and the run also stops if the tournament's cash can't cover the plan.
 7. Results are appended to orders_sent.csv (order ids, fills, errors) so there
    is a local record independent of the API.
-8. `close` never picks WHICH positions to sell. `--all` means literally all of
-   them and `--exchange` takes the ids you chose; there is no "raise N of cash"
-   mode, because deciding which edge to give up is a sizing judgement and this
-   module deliberately makes none. The dry run prints the proceeds per
-   position and a total so you can choose the subset yourself.
+8. `close` selects only on FACTS the exchange reports — which ids you named,
+   or the sign of unrealized P&L (`--profitable`). It will not select on edge,
+   and there is no "raise N of cash" mode: deciding which edge to give up is a
+   sizing judgement and this module deliberately makes none. The dry run
+   prints per-position proceeds and a total so you can choose the subset.
+
+   Note what `--profitable` actually is. "Sell the winners" is a rule about
+   your own entry price, and the market has no memory of it: a contract at
+   0.92 is worth 0.92 whether you paid 0.80 or 0.96. Harvesting gains while
+   holding losers is the disposition effect, and in a prediction market it is
+   backwards more often than not — a position that moved your way did so
+   because the odds improved, which is frequently the one you should keep.
+   `pipeline.size` is the thing that knows whether edge remains. Use this when
+   you want cash or want out, not as a strategy.
 """
 
 from __future__ import annotations
@@ -282,15 +292,60 @@ def cmd_positions(client: sig.SigClient, slug: str, tid: str, args) -> int:
     return 0
 
 
+def position_pnl(pos: dict) -> Tuple[Optional[Decimal], Optional[Decimal]]:
+    """(paper unrealized P&L, cost per share) for a position. Side-agnostic.
+
+    Cost per share is DERIVED as (marketValue - unrealizedPnl) / |quantity|
+    rather than read from avgCost, and that choice is load-bearing.
+
+    The obvious test for "in the green" is currentPrice > avgCost. It is a trap
+    for NO positions. SIG reports prices as YES prices, so a NO position bought
+    at 0.855 per NO share sits in a market whose currentPrice reads 0.145; if
+    YES then falls to 0.12 the position is UP, while 0.12 > 0.855 says it is
+    down. Nothing in the API docs pins down whether avgCost follows the YES
+    convention or the side-relative one, and guessing wrong does not merely
+    mislabel — it selects and sells exactly the losers instead of the winners.
+
+    So lean on the identity the API's own summary confirms,
+    marketValue = costBasis + unrealizedPnl, which holds whichever side you
+    hold and needs no price convention at all. unrealizedPnl is signed by the
+    exchange and is the authority on green vs red.
+    """
+    pnl = to_decimal(pos.get("unrealizedPnl"))
+    mv = to_decimal(pos.get("marketValue"))
+    qty = to_decimal(pos.get("quantity"))
+    if pnl is None or mv is None or not qty:
+        return pnl, None
+    return pnl, (mv - pnl) / abs(qty)
+
+
+def _num(x: str) -> int:
+    return int(x) if x.isdigit() else 0
+
+
 def _resolve_targets(positions: List[dict], args) -> Tuple[List[str], List[str]]:
-    """(exchange ids to close, complaints). --all is every open position."""
+    """(exchange ids to close, complaints) for --all / --profitable / --exchange."""
     by_id = {str(p["exchangeId"]): p for p in positions}
     if args.all:
-        return sorted(by_id, key=lambda x: int(x) if x.isdigit() else 0), []
+        return sorted(by_id, key=_num), []
+    if args.profitable:
+        green, blind = [], []
+        for xid, pos in by_id.items():
+            pnl, _ = position_pnl(pos)
+            if pnl is None:
+                blind.append(f"{xid}: no unrealizedPnl reported, so green and red are "
+                             f"indistinguishable; close it by id if you want out")
+            elif pnl > 0:
+                green.append(xid)
+        return sorted(green, key=_num), blind
     wanted = [e for e in str(args.exchange or "").replace(",", " ").split() if e]
     unknown = [e for e in wanted if e not in by_id]
     return [e for e in wanted if e in by_id], [
-        f"exchange {e}: no open position" for e in unknown]
+        f"{e}: no open position" for e in unknown]
+
+
+def _signed(x: Optional[Decimal]) -> str:
+    return "        -" if x is None else f"{x:+9.2f}"
 
 
 def cmd_close(client: sig.SigClient, slug: str, tid: str, args) -> int:
@@ -325,6 +380,7 @@ def cmd_close(client: sig.SigClient, slug: str, tid: str, args) -> int:
     by_id = {str(p["exchangeId"]): p for p in open_pos}
     slip = Decimal(str(args.slippage or 0))
     min_value = Decimal(str(args.min_value or 0))
+    min_profit = None if args.min_profit is None else Decimal(str(args.min_profit))
     legs, skipped = [], []
 
     for xid in targets:
@@ -352,9 +408,27 @@ def cmd_close(client: sig.SigClient, slug: str, tid: str, args) -> int:
             skipped.append(f"{xid}: would raise {proceeds:.2f}, under --min-value "
                            f"{min_value:.2f}")
             continue
+
+        # Paper P&L is the exchange's mark on the whole position. Realizable
+        # P&L is what the shares that would actually FILL are worth minus what
+        # they cost — the only one of the two you can spend.
+        paper, cost_per_share = position_pnl(pos)
+        real = None if cost_per_share is None else proceeds - cost_per_share * fillable
+        if min_profit is not None:
+            if real is None:
+                skipped.append(f"{xid}: cannot compute realizable P&L (incomplete position "
+                               f"data), so --min-profit cannot be checked")
+                continue
+            if real < min_profit:
+                skipped.append(f"{xid}: realizable P&L {real:+.2f} is under --min-profit "
+                               f"{min_profit:+.2f}" + ("" if paper is None else
+                               f" (paper says {paper:+.2f})"))
+                continue
+
         legs.append({"xid": xid, "side": side, "qty": int(want), "price": price,
                      "held": qty_held, "fillable": fillable, "proceeds": proceeds,
-                     "top": levels[0][0], "title": str(pos.get("marketTitle") or "")})
+                     "top": levels[0][0], "paper": paper, "real": real,
+                     "title": str(pos.get("marketTitle") or "")})
 
     for s in skipped:
         print(f"  skipped {s}")
@@ -362,23 +436,43 @@ def cmd_close(client: sig.SigClient, slug: str, tid: str, args) -> int:
         print("nothing to close.")
         return 1
 
-    print(f"\n{'exch':>6} {'side':4} {'holding':>9} {'selling':>9} {'top':>6} {'limit':>6} "
-          f"{'fillable':>9} {'proceeds':>10}  market")
+    print(f"\n{'exch':>6} {'side':4} {'holding':>9} {'selling':>8} {'top':>6} {'limit':>6} "
+          f"{'fillable':>8} {'proceeds':>10} {'paper':>9} {'realizable':>10}  market")
+    faded = 0
     for l in legs:
-        flag = "" if l["fillable"] >= l["qty"] else "  <- book too thin for the full size"
-        print(f"{l['xid']:>6} {l['side'].upper():4} {l['held']:>9} {l['qty']:>9} "
-              f"{l['top']:6.3f} {l['price']:6.3f} {l['fillable']:>9.0f} "
-              f"{l['proceeds']:>10.2f}  {l['title'][:40]}{flag}")
+        notes = []
+        if l["fillable"] < l["qty"]:
+            notes.append("book too thin for the full size")
+        if (l["fillable"] > 0 and l["paper"] is not None and l["real"] is not None
+                and l["paper"] > 0 >= l["real"]):
+            notes.append("GREEN ON PAPER, NOT AT THE BID")
+            faded += 1
+        print(f"{l['xid']:>6} {l['side'].upper():4} {l['held']:>9} {l['qty']:>8} "
+              f"{l['top']:6.3f} {l['price']:6.3f} {l['fillable']:>8.0f} "
+              f"{l['proceeds']:>10.2f} {_signed(l['paper'])} {_signed(l['real'])}  "
+              f"{l['title'][:28]}" + ("  <- " + "; ".join(notes) if notes else ""))
 
     total = sum((l["proceeds"] for l in legs), Decimal(0))
     unfillable = sum((Decimal(l["qty"]) - l["fillable"] for l in legs), Decimal(0))
+    banked = [l["real"] for l in legs if l["real"] is not None]
     print(f"\n{len(legs)} position(s), about {total:.2f} raised if the book holds still.")
+    if banked:
+        print(f"paper = the exchange's mark on the whole position; realizable = P&L on just "
+              f"the shares that would fill at these limits.")
+        print(f"realizable P&L across these: {sum(banked, Decimal(0)):+.2f}")
     if unfillable > 0:
         print(f"{unfillable:.0f} share(s) have no bid at these limits and would rest "
               f"unfilled — the cash above is the optimistic case. A larger --slippage "
               f"reaches deeper levels at a worse average price.")
+    if faded:
+        print(f"{faded} position(s) are profitable at the exchange's mark but NOT once you "
+              f"cross to the bid. 'In the green' is priced mid-book; selling is not.")
     if args.all and not args.min_value:
         print("NOTE: --all means every open position. This is a full liquidation.")
+    if args.profitable:
+        print("NOTE: --profitable sells winners and keeps losers. That is a rule about "
+              "your entry price, which the market has no memory of — if a position still "
+              "has edge in `pipeline.size`, being up is not a reason to exit it.")
 
     if not args.confirm:
         print("\nDRY RUN: nothing sent. Re-run with --confirm to place these limit sells.")
@@ -445,6 +539,10 @@ def main(argv=None) -> int:
     p.add_argument("--limit", type=float, help="limit price for close (default: the best bid)")
     p.add_argument("--all", action="store_true",
                    help="close EVERY open position (full liquidation)")
+    p.add_argument("--profitable", action="store_true",
+                   help="close every position with unrealized P&L above zero")
+    p.add_argument("--min-profit", type=float, metavar="AMOUNT",
+                   help="skip positions whose REALIZABLE P&L is under this (may be negative)")
     p.add_argument("--slippage", type=float, default=0.0, metavar="PRICE",
                    help="shade each close limit this far below its best bid to reach "
                         "deeper levels (default 0: top of book only)")
@@ -460,12 +558,14 @@ def main(argv=None) -> int:
     if args.command == "cancel" and not args.order:
         print("cancel needs --order ID.", file=sys.stderr)
         return 1
-    if args.command == "close" and not args.exchange and not args.all:
-        print("close needs --exchange ID[,ID...] or --all.", file=sys.stderr)
-        return 1
-    if args.command == "close" and args.exchange and args.all:
-        print("pass either --exchange or --all, not both.", file=sys.stderr)
-        return 1
+    if args.command == "close":
+        selectors = [bool(args.exchange), args.all, args.profitable]
+        if not any(selectors):
+            print("close needs --exchange ID[,ID...], --all or --profitable.", file=sys.stderr)
+            return 1
+        if sum(selectors) > 1:
+            print("pass exactly one of --exchange, --all, --profitable.", file=sys.stderr)
+            return 1
 
     try:
         client = sig.SigClient()
